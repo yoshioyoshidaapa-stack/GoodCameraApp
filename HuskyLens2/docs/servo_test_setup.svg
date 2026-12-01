@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720" font-family="Noto Sans CJK JP, WenQuanYi Zen Hei, Hiragino Sans, Yu Gothic, sans-serif"><rect width="1100" height="720" fill="#fff"/><text x="550" y="34" font-size="24" fill="#123" text-anchor="middle" font-weight="bold">サーボ1個の試験：つなぎ方（電源を切った状態で）</text>
+<text x="550" y="58" font-size="13" fill="#a00" text-anchor="middle">設計図です。実機では未確認。線の色は、図の中でだけ意味があります。</text>
+<rect x="40" y="110" width="220" height="140" rx="10" fill="#f3e9ff" stroke="#639" stroke-width="2"/>
+<text x="150" y="136" font-size="17" fill="#123" text-anchor="middle" font-weight="bold">USB 端子台アダプタ</text>
+<text x="150" y="156" font-size="12" fill="#444" text-anchor="middle">バッテリーの USB-A の口に差す</text>
+<text x="56" y="190" font-size="15" fill="#d11" text-anchor="start" font-weight="bold">V+（一番上）</text>
+<text x="56" y="222" font-size="15" fill="#111" text-anchor="start" font-weight="bold">−（一番下）</text>
+<text x="56" y="243" font-size="12" fill="#639" text-anchor="start">D−・D+ は、何もつながない</text>
+<rect x="380" y="100" width="260" height="290" rx="12" fill="#ffe3e3" stroke="#c44" stroke-width="3"/>
+<text x="510" y="124" font-size="15" fill="#a22" text-anchor="middle" font-weight="bold">ブレッドボード（赤い小さな板）</text>
+<rect x="380" y="170" width="70" height="150" rx="6" fill="#fff" stroke="#d11" stroke-width="3"/>
+<text x="415" y="200" font-size="14" fill="#d11" text-anchor="middle" font-weight="bold">グループA</text>
+<text x="415" y="220" font-size="14" fill="#d11" text-anchor="middle" font-weight="bold">＝ +5V</text>
+<text x="415" y="250" font-size="12" fill="#555" text-anchor="middle">縦に5つ</text>
+<text x="415" y="266" font-size="12" fill="#555" text-anchor="middle">つながった穴</text>
+<rect x="550" y="170" width="70" height="150" rx="6" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="585" y="200" font-size="14" fill="#111" text-anchor="middle" font-weight="bold">グループB</text>
+<text x="585" y="220" font-size="14" fill="#111" text-anchor="middle" font-weight="bold">＝ GND</text>
+<text x="585" y="250" font-size="12" fill="#555" text-anchor="middle">縦に5つ</text>
+<text x="585" y="266" font-size="12" fill="#555" text-anchor="middle">つながった穴</text>
+<rect x="480" y="225" width="40" height="40" rx="8" fill="#223" stroke="#000" stroke-width="2"/>
+<text x="500" y="250" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">470</text>
+<text x="500" y="284" font-size="11" fill="#a00" text-anchor="middle">コンデンサ</text>
+<text x="500" y="298" font-size="11" fill="#a00" text-anchor="middle">+足→A  −足→B</text>
+<rect x="760" y="100" width="290" height="160" rx="10" fill="#fff0f0" stroke="#a33" stroke-width="2"/>
+<text x="905" y="126" font-size="17" fill="#123" text-anchor="middle" font-weight="bold">サーボ（SG90-HV）1個</text>
+<text x="905" y="146" font-size="12" fill="#444" text-anchor="middle">机にテープで固定。羽根は付けない</text>
+<text x="772" y="175" font-size="14" fill="#d11" text-anchor="start" font-weight="bold">赤（+）→ グループA</text>
+<text x="772" y="203" font-size="14" fill="#7a4a1a" text-anchor="start" font-weight="bold">茶（−）→ グループB</text>
+<text x="772" y="231" font-size="13" fill="#f08000" text-anchor="start" font-weight="bold">橙（信号）→ ESP32 の GPIO25</text>
+<rect x="380" y="430" width="340" height="140" rx="10" fill="#eef3ff" stroke="#355" stroke-width="2"/>
+<text x="400" y="500" font-size="17" fill="#123" text-anchor="start" font-weight="bold">ESP32 基板</text>
+<text x="400" y="522" font-size="12" fill="#444" text-anchor="start">USB でパソコンにつなぐ（電気は、パソコンから）</text>
+<circle cx="700" cy="430" r="7" fill="#ff8c00" stroke="#000"/>
+<text x="688" y="456" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GPIO25</text>
+<circle cx="585" cy="430" r="7" fill="#222" stroke="#000"/>
+<text x="597" y="456" font-size="14" fill="#111" text-anchor="start" font-weight="bold">GND</text>
+<rect x="800" y="450" width="240" height="100" rx="10" fill="#eee" stroke="#666" stroke-width="2"/>
+<text x="920" y="476" font-size="17" fill="#123" text-anchor="middle" font-weight="bold">パソコン</text>
+<text x="920" y="496" font-size="12" fill="#444" text-anchor="middle">ESP32 の USB-C へ（電気と、プログラム）</text>
+<text x="40" y="610" font-size="13" fill="#111" text-anchor="start">① 電気は、バッテリー → 端子台 → ブレッドボード → サーボ</text>
+<text x="40" y="638" font-size="13" fill="#a00" text-anchor="start">② ESP32 の GND も、グループB（GND）につなぐ。</text>
+<text x="40" y="658" font-size="13" fill="#a00" text-anchor="start">　 つなぎ忘れると、サーボが暴れる。</text>
+<text x="40" y="686" font-size="13" fill="#111" text-anchor="start">③ 順番：配線 → 見直し → ESP32 の USB → バッテリー差す</text>
+<text x="40" y="706" font-size="13" fill="#111" text-anchor="start">　 外すとき：バッテリーを先に外す</text>
+<path d="M260 185 L330 185 L330 200 L380 200" fill="none" stroke="#d11" stroke-width="4" stroke-linejoin="round"/>
+<path d="M260 222 L300 222 L300 360 L585 360 L585 320" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
+<path d="M760 155 L415 155 L415 170" fill="none" stroke="#d11" stroke-width="3" stroke-linejoin="round"/>
+<path d="M760 200 L620 200" fill="none" stroke="#7a4a1a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M760 235 L700 235 L700 430" fill="none" stroke="#f08000" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 4"/>
+<path d="M585 430 L585 320" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<path d="M450 245 L480 245" fill="none" stroke="#d11" stroke-width="3" stroke-linejoin="round"/>
+<path d="M520 245 L550 245" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<path d="M720 500 L800 500" fill="none" stroke="#7a3fb0" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="380" cy="200" r="6" fill="#d11"/>
+<circle cx="415" cy="170" r="6" fill="#d11"/>
+<circle cx="620" cy="200" r="6" fill="#222"/>
+<circle cx="585" cy="320" r="6" fill="#222"/>
+<circle cx="585" cy="360" r="6" fill="#222"/></svg>

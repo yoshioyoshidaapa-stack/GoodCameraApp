@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1760" width="1400" height="1760" font-family="Noto Sans CJK JP, WenQuanYi Zen Hei, Hiragino Sans, Yu Gothic, sans-serif"><rect width="1400" height="1760" fill="#fafafa"/><text x="700" y="48" font-size="34" fill="#123" text-anchor="middle" font-weight="bold">サーボ1個の試験　つなぎ方（中学生にもわかる版）</text>
+<text x="700" y="80" font-size="20" fill="#a00" text-anchor="middle" font-weight="bold">かならず「電気を切った状態」で、ぜんぶ つないでから、最後に電気を入れます。</text>
+<text x="700" y="108" font-size="16" fill="#666" text-anchor="middle">※ 設計図です。実機では まだ試していません。線の色は、この図の中だけの意味です。</text>
+<rect x="30" y="130" width="660" height="400" rx="14" fill="#ffffff" stroke="#7a3fb0" stroke-width="4"/>
+<rect x="30" y="130" width="660" height="52" rx="14" fill="#7a3fb0" stroke="#7a3fb0" stroke-width="2"/>
+<text x="48" y="166" font-size="26" fill="#fff" text-anchor="start" font-weight="bold">STEP 1　端子台アダプタに 線をつなぐ</text>
+<rect x="370" y="220" width="200" height="240" rx="10" fill="#222" stroke="#000" stroke-width="2"/>
+<rect x="570" y="295" width="100" height="90" rx="4" fill="#bbb" stroke="#666" stroke-width="2"/>
+<text x="620" y="335" font-size="20" fill="#333" text-anchor="middle" font-weight="bold">USB</text>
+<text x="620" y="362" font-size="14" fill="#333" text-anchor="middle">バッテリーへ</text>
+<rect x="280" y="220" width="90" height="240" rx="6" fill="#2e9e4a" stroke="#146a2a" stroke-width="2"/>
+<circle cx="325" cy="270" r="16" fill="#d9d9d9" stroke="#555" stroke-width="2"/>
+<line x1="315" y1="270" x2="335" y2="270" stroke="#555" stroke-width="3"/>
+<circle cx="325" cy="325" r="16" fill="#d9d9d9" stroke="#555" stroke-width="2"/>
+<line x1="315" y1="325" x2="335" y2="325" stroke="#555" stroke-width="3"/>
+<circle cx="325" cy="380" r="16" fill="#d9d9d9" stroke="#555" stroke-width="2"/>
+<line x1="315" y1="380" x2="335" y2="380" stroke="#555" stroke-width="3"/>
+<circle cx="325" cy="435" r="16" fill="#d9d9d9" stroke="#555" stroke-width="2"/>
+<line x1="315" y1="435" x2="335" y2="435" stroke="#555" stroke-width="3"/>
+<text x="386" y="277" font-size="20" fill="#ff8a8a" text-anchor="start" font-weight="bold">V+（プラス）</text>
+<text x="386" y="332" font-size="16" fill="#aaa" text-anchor="start">D−（つながない）</text>
+<text x="386" y="387" font-size="16" fill="#aaa" text-anchor="start">D+（つながない）</text>
+<text x="386" y="442" font-size="20" fill="#ffffff" text-anchor="start" font-weight="bold">−（マイナス）</text>
+<path d="M60 270 L310 270" fill="none" stroke="#d11" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 435 L310 435" fill="none" stroke="#222" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60" y="254" font-size="21" fill="#d11" text-anchor="start" font-weight="bold">赤い線</text>
+<text x="60" y="419" font-size="21" fill="#111" text-anchor="start" font-weight="bold">黒い線</text>
+<text x="60" y="492" font-size="20" fill="#111" text-anchor="start" font-weight="bold">線の先を 5mm むいて、ねじで しっかり止める</text>
+<text x="60" y="518" font-size="17" fill="#a00" text-anchor="start">（細い銅の線が、となりに さわらないように）</text>
+<rect x="710" y="130" width="660" height="400" rx="14" fill="#ffffff" stroke="#c44" stroke-width="4"/>
+<rect x="710" y="130" width="660" height="52" rx="14" fill="#c44" stroke="#c44" stroke-width="2"/>
+<text x="728" y="166" font-size="26" fill="#fff" text-anchor="start" font-weight="bold">STEP 2　ブレッドボードに さす</text>
+<text x="1062" y="206" font-size="16" fill="#333" text-anchor="middle">縦に５つの穴は、中で つながっている</text>
+<rect x="960" y="220" width="204" height="190" rx="12" fill="#f4b4b4" stroke="#a22" stroke-width="3"/>
+<circle cx="1004" cy="292" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1004" cy="314" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1004" cy="336" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1004" cy="358" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1004" cy="380" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1062" cy="292" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1062" cy="314" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1062" cy="336" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1062" cy="358" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1062" cy="380" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1120" cy="292" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1120" cy="314" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1120" cy="336" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1120" cy="358" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<circle cx="1120" cy="380" r="5" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1"/>
+<rect x="984" y="276" width="40" height="118" rx="10" fill="#fff" stroke="#d11" stroke-width="3"/>
+<rect x="1042" y="276" width="40" height="118" rx="10" fill="#fff" stroke="#222" stroke-width="3"/>
+<circle cx="1004" cy="292" r="5" fill="#d11" stroke="#600" stroke-width="1"/>
+<circle cx="1062" cy="292" r="5" fill="#555" stroke="#000" stroke-width="1"/>
+<circle cx="1004" cy="314" r="5" fill="#d11" stroke="#600" stroke-width="1"/>
+<circle cx="1062" cy="314" r="5" fill="#555" stroke="#000" stroke-width="1"/>
+<circle cx="1004" cy="336" r="5" fill="#d11" stroke="#600" stroke-width="1"/>
+<circle cx="1062" cy="336" r="5" fill="#555" stroke="#000" stroke-width="1"/>
+<circle cx="1004" cy="358" r="5" fill="#d11" stroke="#600" stroke-width="1"/>
+<circle cx="1062" cy="358" r="5" fill="#555" stroke="#000" stroke-width="1"/>
+<circle cx="1004" cy="380" r="5" fill="#d11" stroke="#600" stroke-width="1"/>
+<circle cx="1062" cy="380" r="5" fill="#555" stroke="#000" stroke-width="1"/>
+<text x="1004" y="250" font-size="26" fill="#d11" text-anchor="middle" font-weight="bold">Ａ</text>
+<text x="1062" y="250" font-size="26" fill="#111" text-anchor="middle" font-weight="bold">Ｂ</text>
+<text x="1004" y="268" font-size="14" fill="#d11" text-anchor="middle" font-weight="bold">＋5V</text>
+<text x="1062" y="268" font-size="14" fill="#111" text-anchor="middle" font-weight="bold">GND</text>
+<path d="M920 292 L1004 292" fill="none" stroke="#d11" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="914" y="298" font-size="16" fill="#d11" text-anchor="end" font-weight="bold">端子台の赤から</text>
+<path d="M920 314 L1004 314" fill="none" stroke="#d11" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="914" y="320" font-size="16" fill="#d11" text-anchor="end" font-weight="bold">サーボの赤へ</text>
+<path d="M1062 292 L1204 292" fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1210" y="298" font-size="16" fill="#222" text-anchor="start" font-weight="bold">端子台の黒から</text>
+<path d="M1062 314 L1204 314" fill="none" stroke="#7a4a1a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1210" y="320" font-size="16" fill="#7a4a1a" text-anchor="start" font-weight="bold">サーボの茶へ</text>
+<path d="M1062 336 L1204 336" fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1210" y="342" font-size="16" fill="#222" text-anchor="start" font-weight="bold">ESP32のGNDへ</text>
+<rect x="990" y="430" width="86" height="50" rx="12" fill="#223" stroke="#000" stroke-width="2"/>
+<text x="1033" y="460" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold">470µF</text>
+<path d="M1004 394 L1004 430" fill="none" stroke="#d11" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1062 394 L1062 430" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="982" y="460" font-size="16" fill="#d11" text-anchor="end" font-weight="bold">＋の足（長い）</text>
+<text x="1098" y="460" font-size="16" fill="#111" text-anchor="start" font-weight="bold">−の足（印のある側）</text>
+<text x="1040" y="518" font-size="18" fill="#a00" text-anchor="middle" font-weight="bold">コンデンサの向きは、まちがえない！（破裂することがある）</text>
+<rect x="30" y="560" width="660" height="400" rx="14" fill="#ffffff" stroke="#d6a010" stroke-width="4"/>
+<rect x="30" y="560" width="660" height="52" rx="14" fill="#d6a010" stroke="#d6a010" stroke-width="2"/>
+<text x="48" y="596" font-size="26" fill="#fff" text-anchor="start" font-weight="bold">STEP 3　サーボに 線をつなぐ</text>
+<rect x="60" y="640" width="200" height="100" rx="10" fill="#3a7bd5" stroke="#123a7a" stroke-width="3"/>
+<rect x="260" y="660" width="40" height="60" rx="4" fill="#ddd" stroke="#666" stroke-width="2"/>
+<text x="160" y="685" font-size="26" fill="#fff" text-anchor="middle" font-weight="bold">サーボ</text>
+<text x="160" y="712" font-size="16" fill="#fff" text-anchor="middle">（SG90-HV）</text>
+<path d="M90 740 L90 786" fill="none" stroke="#7a4a1a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120 740 L120 786" fill="none" stroke="#d11" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150 740 L150 786" fill="none" stroke="#f08000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="70" y="786" width="100" height="34" rx="6" fill="#222" stroke="#000" stroke-width="2"/>
+<text x="120" y="809" font-size="14" fill="#fff" text-anchor="middle">コネクタ</text>
+<path d="M90 820 L90 932 L360 932" fill="none" stroke="#7a4a1a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120 820 L120 906 L360 906" fill="none" stroke="#d11" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150 820 L150 880 L360 880" fill="none" stroke="#f08000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="370" y="887" font-size="20" fill="#f08000" text-anchor="start" font-weight="bold">橙（信号）→ ESP32 の D26</text>
+<text x="370" y="913" font-size="20" fill="#d11" text-anchor="start" font-weight="bold">赤（＋）→ ブレッドボードの Ａ</text>
+<text x="370" y="939" font-size="20" fill="#7a4a1a" text-anchor="start" font-weight="bold">茶（−）→ ブレッドボードの Ｂ</text>
+<text x="330" y="660" font-size="20" fill="#111" text-anchor="start" font-weight="bold">サーボは 机に テープで 固定</text>
+<text x="330" y="690" font-size="20" fill="#a00" text-anchor="start" font-weight="bold">白い羽根（うで）は つけない</text>
+<text x="330" y="730" font-size="22" fill="#a00" text-anchor="start" font-weight="bold">色を まちがえない！</text>
+<text x="330" y="760" font-size="20" fill="#7a4a1a" text-anchor="start" font-weight="bold">茶 ＝ マイナス</text>
+<text x="330" y="786" font-size="20" fill="#d11" text-anchor="start" font-weight="bold">赤 ＝ プラス</text>
+<text x="330" y="812" font-size="20" fill="#f08000" text-anchor="start" font-weight="bold">橙 ＝ 信号（しんごう）</text>
+<text x="330" y="845" font-size="17" fill="#333" text-anchor="start">ジャンパー線の針を、コネクタの穴に さす</text>
+<rect x="710" y="560" width="660" height="400" rx="14" fill="#ffffff" stroke="#1a8a8a" stroke-width="4"/>
+<rect x="710" y="560" width="660" height="52" rx="14" fill="#1a8a8a" stroke="#1a8a8a" stroke-width="2"/>
+<text x="728" y="596" font-size="26" fill="#fff" text-anchor="start" font-weight="bold">STEP 4　ESP32 に つなぐ</text>
+<text x="1040" y="640" font-size="19" fill="#333" text-anchor="middle" font-weight="bold">ESP32 の 上側の ピン（針）の列</text>
+<rect x="726" y="720" width="628" height="50" rx="6" fill="#1c1c1c" stroke="#000" stroke-width="2"/>
+<circle cx="754" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="759" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 759 712)">EN</text>
+<circle cx="795" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="800" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 800 712)">VP</text>
+<circle cx="836" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="841" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 841 712)">VN</text>
+<circle cx="877" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="882" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 882 712)">D34</text>
+<circle cx="918" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="923" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 923 712)">D35</text>
+<circle cx="959" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="964" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 964 712)">D32</text>
+<circle cx="1000" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="1005" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 1005 712)">D25</text>
+<circle cx="1041" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="1046" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 1046 712)">D33</text>
+<circle cx="1082" cy="745" r="9" fill="#f08000" stroke="#999" stroke-width="2"/>
+<text x="1087" y="712" font-size="16" fill="#f08000" text-anchor="start" font-weight="bold" transform="rotate(-90 1087 712)">D26</text>
+<circle cx="1123" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="1128" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 1128 712)">D27</text>
+<circle cx="1164" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="1169" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 1169 712)">D14</text>
+<circle cx="1205" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="1210" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 1210 712)">D12</text>
+<circle cx="1246" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="1251" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 1251 712)">D13</text>
+<circle cx="1287" cy="745" r="9" fill="#ffffff" stroke="#999" stroke-width="2"/>
+<text x="1292" y="712" font-size="16" fill="#111" text-anchor="start" font-weight="bold" transform="rotate(-90 1292 712)">GND</text>
+<circle cx="1328" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="1333" y="712" font-size="16" fill="#d11" text-anchor="start" font-weight="bold" transform="rotate(-90 1333 712)">VIN</text>
+<path d="M1082 758 L1082 830 L770 830" fill="none" stroke="#f08000" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="770" y="822" font-size="18" fill="#f08000" text-anchor="start" font-weight="bold">橙（サーボの信号）</text>
+<path d="M1287 758 L1287 870 L770 870" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="770" y="862" font-size="18" fill="#111" text-anchor="start" font-weight="bold">黒（ブレッドボードの Ｂ へ）</text>
+<line x1="1316" y1="728" x2="1340" y2="762" stroke="#d11" stroke-width="6"/><line x1="1340" y1="728" x2="1316" y2="762" stroke="#d11" stroke-width="6"/>
+<text x="1342" y="792" font-size="16" fill="#d11" text-anchor="end" font-weight="bold">さわらない</text>
+<text x="1040" y="914" font-size="19" fill="#111" text-anchor="middle" font-weight="bold">つなぐのは「穴（メス）」の ジャンパー線（オス-メス）</text>
+<text x="1040" y="942" font-size="19" fill="#a00" text-anchor="middle" font-weight="bold">下の列の 3V3 に 赤い線が さしてあったら、抜く</text>
+<rect x="30" y="990" width="1340" height="350" rx="14" fill="#ffffff" stroke="#2a6ad0" stroke-width="4"/>
+<rect x="30" y="990" width="1340" height="52" rx="14" fill="#2a6ad0" stroke="#2a6ad0" stroke-width="2"/>
+<text x="48" y="1026" font-size="26" fill="#fff" text-anchor="start" font-weight="bold">STEP 5　全体の つながり（かんたん図）</text>
+<rect x="60" y="1080" width="230" height="100" rx="12" fill="#fff4d6" stroke="#a60" stroke-width="3"/>
+<text x="175" y="1118" font-size="22" fill="#123" text-anchor="middle" font-weight="bold">バッテリー</text>
+<text x="175" y="1146" font-size="16" fill="#444" text-anchor="middle">USBの口①</text>
+<rect x="350" y="1080" width="240" height="100" rx="12" fill="#f3e9ff" stroke="#639" stroke-width="3"/>
+<text x="470" y="1118" font-size="22" fill="#123" text-anchor="middle" font-weight="bold">端子台アダプタ</text>
+<text x="470" y="1146" font-size="16" fill="#444" text-anchor="middle">V+ と −</text>
+<rect x="650" y="1070" width="260" height="120" rx="12" fill="#ffe3e3" stroke="#c44" stroke-width="3"/>
+<text x="780" y="1108" font-size="22" fill="#123" text-anchor="middle" font-weight="bold">ブレッドボード</text>
+<text x="780" y="1136" font-size="16" fill="#444" text-anchor="middle">A＝＋5V　B＝GND</text>
+<rect x="980" y="1070" width="300" height="120" rx="12" fill="#fff0f0" stroke="#a33" stroke-width="3"/>
+<text x="1130" y="1108" font-size="22" fill="#123" text-anchor="middle" font-weight="bold">サーボ</text>
+<text x="1130" y="1136" font-size="16" fill="#444" text-anchor="middle">電気（赤・茶）と信号（橙）</text>
+<rect x="650" y="1240" width="260" height="80" rx="12" fill="#eef3ff" stroke="#355" stroke-width="3"/>
+<text x="780" y="1278" font-size="22" fill="#123" text-anchor="middle" font-weight="bold">ESP32</text>
+<text x="780" y="1306" font-size="16" fill="#444" text-anchor="middle">D26 と GND</text>
+<rect x="980" y="1240" width="300" height="80" rx="12" fill="#eee" stroke="#666" stroke-width="3"/>
+<text x="1130" y="1278" font-size="22" fill="#123" text-anchor="middle" font-weight="bold">パソコン</text>
+<text x="1130" y="1306" font-size="16" fill="#444" text-anchor="middle">USBで電気とプログラム</text>
+<path d="M290 1130 L350 1130" fill="none" stroke="#d11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M590 1130 L650 1130" fill="none" stroke="#d11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M910 1130 L980 1130" fill="none" stroke="#d11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M780 1190 L780 1240" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M910 1280 L980 1280" fill="none" stroke="#7a3fb0" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1130 1190 L1130 1215 L940 1215 L940 1280 L910 1280" fill="none" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60" y="1240" font-size="21" fill="#a00" text-anchor="start" font-weight="bold">電気を入れる順番</text>
+<text x="60" y="1272" font-size="19" fill="#111" text-anchor="start">① ESP32 の USB を パソコンに つなぐ</text>
+<text x="60" y="1300" font-size="19" fill="#111" text-anchor="start">② バッテリーに 端子台アダプタを さす</text>
+<text x="60" y="1328" font-size="17" fill="#a00" text-anchor="start">（外すときは ②→① の順）</text>
+<rect x="30" y="1370" width="1340" height="350" rx="14" fill="#ffffff" stroke="#c0392b" stroke-width="4"/>
+<rect x="30" y="1370" width="1340" height="52" rx="14" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+<text x="48" y="1406" font-size="26" fill="#fff" text-anchor="start" font-weight="bold">STEP 6　電気を入れる前の 最終チェック（ぜんぶ ✔ できたらOK）</text>
+<rect x="60" y="1434" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="96" y="1452" font-size="20" fill="#111" text-anchor="start">赤い線は ＋5V（A）、黒い線は GND（B）に つながっている（逆じゃない）</text>
+<rect x="60" y="1468" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="96" y="1486" font-size="20" fill="#111" text-anchor="start">コンデンサの向きは 合っている（長い足が ＋、印のある側が −）</text>
+<rect x="60" y="1502" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="96" y="1520" font-size="20" fill="#111" text-anchor="start">ESP32 の GND が ブレッドボードの B に つながっている</text>
+<rect x="60" y="1536" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="96" y="1554" font-size="20" fill="#111" text-anchor="start">サーボの 橙 が D26、茶 が B、赤 が A に さしてある</text>
+<rect x="60" y="1570" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="96" y="1588" font-size="20" fill="#111" text-anchor="start">線の先の細い銅線が、となりの穴や端子に さわっていない</text>
+<rect x="60" y="1604" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="96" y="1622" font-size="20" fill="#111" text-anchor="start">ESP32 の 3V3 に さしてある赤い線を 抜いた</text>
+<rect x="60" y="1638" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="96" y="1656" font-size="20" fill="#111" text-anchor="start">サーボは テープで 固定し、羽根は つけていない</text>
+<text x="60" y="1706" font-size="19" fill="#a00" text-anchor="start" font-weight="bold">困ったら すぐ バッテリーを外す。ブーンと うなるだけで 回らない時も、すぐ外す。</text></svg>

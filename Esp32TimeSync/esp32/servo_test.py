@@ -12,7 +12,7 @@ def pwm(pin):
     return p
 
 
-d = drive.Drive(pwm)
+d = drive.Drive(pwm, stop_left=drive.STOP_US_LEFT, stop_right=drive.STOP_US_RIGHT)
 d.enabled = True
 try:
     for cmd in ("stop", "forward", "stop", "left", "stop", "right", "stop"):

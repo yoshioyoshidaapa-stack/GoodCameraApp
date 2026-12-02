@@ -5,6 +5,8 @@
 PIN_LEFT = 25  # 左のサーボの信号線をつなぐ GPIO 番号
 PIN_RIGHT = 26  # 右のサーボの信号線をつなぐ GPIO 番号
 STOP_US = 1500  # 止まる信号の長さ(マイクロ秒)。サーボによって、少しずれる(1450〜1550)
+STOP_US_LEFT = 1500  # 左のサーボが、ちょうど止まる信号の長さ。servo_sweep.py で調べて、直す
+STOP_US_RIGHT = 1500  # 右のサーボが、ちょうど止まる信号の長さ。servo_sweep.py で調べて、直す
 SPEED_US = 100  # 回る速さ。大きいほど速い(最大 500 くらい)。最初は小さく
 INVERT_LEFT = False  # 左のサーボが逆に回るなら True
 INVERT_RIGHT = True  # 右のサーボは、向きが左右反対につくので、ふつう True
@@ -74,13 +76,16 @@ def pulse_us(sign, invert, speed=SPEED_US, stop=STOP_US):
 
 class Drive:
     def __init__(self, pwm_factory, pin_left=PIN_LEFT, pin_right=PIN_RIGHT,
-                 invert_left=INVERT_LEFT, invert_right=INVERT_RIGHT, speed=SPEED_US, stop=STOP_US):
+                 invert_left=INVERT_LEFT, invert_right=INVERT_RIGHT, speed=SPEED_US, stop=STOP_US,
+                 stop_left=None, stop_right=None):
         self.left = pwm_factory(pin_left)
         self.right = pwm_factory(pin_right)
         self.invert_left = invert_left
         self.invert_right = invert_right
         self.speed = speed
         self.stop_us = stop
+        self.stop_left = stop if stop_left is None else stop_left  # 左右で、止まる長さが違ってもよい
+        self.stop_right = stop if stop_right is None else stop_right
         self.enabled = False  # 電源を入れた直後は、動かさない(BOOT ボタンで入れる)
         self.cmd = "stop"
         self._apply("stop")
@@ -91,8 +96,8 @@ class Drive:
 
     def _apply(self, cmd):
         sl, sr = wheel_signs(cmd)
-        self.left.duty_u16(self._duty(pulse_us(sl, self.invert_left, self.speed, self.stop_us)))
-        self.right.duty_u16(self._duty(pulse_us(sr, self.invert_right, self.speed, self.stop_us)))
+        self.left.duty_u16(self._duty(pulse_us(sl, self.invert_left, self.speed, self.stop_left)))
+        self.right.duty_u16(self._duty(pulse_us(sr, self.invert_right, self.speed, self.stop_right)))
         self.cmd = cmd
 
     def command(self, cmd):

@@ -244,6 +244,23 @@ def test_rear_sensor_stops_backing_up():
     assert pl.update(none, t + 500, "back", 20, rear=True) == "right", "後ろに物があれば、すぐ下がるのをやめて、回る(向きは、毎回入れ替わる)"
 
 
+def test_per_wheel_stop_length():
+    made = []
+
+    def factory(pin):
+        p = FakePwm(pin)
+        made.append(p)
+        return p
+
+    d = drive.Drive(factory, pin_left=25, pin_right=26, invert_left=False, invert_right=True,
+                    speed=100, stop=1500, stop_left=1480, stop_right=1420)
+    L, R = made
+    d.enabled = True
+    d.command("forward")
+    assert L.duty == drive.Drive._duty(1580), "左は、止まる長さ 1480 を基準に +100"
+    assert R.duty == drive.Drive._duty(1320), "右は、止まる長さ 1420 を基準に、反転して -100"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

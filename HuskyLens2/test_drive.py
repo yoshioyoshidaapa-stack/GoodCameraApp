@@ -261,6 +261,25 @@ def test_per_wheel_stop_length():
     assert R.duty == drive.Drive._duty(1320), "右は、止まる長さ 1420 を基準に、反転して -100"
 
 
+def test_asymmetric_speed_offsets():
+    assert drive.pulse_us(1, False, speed=120, stop=1440, speed_minus=100) == 1560, "長い側は +120"
+    assert drive.pulse_us(-1, False, speed=120, stop=1440, speed_minus=100) == 1340, "短い側は -100"
+    assert drive.pulse_us(1, True, speed=120, stop=1440, speed_minus=100) == 1340, "反転すると、短い側"
+    made = []
+
+    def factory(pin):
+        p = FakePwm(pin)
+        made.append(p)
+        return p
+
+    d = drive.Drive(factory, invert_left=False, invert_right=True, speed=120, speed_minus=100, stop=1440,
+                    stop_left=1440, stop_right=1440)
+    L, R = made
+    d.enabled = True
+    d.command("forward")
+    assert L.duty == drive.Drive._duty(1560) and R.duty == drive.Drive._duty(1340)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

@@ -359,7 +359,8 @@ def main():
                 p = machine.PWM(machine.Pin(pin), freq=50)
                 p.duty_u16(0)
                 return p
-            drive = drive_mod.Drive(_pwm, stop_left=drive_mod.STOP_US_LEFT, stop_right=drive_mod.STOP_US_RIGHT)
+            drive = drive_mod.Drive(_pwm, speed=drive_mod.SPEED_PLUS_US, speed_minus=drive_mod.SPEED_MINUS_US,
+                                    stop_left=drive_mod.STOP_US_LEFT, stop_right=drive_mod.STOP_US_RIGHT)
             planner = drive_mod.Planner()
         except Exception:
             drive = None  # サーボが使えなくても、画面は動かす

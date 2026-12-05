@@ -8,6 +8,10 @@ STOP_US = 1500  # 止まる信号の長さ(マイクロ秒)。サーボによっ
 STOP_US_LEFT = 1440  # 左のサーボが、ちょうど止まる信号の長さ。servo_sweep.py で調べて、直す(1個の実測 1420〜1460 の真ん中。左は未測定)
 STOP_US_RIGHT = 1440  # 右のサーボが、ちょうど止まる信号の長さ(実測: 1420〜1460 で止まった。真ん中の 1440)
 SPEED_US = 100  # 回る速さ。大きいほど速い(最大 500 くらい)。最初は小さく
+# 動画で測った実測(サーボ1個・無負荷): 止まる 1440 から -100 で 65 rpm、+100 で 57 rpm、+120 で 約 65 rpm。
+# 短い側と長い側で、同じ速さにするため、別々の差を使う。(信号が 止まる長さより長い側 = PLUS、短い側 = MINUS)
+SPEED_PLUS_US = 120
+SPEED_MINUS_US = 100
 INVERT_LEFT = False  # 左のサーボが逆に回るなら True
 INVERT_RIGHT = True  # 右のサーボは、向きが左右反対につくので、ふつう True
 # 判定(カメラの画面は横 640 ピクセル。中央は 320)
@@ -65,24 +69,28 @@ def wheel_signs(cmd):
     return (0, 0)
 
 
-def pulse_us(sign, invert, speed=SPEED_US, stop=STOP_US):
-    """回す向きと、サーボの向きの反転から、信号の長さ(マイクロ秒)を決める。0 は「信号を出さない」=止まる。"""
+def pulse_us(sign, invert, speed=SPEED_US, stop=STOP_US, speed_minus=None):
+    """回す向きと、サーボの向きの反転から、信号の長さ(マイクロ秒)を決める。0 は「信号を出さない」=止まる。
+    speed = 止まる長さより長い信号にするときの差。 speed_minus = 短い信号にするときの差(なければ speed と同じ)。"""
     if sign == 0:
         return 0
     if invert:
         sign = -sign
-    return stop + sign * speed
+    if sign > 0:
+        return stop + speed
+    return stop - (speed if speed_minus is None else speed_minus)
 
 
 class Drive:
     def __init__(self, pwm_factory, pin_left=PIN_LEFT, pin_right=PIN_RIGHT,
                  invert_left=INVERT_LEFT, invert_right=INVERT_RIGHT, speed=SPEED_US, stop=STOP_US,
-                 stop_left=None, stop_right=None):
+                 stop_left=None, stop_right=None, speed_minus=None):
         self.left = pwm_factory(pin_left)
         self.right = pwm_factory(pin_right)
         self.invert_left = invert_left
         self.invert_right = invert_right
         self.speed = speed
+        self.speed_minus = speed_minus
         self.stop_us = stop
         self.stop_left = stop if stop_left is None else stop_left  # 左右で、止まる長さが違ってもよい
         self.stop_right = stop if stop_right is None else stop_right
@@ -96,8 +104,8 @@ class Drive:
 
     def _apply(self, cmd):
         sl, sr = wheel_signs(cmd)
-        self.left.duty_u16(self._duty(pulse_us(sl, self.invert_left, self.speed, self.stop_left)))
-        self.right.duty_u16(self._duty(pulse_us(sr, self.invert_right, self.speed, self.stop_right)))
+        self.left.duty_u16(self._duty(pulse_us(sl, self.invert_left, self.speed, self.stop_left, self.speed_minus)))
+        self.right.duty_u16(self._duty(pulse_us(sr, self.invert_right, self.speed, self.stop_right, self.speed_minus)))
         self.cmd = cmd
 
     def command(self, cmd):

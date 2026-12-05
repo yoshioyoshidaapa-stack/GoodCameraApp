@@ -280,6 +280,25 @@ def test_asymmetric_speed_offsets():
     assert L.duty == drive.Drive._duty(1560) and R.duty == drive.Drive._duty(1340)
 
 
+def test_per_servo_speed_offsets():
+    made = []
+
+    def factory(pin):
+        p = FakePwm(pin)
+        made.append(p)
+        return p
+
+    d = drive.Drive(factory, invert_left=False, invert_right=True, stop=1440, stop_left=1440, stop_right=1440,
+                    speeds_left=(112, 116), speeds_right=(120, 100))
+    L, R = made
+    d.enabled = True
+    d.command("forward")
+    assert L.duty == drive.Drive._duty(1440 + 112), "左は 長い側の差 +112"
+    assert R.duty == drive.Drive._duty(1440 - 100), "右は 反転して 短い側の差 -100"
+    d.command("back")
+    assert L.duty == drive.Drive._duty(1440 - 116) and R.duty == drive.Drive._duty(1440 + 120)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

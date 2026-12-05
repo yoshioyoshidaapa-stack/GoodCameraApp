@@ -360,6 +360,7 @@ def main():
                 p.duty_u16(0)
                 return p
             drive = drive_mod.Drive(_pwm, speed=drive_mod.SPEED_PLUS_US, speed_minus=drive_mod.SPEED_MINUS_US,
+                                    speeds_left=drive_mod.SPEEDS_LEFT, speeds_right=drive_mod.SPEEDS_RIGHT,
                                     stop_left=drive_mod.STOP_US_LEFT, stop_right=drive_mod.STOP_US_RIGHT)
             planner = drive_mod.Planner()
         except Exception:

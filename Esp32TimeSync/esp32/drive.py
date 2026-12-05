@@ -12,6 +12,11 @@ SPEED_US = 100  # 回る速さ。大きいほど速い(最大 500 くらい)。�
 # 短い側と長い側で、同じ速さにするため、別々の差を使う。(信号が 止まる長さより長い側 = PLUS、短い側 = MINUS)
 SPEED_PLUS_US = 120
 SPEED_MINUS_US = 100
+# サーボごとの補正(動画で測った実測)。 (長い側の差, 短い側の差)。 約 65 rpm になるようにそろえてある。
+#   右(GPIO26)= 1個目のサーボ: 長い側 +120 → 約65 rpm / 短い側 -100 → 約65 rpm
+#   左(GPIO25)= 2個目のサーボ: 長い側 約+112 → 約65 rpm / 短い側 約-116 → 約65 rpm (2個目の -100: 60 rpm、-150: 76 rpm からの計算)
+SPEEDS_RIGHT = (120, 100)
+SPEEDS_LEFT = (112, 116)
 INVERT_LEFT = False  # 左のサーボが逆に回るなら True
 INVERT_RIGHT = True  # 右のサーボは、向きが左右反対につくので、ふつう True
 # 判定(カメラの画面は横 640 ピクセル。中央は 320)
@@ -84,13 +89,16 @@ def pulse_us(sign, invert, speed=SPEED_US, stop=STOP_US, speed_minus=None):
 class Drive:
     def __init__(self, pwm_factory, pin_left=PIN_LEFT, pin_right=PIN_RIGHT,
                  invert_left=INVERT_LEFT, invert_right=INVERT_RIGHT, speed=SPEED_US, stop=STOP_US,
-                 stop_left=None, stop_right=None, speed_minus=None):
+                 stop_left=None, stop_right=None, speed_minus=None, speeds_left=None, speeds_right=None):
         self.left = pwm_factory(pin_left)
         self.right = pwm_factory(pin_right)
         self.invert_left = invert_left
         self.invert_right = invert_right
         self.speed = speed
         self.speed_minus = speed_minus
+        # (長い側の差, 短い側の差)。 なければ、左右とも speed / speed_minus を使う
+        self.speeds_left = speeds_left if speeds_left is not None else (speed, speed if speed_minus is None else speed_minus)
+        self.speeds_right = speeds_right if speeds_right is not None else (speed, speed if speed_minus is None else speed_minus)
         self.stop_us = stop
         self.stop_left = stop if stop_left is None else stop_left  # 左右で、止まる長さが違ってもよい
         self.stop_right = stop if stop_right is None else stop_right
@@ -104,8 +112,8 @@ class Drive:
 
     def _apply(self, cmd):
         sl, sr = wheel_signs(cmd)
-        self.left.duty_u16(self._duty(pulse_us(sl, self.invert_left, self.speed, self.stop_left, self.speed_minus)))
-        self.right.duty_u16(self._duty(pulse_us(sr, self.invert_right, self.speed, self.stop_right, self.speed_minus)))
+        self.left.duty_u16(self._duty(pulse_us(sl, self.invert_left, self.speeds_left[0], self.stop_left, self.speeds_left[1])))
+        self.right.duty_u16(self._duty(pulse_us(sr, self.invert_right, self.speeds_right[0], self.stop_right, self.speeds_right[1])))
         self.cmd = cmd
 
     def command(self, cmd):

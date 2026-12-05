@@ -13,6 +13,7 @@ def pwm(pin):
 
 
 d = drive.Drive(pwm, speed=drive.SPEED_PLUS_US, speed_minus=drive.SPEED_MINUS_US,
+                speeds_left=drive.SPEEDS_LEFT, speeds_right=drive.SPEEDS_RIGHT,
                 stop_left=drive.STOP_US_LEFT, stop_right=drive.STOP_US_RIGHT)
 d.enabled = True
 try:

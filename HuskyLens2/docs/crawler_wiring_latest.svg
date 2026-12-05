@@ -81,11 +81,11 @@
 <circle cx="430" cy="270" r="7" fill="#222" stroke="#000"/>
 <text x="444" y="275" font-size="14" fill="#111" text-anchor="start" font-weight="bold">GND</text>
 <circle cx="650" cy="170" r="7" fill="#f08000" stroke="#000"/>
-<text x="636" y="175" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GPIO25</text>
+<text x="636" y="175" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GPIO27</text>
 <circle cx="650" cy="220" r="7" fill="#f08000" stroke="#000"/>
 <text x="636" y="225" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GPIO26</text>
 <circle cx="650" cy="270" r="7" fill="#7a9a20" stroke="#000"/>
-<text x="636" y="275" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GPIO27</text>
+<text x="636" y="275" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GPIO14</text>
 <circle cx="650" cy="320" r="7" fill="#7a9a20" stroke="#000"/>
 <text x="636" y="325" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GPIO33</text>
 <circle cx="650" cy="370" r="7" fill="#222" stroke="#000"/>
@@ -110,7 +110,7 @@
 <text x="140" y="606" font-size="12" fill="#7a3fb0" text-anchor="middle">口② USB ← </text>
 <rect x="800" y="110" width="260" height="130" rx="10" fill="#fff0f0" stroke="#a33" stroke-width="2"/>
 <text x="930" y="136" font-size="17" font-weight="bold" text-anchor="middle" fill="#511">左サーボ (SG90-HV)</text>
-<text x="812" y="155" font-size="13" fill="#a50" text-anchor="start">橙 信号 ← GPIO25</text>
+<text x="812" y="155" font-size="13" fill="#a50" text-anchor="start">橙 信号 ← GPIO27</text>
 <text x="812" y="175" font-size="13" fill="#d11" text-anchor="start">赤 (+) → +5V</text>
 <text x="812" y="195" font-size="13" fill="#111" text-anchor="start">茶 (−) → GND</text>
 <rect x="800" y="270" width="260" height="130" rx="10" fill="#fff0f0" stroke="#a33" stroke-width="2"/>
@@ -121,7 +121,7 @@
 <rect x="820" y="450" width="250" height="170" rx="10" fill="#fffbe0" stroke="#a80" stroke-width="2"/>
 <text x="945" y="476" font-size="17" font-weight="bold" text-anchor="middle" fill="#540">前方の距離センサー US-015</text>
 <text x="945" y="588" font-size="12" fill="#540" text-anchor="middle">車体の前の真ん中に、前向きで1個</text>
-<text x="832" y="505" font-size="13" fill="#111" text-anchor="start">Trig ← GPIO27</text>
+<text x="832" y="505" font-size="13" fill="#111" text-anchor="start">Trig ← GPIO14</text>
 <text x="832" y="555" font-size="13" fill="#111" text-anchor="start">Echo → 分圧 → GPIO33</text>
 <text x="940" y="612" font-size="12" fill="#d11" text-anchor="end">VCC</text>
 <text x="1030" y="612" font-size="12" fill="#111" text-anchor="end">GND</text>

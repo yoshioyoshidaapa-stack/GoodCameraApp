@@ -3,7 +3,7 @@
 # 回し始める 10 秒前から、画面でカウントダウンする。
 # 実行(Mac):     python3 -m mpremote connect /dev/cu.usbserial-8340 run servo_speed.py
 # 実行(Windows): py -m mpremote connect COM5 run servo_speed.py
-# 調べるサーボは GPIO26 につなぐ(PIN を 25 にすれば、GPIO25)。
+# 調べるサーボは GPIO26 につなぐ(PIN を 27 にすれば、GPIO27 = 左のサーボ)。
 import time
 import machine
 

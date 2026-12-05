@@ -99,7 +99,7 @@
 <path d="M90 820 L90 932 L360 932" fill="none" stroke="#7a4a1a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M120 820 L120 906 L360 906" fill="none" stroke="#d11" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M150 820 L150 880 L360 880" fill="none" stroke="#f08000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="370" y="887" font-size="19" fill="#f08000" text-anchor="start" font-weight="bold">橙（信号）→ 左は D25 ／ 右は D26</text>
+<text x="370" y="887" font-size="19" fill="#f08000" text-anchor="start" font-weight="bold">橙（信号）→ 左は D27 ／ 右は D26</text>
 <text x="370" y="913" font-size="20" fill="#d11" text-anchor="start" font-weight="bold">赤（＋）→ ブレッドボードの Ａ</text>
 <text x="370" y="939" font-size="20" fill="#7a4a1a" text-anchor="start" font-weight="bold">茶（−）→ ブレッドボードの Ｂ</text>
 <text x="330" y="660" font-size="20" fill="#111" text-anchor="start" font-weight="bold">2個とも 同じつなぎ方</text>
@@ -126,14 +126,14 @@
 <text x="923" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 923 712)">D35</text>
 <circle cx="959" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
 <text x="964" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 964 712)">D32</text>
-<circle cx="1000" cy="745" r="9" fill="#1a8a8a" stroke="#999" stroke-width="2"/>
-<text x="1005" y="712" font-size="16" fill="#1a8a8a" text-anchor="start" font-weight="bold" transform="rotate(-90 1005 712)">D25</text>
+<circle cx="1000" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="1005" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 1005 712)">D25</text>
 <circle cx="1041" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
 <text x="1046" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 1046 712)">D33</text>
 <circle cx="1082" cy="745" r="9" fill="#f08000" stroke="#999" stroke-width="2"/>
 <text x="1087" y="712" font-size="16" fill="#f08000" text-anchor="start" font-weight="bold" transform="rotate(-90 1087 712)">D26</text>
-<circle cx="1123" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
-<text x="1128" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 1128 712)">D27</text>
+<circle cx="1123" cy="745" r="9" fill="#1a8a8a" stroke="#999" stroke-width="2"/>
+<text x="1128" y="712" font-size="16" fill="#1a8a8a" text-anchor="start" font-weight="bold" transform="rotate(-90 1128 712)">D27</text>
 <circle cx="1164" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
 <text x="1169" y="712" font-size="16" fill="#666" text-anchor="start" transform="rotate(-90 1169 712)">D14</text>
 <circle cx="1205" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
@@ -144,8 +144,8 @@
 <text x="1292" y="712" font-size="16" fill="#111" text-anchor="start" font-weight="bold" transform="rotate(-90 1292 712)">GND</text>
 <circle cx="1328" cy="745" r="9" fill="#ccc" stroke="#999" stroke-width="2"/>
 <text x="1333" y="712" font-size="16" fill="#d11" text-anchor="start" font-weight="bold" transform="rotate(-90 1333 712)">VIN</text>
-<path d="M1000 758 L1000 810 L770 810" fill="none" stroke="#1a8a8a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="770" y="802" font-size="18" fill="#1a8a8a" text-anchor="start" font-weight="bold">左サーボの橙 → D25</text>
+<path d="M1123 758 L1123 810 L770 810" fill="none" stroke="#1a8a8a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="770" y="802" font-size="18" fill="#1a8a8a" text-anchor="start" font-weight="bold">左サーボの橙 → D27</text>
 <path d="M1082 758 L1082 840 L770 840" fill="none" stroke="#f08000" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="770" y="832" font-size="18" fill="#f08000" text-anchor="start" font-weight="bold">右サーボの橙 → D26</text>
 <path d="M1287 758 L1287 876 L770 876" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
@@ -171,7 +171,7 @@
 <text x="1130" y="1136" font-size="16" fill="#444" text-anchor="middle">電気（赤・茶）と信号（橙）</text>
 <rect x="650" y="1240" width="260" height="80" rx="12" fill="#eef3ff" stroke="#355" stroke-width="3"/>
 <text x="780" y="1278" font-size="22" fill="#123" text-anchor="middle" font-weight="bold">ESP32</text>
-<text x="780" y="1306" font-size="16" fill="#444" text-anchor="middle">D25（左）D26（右）と GND</text>
+<text x="780" y="1306" font-size="16" fill="#444" text-anchor="middle">D27（左）D26（右）と GND</text>
 <rect x="980" y="1240" width="300" height="80" rx="12" fill="#eee" stroke="#666" stroke-width="3"/>
 <text x="1130" y="1278" font-size="22" fill="#123" text-anchor="middle" font-weight="bold">パソコン</text>
 <text x="1130" y="1306" font-size="16" fill="#444" text-anchor="middle">USBで電気とプログラム</text>
@@ -195,7 +195,7 @@
 <rect x="60" y="1502" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>
 <text x="96" y="1520" font-size="20" fill="#111" text-anchor="start">ESP32 の GND が ブレッドボードの B に つながっている</text>
 <rect x="60" y="1536" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>
-<text x="96" y="1554" font-size="20" fill="#111" text-anchor="start">左サーボの 橙 が D25、右サーボの 橙 が D26。 茶は どちらも B、赤は どちらも A</text>
+<text x="96" y="1554" font-size="20" fill="#111" text-anchor="start">左サーボの 橙 が D27、右サーボの 橙 が D26。 茶は どちらも B、赤は どちらも A</text>
 <rect x="60" y="1570" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>
 <text x="96" y="1588" font-size="20" fill="#111" text-anchor="start">線の先の細い銅線が、となりの穴や端子に さわっていない</text>
 <rect x="60" y="1604" width="22" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="2"/>

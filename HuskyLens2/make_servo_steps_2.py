@@ -85,7 +85,7 @@ rect(X+40,Y+226,100,34,"#222","#000",2,6); text(X+90,Y+249,"コネクタ",14,"#f
 lv={BRN:Y+372,RED:Y+346,ORG:Y+320}
 for p,c in zip(px,cols3):
     line([(p,Y+260),(p,lv[c]),(X+330,lv[c])],c,6)
-text(X+340,lv[ORG]+7,"橙（信号）→ 左は D25 ／ 右は D26",19,ORG,bold=True)
+text(X+340,lv[ORG]+7,"橙（信号）→ 左は D27 ／ 右は D26",19,ORG,bold=True)
 text(X+340,lv[RED]+7,"赤（＋）→ ブレッドボードの Ａ",20,RED,bold=True)
 text(X+340,lv[BRN]+7,"茶（−）→ ブレッドボードの Ｂ",20,BRN,bold=True)
 text(X+300,Y+100,"2個とも 同じつなぎ方",20,"#111",bold=True)
@@ -105,15 +105,15 @@ for i,p in enumerate(pins):
     cx=px0+i*pw+14
     col="#ccc"
     if p=="D26": col="#f08000"
-    if p=="D25": col="#1a8a8a"
+    if p=="D27": col="#1a8a8a"
     if p=="GND": col="#ffffff"
     circ(cx,Y+185,9,col,"#999",2)
-    lc={"D26":ORG,"D25":"#1a8a8a","GND":"#111","VIN":"#d11"}.get(p,"#666")
-    bold=' font-weight="bold"' if p in ("D25","D26","GND","VIN") else ""
+    lc={"D26":ORG,"D27":"#1a8a8a","GND":"#111","VIN":"#d11"}.get(p,"#666")
+    bold=' font-weight="bold"' if p in ("D27","D26","GND","VIN") else ""
     add('<text x="%d" y="%d" font-size="16" fill="%s" text-anchor="start"%s transform="rotate(-90 %d %d)">%s</text>'%(cx+5,Y+152,lc,bold,cx+5,Y+152,p))
-i26=pins.index("D26"); i25=pins.index("D25"); iG=pins.index("GND"); iV=pins.index("VIN")
+i26=pins.index("D26"); i25=pins.index("D27"); iG=pins.index("GND"); iV=pins.index("VIN")
 cx26=px0+i26*pw+14; cx25=px0+i25*pw+14; cxG=px0+iG*pw+14; cxV=px0+iV*pw+14
-line([(cx25,Y+198),(cx25,Y+250),(X+60,Y+250)],"#1a8a8a",8); text(X+60,Y+242,"左サーボの橙 → D25",18,"#1a8a8a",bold=True)
+line([(cx25,Y+198),(cx25,Y+250),(X+60,Y+250)],"#1a8a8a",8); text(X+60,Y+242,"左サーボの橙 → D27",18,"#1a8a8a",bold=True)
 line([(cx26,Y+198),(cx26,Y+280),(X+60,Y+280)],ORG,8); text(X+60,Y+272,"右サーボの橙 → D26",18,ORG,bold=True)
 line([(cxG,Y+198),(cxG,Y+316),(X+60,Y+316)],BLK,8); text(X+60,Y+308,"黒（ブレッドボードの Ｂ へ）",18,"#111",bold=True)
 add('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#d11" stroke-width="6"/><line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#d11" stroke-width="6"/>'%(cxV-12,Y+168,cxV+12,Y+202,cxV+12,Y+168,cxV-12,Y+202))
@@ -131,7 +131,7 @@ nbox(60,Y+90,230,100,"#fff4d6","#a60","バッテリー","USBの口①")
 nbox(350,Y+90,240,100,"#f3e9ff","#639","端子台アダプタ","V+ と −")
 nbox(650,Y+80,260,120,"#ffe3e3","#c44","ブレッドボード","A＝＋5V　B＝GND")
 nbox(980,Y+80,300,120,"#fff0f0","#a33","サーボ ×2（左・右）","電気（赤・茶）と信号（橙）")
-nbox(650,Y+250,260,80,"#eef3ff","#355","ESP32","D25（左）D26（右）と GND")
+nbox(650,Y+250,260,80,"#eef3ff","#355","ESP32","D27（左）D26（右）と GND")
 nbox(980,Y+250,300,80,"#eee","#666","パソコン","USBで電気とプログラム")
 line([(290,Y+140),(350,Y+140)],RED,8); line([(590,Y+140),(650,Y+140)],RED,8)
 line([(910,Y+140),(980,Y+140)],RED,8)
@@ -149,7 +149,7 @@ panel(X,Y,1340,350,6,"電気を入れる前の 最終チェック（ぜんぶ �
 chk=["赤い線は ＋5V（A）、黒い線は GND（B）に つながっている（逆じゃない）",
      "コンデンサの向きは 合っている（長い足が ＋、印のある側が −）",
      "ESP32 の GND が ブレッドボードの B に つながっている",
-     "左サーボの 橙 が D25、右サーボの 橙 が D26。 茶は どちらも B、赤は どちらも A",
+     "左サーボの 橙 が D27、右サーボの 橙 が D26。 茶は どちらも B、赤は どちらも A",
      "線の先の細い銅線が、となりの穴や端子に さわっていない",
      "ESP32 の 3V3 に さしてある赤い線を 抜いた",
      "サーボ2個は テープで 固定。 車輪は 机に さわらず 浮いている"]

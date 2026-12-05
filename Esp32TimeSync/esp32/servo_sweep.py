@@ -2,7 +2,7 @@
 # 1回に 2 秒ずつ、1300 → 1700 マイクロ秒(20 きざみ)。 画面に出る数字と、サーボの様子(止まる/右に回る/左に回る)をメモする。
 # 実行(Mac):     python3 -m mpremote connect /dev/cu.usbserial-8340 run servo_sweep.py
 # 実行(Windows): py -m mpremote connect COM5 run servo_sweep.py
-# 調べる側のサーボは、GPIO26 につなぐ(下の PIN を 25 にすれば、GPIO25 を調べる)。
+# 調べる側のサーボは、GPIO26 につなぐ(下の PIN を 27 にすれば、GPIO27 = 左のサーボ を調べる)。
 import time
 import machine
 

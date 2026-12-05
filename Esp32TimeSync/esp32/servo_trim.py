@@ -6,13 +6,13 @@
 import time
 import machine
 
-pins = (25, 26)
+pins = (27, 26)
 pwms = []
 for p in pins:
     pw = machine.PWM(machine.Pin(p), freq=50)
     pw.duty_u16(int(1500 * 65535 // 20000))
     pwms.append(pw)
-print("1500 マイクロ秒の信号を、GPIO25 と GPIO26 に出しています。サーボが止まるように、調整ネジを回す。")
+print("1500 マイクロ秒の信号を、GPIO27 と GPIO26 に出しています。サーボが止まるように、調整ネジを回す。")
 try:
     while True:
         time.sleep(1)

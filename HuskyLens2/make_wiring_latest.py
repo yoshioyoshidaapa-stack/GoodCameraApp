@@ -80,7 +80,7 @@ box(430,110,220,330,"#eef3ff","#355","ESP32 基板","(ideaspark 液晶つき)")
 text(352,124,"USB-C ← 口①",11,USB)
 for y,col,lab in ((170,GRN,"D21 (SDA)"),(220,BLU,"D22 (SCL)"),(270,"#222","GND")):
     pin(430,y,col); text(444,y+5,lab,14,"#111",bold=True)
-for y,col,lab in ((170,ORG,"GPIO25"),(220,ORG,"GPIO26"),(270,OLV,"GPIO27"),(320,OLV,"GPIO33"),(370,"#222","GND"),(395,CY,"3V3"),(420,TEAL,"GPIO13")):
+for y,col,lab in ((170,ORG,"GPIO27"),(220,ORG,"GPIO26"),(270,OLV,"GPIO14"),(320,OLV,"GPIO33"),(370,"#222","GND"),(395,CY,"3V3"),(420,TEAL,"GPIO13")):
     pin(650,y,col); text(636,y+5,lab,14,"#111","end",True)
 box(430,486,220,150,"#eaf7ea","#363","HuskyLens2 電源ボード","PWR IN の USB-C に給電(口③)",  "#131")
 for y,lab in ((540,"黒 GND"),(565,"青 SCL"),(590,"緑 SDA")): text(440,y+4,lab,12); 
@@ -90,11 +90,11 @@ box(30,530,200,110,"#f3e9ff","#639","USB 端子台","口②の USB から取り�
 text(160,632,"+5V",13,RED,"end",True); text(100,632,"GND",13,"#111","end",True)
 text(140,606,"口② USB ← ",12,USB,"middle")
 box(800,110,260,130,"#fff0f0","#a33","左サーボ (SG90-HV)",None,"#511")
-text(812,155,"橙 信号 ← GPIO25",13,"#a50"); text(812,175,"赤 (+) → +5V",13,RED); text(812,195,"茶 (−) → GND",13)
+text(812,155,"橙 信号 ← GPIO27",13,"#a50"); text(812,175,"赤 (+) → +5V",13,RED); text(812,195,"茶 (−) → GND",13)
 box(800,270,260,130,"#fff0f0","#a33","右サーボ (SG90-HV)",None,"#511")
 text(812,315,"橙 信号 ← GPIO26",13,"#a50"); text(812,335,"赤 (+) → +5V",13,RED); text(812,355,"茶 (−) → GND",13)
 box(820,450,250,170,"#fffbe0","#a80","前方の距離センサー US-015",None,"#540"); text(945,588,"車体の前の真ん中に、前向きで1個",12,"#540","middle")
-text(832,505,"Trig ← GPIO27",13); text(832,555,"Echo → 分圧 → GPIO33",13)
+text(832,505,"Trig ← GPIO14",13); text(832,555,"Echo → 分圧 → GPIO33",13)
 text(940,612,"VCC",12,RED,"end"); text(1030,612,"GND",12,"#111","end")
 # rear IR obstacle sensor box
 box(620,770,260,120,"#eefaf5","#3a8","後ろの赤外線センサー KY-032",None,"#134")

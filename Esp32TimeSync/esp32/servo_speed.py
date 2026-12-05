@@ -22,6 +22,7 @@ def countdown(n):
 
 
 pw = machine.PWM(machine.Pin(PIN), freq=50)
+pw.duty_u16(0)  # 作った直後は、信号を出さない(これがないと、カウントダウン中にサーボがゆっくり回ることがある)
 try:
     for i, off in enumerate(OFFSETS):
         us = STOP_US + off

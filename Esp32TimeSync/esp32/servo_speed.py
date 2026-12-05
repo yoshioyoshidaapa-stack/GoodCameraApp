@@ -9,6 +9,7 @@ import machine
 PIN = 26
 STOP_US = 1440  # 止まる信号の長さ(servo_sweep.py の結果)
 OFFSETS = (-250, -200, -150, -100, 100, 150, 200, 250)  # 止まる長さからの差(マイクロ秒)。 マイナス = 短い信号
+PAUSE_S = 60  # 次の試験までの待ち時間(秒)。 結果をメモする時間
 
 pw = machine.PWM(machine.Pin(PIN), freq=50)
 try:
@@ -18,8 +19,8 @@ try:
         pw.duty_u16(int(us * 65535 // 20000))
         time.sleep(5)
         pw.duty_u16(0)  # 止める
-        print("  停止。 次まで 3 秒")
-        time.sleep(3)
+        print("  停止。 次まで %d 秒 (結果をメモしてください)" % PAUSE_S)
+        time.sleep(PAUSE_S)
 finally:
     pw.duty_u16(0)
     print("done")

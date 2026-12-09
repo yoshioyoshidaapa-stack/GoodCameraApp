@@ -6,21 +6,8 @@
 <path d="M430 270 L405 270 L405 540 L430 540" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
 <path d="M650 170 L740 170 L740 150 L800 150" fill="none" stroke="#f08000" stroke-width="3" stroke-linejoin="round"/>
 <path d="M650 220 L720 220 L720 310 L800 310" fill="none" stroke="#f08000" stroke-width="3" stroke-linejoin="round"/>
-<path d="M650 270 L700 270 L700 388" fill="none" stroke="#7a9a20" stroke-width="3" stroke-linejoin="round"/>
-<path d="M700 402 L700 500 L820 500" fill="none" stroke="#7a9a20" stroke-width="3" stroke-linejoin="round"/>
+<path d="M650 270 L700 270 L700 500 L820 500" fill="none" stroke="#7a9a20" stroke-width="3" stroke-linejoin="round"/>
 <path d="M650 320 L670 320 L670 550 L820 550" fill="none" stroke="#7a9a20" stroke-width="3" stroke-linejoin="round"/>
-<path d="M650 395 L710 395" fill="none" stroke="#c60" stroke-width="3" stroke-linejoin="round"/>
-<line x1="710" y1="395" x2="710" y2="493" stroke="#c60" stroke-width="3"/>
-<line x1="710" y1="507" x2="710" y2="543" stroke="#c60" stroke-width="3"/>
-<line x1="710" y1="557" x2="710" y2="693" stroke="#c60" stroke-width="3"/>
-<line x1="710" y1="707" x2="710" y2="723" stroke="#c60" stroke-width="3"/>
-<line x1="710" y1="737" x2="710" y2="770" stroke="#c60" stroke-width="3"/>
-<path d="M650 420 L690 420" fill="none" stroke="#1a8a8a" stroke-width="3" stroke-linejoin="round"/>
-<line x1="690" y1="420" x2="690" y2="543" stroke="#1a8a8a" stroke-width="3"/>
-<line x1="690" y1="557" x2="690" y2="693" stroke="#1a8a8a" stroke-width="3"/>
-<line x1="690" y1="707" x2="690" y2="723" stroke="#1a8a8a" stroke-width="3"/>
-<line x1="690" y1="737" x2="690" y2="770" stroke="#1a8a8a" stroke-width="3"/>
-<path d="M760 730 L760 770" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
 <path d="M160 700 L1100 700" fill="none" stroke="#d11" stroke-width="4" stroke-linejoin="round"/>
 <path d="M100 730 L1130 730" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
 <path d="M160 640 L160 700" fill="none" stroke="#d11" stroke-width="4" stroke-linejoin="round"/>
@@ -60,7 +47,6 @@
 <circle cx="1130" cy="200" r="5" fill="#222"/>
 <circle cx="1130" cy="360" r="5" fill="#222"/>
 <circle cx="740" cy="550" r="5" fill="#7a9a20"/>
-<circle cx="760" cy="730" r="5" fill="#222"/>
 <rect x="30" y="110" width="200" height="330" rx="10" fill="#fff4d6" stroke="#a60" stroke-width="2"/>
 <text x="130" y="136" font-size="17" font-weight="bold" text-anchor="middle" fill="#520">モバイルバッテリー</text>
 <text x="130" y="154" font-size="12" text-anchor="middle" fill="#444">出力 1A 以上 × 3口</text>
@@ -90,10 +76,6 @@
 <text x="636" y="325" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GPIO33</text>
 <circle cx="650" cy="370" r="7" fill="#222" stroke="#000"/>
 <text x="636" y="375" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GND</text>
-<circle cx="650" cy="395" r="7" fill="#c60" stroke="#000"/>
-<text x="636" y="400" font-size="14" fill="#111" text-anchor="end" font-weight="bold">3V3</text>
-<circle cx="650" cy="420" r="7" fill="#1a8a8a" stroke="#000"/>
-<text x="636" y="425" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GPIO13</text>
 <rect x="430" y="486" width="220" height="150" rx="10" fill="#eaf7ea" stroke="#363" stroke-width="2"/>
 <text x="540" y="512" font-size="17" font-weight="bold" text-anchor="middle" fill="#131">HuskyLens2 電源ボード</text>
 <text x="540" y="530" font-size="12" text-anchor="middle" fill="#444">PWR IN の USB-C に給電(口③)</text>
@@ -125,15 +107,6 @@
 <text x="832" y="555" font-size="13" fill="#111" text-anchor="start">Echo → 分圧 → GPIO33</text>
 <text x="940" y="612" font-size="12" fill="#d11" text-anchor="end">VCC</text>
 <text x="1030" y="612" font-size="12" fill="#111" text-anchor="end">GND</text>
-<rect x="620" y="770" width="260" height="120" rx="10" fill="#eefaf5" stroke="#3a8" stroke-width="2"/>
-<text x="750" y="796" font-size="17" font-weight="bold" text-anchor="middle" fill="#134">後ろの赤外線センサー KY-032</text>
-<circle cx="690" cy="770" r="7" fill="#1a8a8a" stroke="#000"/>
-<circle cx="710" cy="770" r="7" fill="#c60" stroke="#000"/>
-<circle cx="760" cy="770" r="7" fill="#222" stroke="#000"/>
-<text x="632" y="812" font-size="12" fill="#134" text-anchor="start">OUT ← GPIO13（物があると LOW）</text>
-<text x="632" y="830" font-size="12" fill="#a50" text-anchor="start">+ ← ESP32 の 3.3V</text>
-<text x="632" y="848" font-size="12" fill="#111" text-anchor="start">GND ← GND（黒）</text>
-<text x="632" y="866" font-size="12" fill="#134" text-anchor="start">EN: ジャンパー入れたまま / 後ろ向きに取付</text>
 <rect x="760" y="543" width="40" height="14" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="0" y="0" font-size="12" fill="#111" text-anchor="middle"></text>
 <text x="780" y="538" font-size="12" fill="#111" text-anchor="middle">1kΩ</text>
@@ -144,7 +117,7 @@
 <text x="900" y="768" font-size="12" fill="#a00" text-anchor="start">（+と−の向きに注意。+側を赤い線に）</text>
 <text x="170" y="690" font-size="13" fill="#d11" text-anchor="start" font-weight="bold">+5V（赤）</text>
 <text x="110" y="755" font-size="13" fill="#111" text-anchor="start" font-weight="bold">GND（黒）</text>
-<text x="600" y="36" font-size="26" fill="#123" text-anchor="middle" font-weight="bold">クローラー 最新版 配線図</text>
+<text x="600" y="36" font-size="26" fill="#123" text-anchor="middle" font-weight="bold">クローラー 最新版 配線図（後ろの赤外線センサーは、まだ付けない）</text>
 <text x="600" y="60" font-size="13" fill="#a00" text-anchor="middle">設計図です。実機では未確認。つなぐときは、必ずバッテリーを外した状態で。線の色は、図の中でだけ意味があります。</text>
 <text x="30" y="930" font-size="14" fill="#111" text-anchor="start" font-weight="bold">線の見方：</text>
 <path d="M120 925 L148 925" fill="none" stroke="#7a3fb0" stroke-width="5" stroke-linejoin="round"/>

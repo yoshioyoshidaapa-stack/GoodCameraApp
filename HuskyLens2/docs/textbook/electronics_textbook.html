@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>鳥を追う車体で学ぶ 電子工作の基本</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "IPAPGothic", "IPAGothic", sans-serif; font-size: 10.6pt; line-height: 1.75; color: #222; margin: 0; }
+h1 { font-size: 15pt; color: #fff; background: #1f6f8b; padding: 6px 12px; border-radius: 6px; margin: 0 0 10px; page-break-before: always; }
+h1.first { page-break-before: auto; }
+h2 { break-after: avoid; font-size: 12pt; color: #1f6f8b; border-left: 6px solid #1f6f8b; padding-left: 8px; margin: 16px 0 6px; }
+h3 { font-size: 11pt; margin: 10px 0 4px; }
+p { margin: 4px 0 8px; }
+.box { border-radius: 6px; padding: 7px 11px; margin: 8px 0; page-break-inside: avoid; }
+.point { background: #e8f4f8; border: 1.5px solid #1f6f8b; }
+.warn { background: #fff0ee; border: 1.5px solid #d9534f; }
+.proj { background: #fff8e1; border: 1.5px solid #e0a800; }
+.q { background: #f2f2f2; border: 1.5px dashed #777; }
+.box b.t { display: block; margin-bottom: 2px; }
+.formula { font-size: 13pt; text-align: center; margin: 6px 0; letter-spacing: .5px; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.8pt; page-break-inside: avoid; }
+th, td { border: 1px solid #999; padding: 3px 6px; vertical-align: top; }
+th { background: #dbeef4; }
+figure { text-align: center; margin: 8px 0; page-break-inside: avoid; }
+figcaption { font-size: 9pt; color: #555; }
+svg text { font-family: "IPAPGothic", "IPAGothic", sans-serif; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.cover .big { font-size: 26pt; font-weight: bold; color: #1f6f8b; line-height: 1.4; }
+.cover .sub { font-size: 13pt; margin-top: 14px; }
+.toc { text-align: left; margin: 26px auto 0; width: 125mm; font-size: 11pt; line-height: 1.9; }
+.small { font-size: 9pt; color: #555; }
+.ans { color: #1f6f8b; }
+ul, ol { margin: 4px 0 8px; padding-left: 22px; }
+li { margin: 1px 0; }
+.nb { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 表紙 ===================== -->
+<div class="cover">
+  <div class="big">鳥を追いかける車体で学ぶ<br>電子工作の きほん</div>
+  <div class="sub">中学生の理科・数学で わかるように書いた テキスト</div>
+  <svg width="300" height="150" viewBox="0 0 300 150" style="margin:20px auto 0">
+    <rect x="70" y="55" width="160" height="50" rx="8" fill="#cfe6ee" stroke="#1f6f8b" stroke-width="2"/>
+    <rect x="95" y="35" width="50" height="22" rx="3" fill="#555"/><circle cx="120" cy="46" r="7" fill="#9cf"/>
+    <text x="120" y="30" font-size="10" text-anchor="middle">カメラ</text>
+    <rect x="160" y="62" width="50" height="22" fill="#2a6" /><text x="185" y="77" font-size="9" fill="#fff" text-anchor="middle">ESP32</text>
+    <circle cx="195" cy="110" r="16" fill="#333"/><circle cx="195" cy="110" r="5" fill="#aaa"/>
+    <circle cx="85" cy="117" r="8" fill="#666"/>
+    <rect x="228" y="70" width="12" height="20" fill="#08c"/><text x="262" y="84" font-size="9" text-anchor="middle">距離センサー</text>
+    <path d="M255 30 q8 -10 16 0 q8 -10 16 0" fill="none" stroke="#444" stroke-width="2"/>
+    <text x="272" y="50" font-size="9" text-anchor="middle">鳥</text>
+  </svg>
+  <div class="toc">
+    <b>もくじ</b><br>
+    0. はじめに と 安全のルール<br>
+    1. 電気の3つのことば（電圧・電流・抵抗）<br>
+    2. 回路は「輪」／GND（グランド）とは<br>
+    3. 電力とバッテリー<br>
+    4. 5V と 3.3V ／ 分圧（電圧を下げるしくみ）<br>
+    5. ブレッドボードと配線<br>
+    6. 部品を知る（抵抗・コンデンサ）<br>
+    7. テスターで測る<br>
+    8. マイコン ESP32 とプログラム<br>
+    9. サーボモーターと PWM<br>
+    10. 車体の動かし方（2輪の差動駆動）<br>
+    11. 超音波距離センサー US-015<br>
+    12. カメラとの通信（I2C）／赤外線センサー<br>
+    13. うまく動かないときの「切り分け」<br>
+    14. 練習問題 と 答え<br>
+    15. ことば集（用語集）
+  </div>
+</div>
+
+<!-- ===================== 0 ===================== -->
+<h1>0. はじめに と 安全のルール</h1>
+<p>このテキストは、「ベランダで鳥を見つけて追いかける車体」を作るときに知っておきたい電子工作の知識を、<b>中学校の理科と数学</b>くらいの知識で読めるようにまとめたものです。</p>
+<p>各章の最後に <span style="background:#fff8e1;border:1px solid #e0a800;padding:0 4px">このロボットでは</span> の箱があり、学んだことが今の車体のどこで使われているかを書いています。</p>
+
+<h2>作るもののしくみ（全体の地図）</h2>
+<figure>
+<svg width="640" height="250" viewBox="0 0 640 250">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+  <rect x="10" y="20" width="130" height="60" rx="6" fill="#e8f4f8" stroke="#1f6f8b"/>
+  <text x="75" y="45" font-size="12" text-anchor="middle">HuskyLens2</text><text x="75" y="65" font-size="11" text-anchor="middle">（目＝カメラ）</text>
+  <rect x="10" y="100" width="130" height="60" rx="6" fill="#e8f4f8" stroke="#1f6f8b"/>
+  <text x="75" y="125" font-size="12" text-anchor="middle">US-015</text><text x="75" y="145" font-size="11" text-anchor="middle">（前の距離を測る）</text>
+  <rect x="10" y="180" width="130" height="55" rx="6" fill="#eee" stroke="#888" stroke-dasharray="4"/>
+  <text x="75" y="203" font-size="12" text-anchor="middle">KY-032</text><text x="75" y="222" font-size="11" text-anchor="middle">（後ろ・いまは無し）</text>
+  <rect x="240" y="80" width="150" height="90" rx="8" fill="#d6f0d6" stroke="#2a8a2a" stroke-width="2"/>
+  <text x="315" y="115" font-size="14" text-anchor="middle">ESP32</text><text x="315" y="137" font-size="11" text-anchor="middle">（脳＝考えて命令）</text><text x="315" y="155" font-size="11" text-anchor="middle">液晶つき</text>
+  <rect x="490" y="40" width="140" height="55" rx="6" fill="#fff3d6" stroke="#c08000"/>
+  <text x="560" y="63" font-size="12" text-anchor="middle">左サーボ GPIO27</text><text x="560" y="82" font-size="11" text-anchor="middle">（左の車輪＝足）</text>
+  <rect x="490" y="115" width="140" height="55" rx="6" fill="#fff3d6" stroke="#c08000"/>
+  <text x="560" y="138" font-size="12" text-anchor="middle">右サーボ GPIO26</text><text x="560" y="157" font-size="11" text-anchor="middle">（右の車輪＝足）</text>
+  <line x1="140" y1="50" x2="238" y2="100" stroke="#333" stroke-width="2" marker-end="url(#ar)"/><text x="185" y="62" font-size="10">鳥の位置</text>
+  <line x1="140" y1="130" x2="238" y2="128" stroke="#333" stroke-width="2" marker-end="url(#ar)"/><text x="160" y="122" font-size="10">距離</text>
+  <line x1="390" y1="110" x2="488" y2="70" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="390" y1="140" x2="488" y2="142" stroke="#333" stroke-width="2" marker-end="url(#ar)"/><text x="410" y="105" font-size="10">回れ・止まれ</text>
+  <rect x="240" y="200" width="390" height="40" rx="6" fill="#f5e6ff" stroke="#8a4fbf"/>
+  <text x="435" y="225" font-size="12" text-anchor="middle">モバイルバッテリー 5V（すべての電気のもと）</text>
+</svg>
+<figcaption>図0-1 「目」→「脳」→「足」の流れ。電気はバッテリーから全部に配られる。</figcaption>
+</figure>
+<p>センサー（目や耳）で周りを知り、マイコン（脳）が考え、モーター（足）を動かす。ロボットはほとんどがこの形です。</p>
+
+<h2>安全のルール（これだけは守る）</h2>
+<div class="box warn"><b class="t">⚠ 守ること</b>
+<ol>
+<li><b>配線を変えるときは、電源（USB・バッテリー）を抜いてから。</b> 電気が来たまま線を抜き差しすると、ショートして部品が壊れることがある。</li>
+<li><b>＋と−（GND）を直接つながない（ショート）。</b> 大きな電流が一気に流れ、線や電池が熱くなる。モバイルバッテリーは発火の危険もある。</li>
+<li><b>電解コンデンサは向きを間違えない。</b> 逆につなぐと、ふくらんだり破裂したりすることがある。</li>
+<li><b>ESP32 のピンに 5V を直接入れない。</b> ESP32 は 3.3V で動くマイコン（第4章）。</li>
+<li><b>熱い・こげくさい・煙が出たら、すぐ電源を抜く。</b> 部品にさわる前に、少し待って冷ます。</li>
+</ol></div>
+
+<!-- ===================== 1 ===================== -->
+<h1>1. 電気の3つのことば（電圧・電流・抵抗）</h1>
+<p>電気は目に見えないので、<b>水の流れ</b>にたとえると分かりやすくなります。</p>
+<figure>
+<svg width="620" height="200" viewBox="0 0 620 200">
+  <rect x="20" y="20" width="90" height="120" fill="#cde" stroke="#357"/>
+  <rect x="20" y="40" width="90" height="100" fill="#6ae"/>
+  <text x="65" y="165" font-size="12" text-anchor="middle">高いタンク</text>
+  <text x="65" y="182" font-size="11" text-anchor="middle" fill="#c00">＝電圧（V）</text>
+  <path d="M110 125 H300" stroke="#6ae" stroke-width="16"/>
+  <path d="M300 125 H360" stroke="#6ae" stroke-width="6"/>
+  <path d="M360 125 H560" stroke="#6ae" stroke-width="16"/>
+  <rect x="295" y="105" width="70" height="40" fill="none" stroke="#c60" stroke-width="2" stroke-dasharray="4"/>
+  <text x="330" y="95" font-size="12" text-anchor="middle">細いところ</text>
+  <text x="330" y="165" font-size="11" text-anchor="middle" fill="#c00">＝抵抗（Ω）</text>
+  <text x="200" y="110" font-size="12" text-anchor="middle">→ → 水の量 → →</text>
+  <text x="200" y="160" font-size="11" text-anchor="middle" fill="#c00">＝電流（A）</text>
+  <path d="M560 125 V175 H600" stroke="#6ae" stroke-width="16" fill="none"/>
+  <text x="520" y="190" font-size="11" text-anchor="middle">低いところへ</text>
+</svg>
+<figcaption>図1-1 電気を水にたとえると</figcaption>
+</figure>
+<table>
+<tr><th>ことば</th><th>単位（読み）</th><th>水でいうと</th><th>このロボットの例</th></tr>
+<tr><td><b>電圧</b></td><td>V（ボルト）</td><td>水を押す力（高さの差）</td><td>バッテリー 5V、ESP32 のピン 3.3V</td></tr>
+<tr><td><b>電流</b></td><td>A（アンペア）<br>1mA＝0.001A</td><td>1秒あたりに流れる水の量</td><td>バッテリーは最大 3A まで出せる</td></tr>
+<tr><td><b>抵抗</b></td><td>Ω（オーム）<br>1kΩ＝1000Ω</td><td>流れにくさ（細いパイプ）</td><td>距離センサーの 1kΩ と 2kΩ</td></tr>
+</table>
+
+<h2>オームの法則（中学2年の理科で習う）</h2>
+<div class="box point"><div class="formula">電圧 V ＝ 電流 I × 抵抗 R</div>
+<p style="text-align:center">形を変えると　I ＝ V ÷ R　　R ＝ V ÷ I</p>
+<p class="small" style="text-align:center">覚え方：「V」を上、「I」と「R」を下に並べた三角形をかき、知りたいものを指でかくす。</p></div>
+<h3>例題</h3>
+<p>5V の電池に 1kΩ（＝1000Ω）の抵抗をつなぐと、流れる電流は？<br>
+→ I ＝ 5 ÷ 1000 ＝ 0.005A ＝ <b>5mA</b></p>
+<div class="box point"><b class="t">ポイント：k と m に気をつける</b>
+k（キロ）＝ 1000倍、m（ミリ）＝ 1000分の1、µ（マイクロ）＝ 100万分の1。<br>
+1kΩ ＝ 1000Ω、 5mA ＝ 0.005A、 10µs（マイクロ秒）＝ 0.00001秒。
+計算するときは、いったん「V・A・Ω・秒」に直すと間違えにくい。</div>
+
+<!-- ===================== 2 ===================== -->
+<h1>2. 回路は「輪」／GND（グランド）とは</h1>
+<h2>電気は、ぐるっと一周しないと流れない</h2>
+<p>電気は、電池の＋から出て、部品を通り、<b>電池の−に帰ってくる道</b>があって、はじめて流れます。この「一周の道」を<b>回路</b>といいます。どこか1か所でも切れていると（線が抜けている、接触が悪い）、全く流れません。</p>
+<figure>
+<svg width="560" height="170" viewBox="0 0 560 170">
+  <rect x="30" y="50" width="50" height="80" fill="#f5e6ff" stroke="#8a4fbf"/><text x="55" y="45" font-size="11" text-anchor="middle">電池</text>
+  <text x="55" y="75" font-size="13" text-anchor="middle">＋</text><text x="55" y="120" font-size="13" text-anchor="middle">−</text>
+  <path d="M80 70 H200 V60 H230" stroke="#d33" stroke-width="3" fill="none"/>
+  <rect x="230" y="45" width="60" height="30" fill="#fff3d6" stroke="#c08000"/><text x="260" y="65" font-size="11" text-anchor="middle">部品</text>
+  <path d="M290 60 H330 V110 H80" stroke="#333" stroke-width="3" fill="none"/>
+  <text x="200" y="100" font-size="11" text-anchor="middle">← 帰り道（GND）</text>
+  <text x="160" y="60" font-size="11" text-anchor="middle">行き →</text>
+  <text x="180" y="150" font-size="12" text-anchor="middle" fill="#2a8a2a">○ 一周つながっている → 流れる</text>
+  <rect x="380" y="50" width="40" height="70" fill="#f5e6ff" stroke="#8a4fbf"/>
+  <path d="M420 65 H470" stroke="#d33" stroke-width="3"/><path d="M485 65 H530 V105 H420" stroke="#333" stroke-width="3" fill="none"/>
+  <text x="477" y="55" font-size="14" text-anchor="middle" fill="#c00">✕</text>
+  <text x="465" y="150" font-size="12" text-anchor="middle" fill="#c00">✕ 切れている → 流れない</text>
+</svg>
+<figcaption>図2-1 回路は「行き」と「帰り」の両方が必要</figcaption>
+</figure>
+
+<h2>GND（グランド）＝ 電圧の「0m 地点」</h2>
+<p>電圧は「高さの差」でした。高さを言うには、<b>どこを 0 にするか</b>を決める必要があります（海面を 0m にするのと同じ）。電子工作では、電池の−側を 0V と決めて、これを <b>GND（グランド）</b> と呼びます。黒い線で表すことが多いです。</p>
+<p>「Trig に 5V が来ている」というのは、正確には「<b>GND から見て</b> 5V 高い」という意味です。</p>
+
+<h2>GND を共通にする（とても大事）</h2>
+<p>このロボットは、<b>モバイルバッテリーの口が3つ</b>あり、別々の線で電気を配っています。それぞれの口の「0m 地点」が、たまたま同じとは限りません。ESP32 が「距離センサーから来た信号の高さ」を正しく読むには、<b>同じ 0m 地点（GND）を見ている</b>必要があります。</p>
+<figure>
+<svg width="600" height="190" viewBox="0 0 600 190">
+  <rect x="30" y="40" width="150" height="80" rx="6" fill="#d6f0d6" stroke="#2a8a2a"/><text x="105" y="85" font-size="13" text-anchor="middle">ESP32</text>
+  <rect x="400" y="40" width="170" height="80" rx="6" fill="#e8f4f8" stroke="#1f6f8b"/><text x="485" y="75" font-size="12" text-anchor="middle">距離センサー</text><text x="485" y="95" font-size="11" text-anchor="middle">（端子台から電源）</text>
+  <path d="M400 60 H180" stroke="#0a0" stroke-width="3"/><text x="290" y="54" font-size="11" text-anchor="middle">信号（Echo）</text>
+  <path d="M400 105 H180" stroke="#000" stroke-width="4"/><text x="290" y="140" font-size="12" text-anchor="middle">GND どうしをつなぐ線 ← これが無いと読めない</text>
+  <text x="300" y="175" font-size="11" text-anchor="middle">信号の線だけでは「一周の道」ができない。GND の線が「帰り道」と「0m 地点」をそろえる。</text>
+</svg>
+<figcaption>図2-2 GND を共通にする</figcaption>
+</figure>
+<div class="box proj"><b class="t">このロボットでは</b>
+引き継ぎメモの「<b>ESP32 の GND と端子台の GND は必ずつなぐ</b>」はこのため。距離センサーが「返事なし」のときに最初に疑う所の1つでもあります。
+HuskyLens2 との通信でも、緑(SDA)・青(SCL)と一緒に<b>黒(GND)</b>をつなぐのは同じ理由です。</div>
+
+<!-- ===================== 3 ===================== -->
+<h1>3. 電力とバッテリー</h1>
+<h2>電力 ＝ 電圧 × 電流</h2>
+<div class="box point"><div class="formula">電力 W（ワット） ＝ 電圧 V × 電流 A</div></div>
+<p>電力は「1秒あたりにする仕事の大きさ」です。今のモバイルバッテリーは「5V／3A」なので、最大で 5 × 3 ＝ <b>15W</b> まで出せます（3つの口の合計の上限は、説明書で確認が必要）。</p>
+
+<h2>mAh（ミリアンペアアワー）＝ タンクの大きさ</h2>
+<p>22800mAh は「22800mA（＝22.8A）を1時間流せる量」という意味の、電気の<b>ためておける量</b>です。ただし注意点があります。</p>
+<ul>
+<li>この数字は、ふつう<b>中の電池（約3.7V）を基準</b>にした量です。5V に変えて出すと、そのぶん mA の量は減ります。</li>
+<li>電圧を変えるときに、熱になって失われる分もあります。</li>
+<li>そのため、5V で使える量は、表示の <b>6〜7割くらい</b>が目安です（機種によって違う）。</li>
+</ul>
+<p>例：全部で 1A（1000mA）使い続けると → 22800 × 0.6〜0.7 ÷ 1000 ＝ <b>約14〜16時間</b>（目安）。<br>
+サーボは動くときに電流が増えるので、実際の時間は使い方で大きく変わります。</p>
+
+<h2>モバイルバッテリーの「自動停止」</h2>
+<p>多くのモバイルバッテリーは、スマホの充電が終わったと判断すると、電気を出すのを<b>自動で止めます</b>。目安は「流れる電流がとても小さくなったとき」です。</p>
+<p>距離センサーや、止まっているサーボのように<b>少ししか電気を使わない物</b>だけをつないでいると、バッテリーが「もう充電は終わった」と勘違いして止まることがあります。</p>
+<div class="box proj"><b class="t">このロボットでは</b>
+距離センサーが「返事なし」の原因の候補①がこれ。テスターで 5V が来ているかを測れば確かめられます（第7章）。<br>
+対策の例：試験の間だけ ESP32 の VIN（USB の 5V）から電気をとる／わざと抵抗をつないで電流を流し続ける（ダミー抵抗）。<br>
+ダミー抵抗の計算：100Ω なら I ＝ 5 ÷ 100 ＝ 0.05A ＝ 50mA、電力は 5 × 0.05 ＝ 0.25W。<b>抵抗にも「何Wまで耐えられるか」がある</b>ので、余裕をみて 0.5W 以上のものを使います。</div>
+
+<h2>コンデンサ ＝ 小さな「水そう」</h2>
+<p>サーボが動き始める瞬間は、急にたくさんの電流が流れて、電圧が一瞬下がります。すると ESP32 が再起動してしまうことがあります。<b>5V と GND の間にコンデンサ</b>を入れておくと、ためた電気をすぐに出して、電圧の落ちこみをやわらげてくれます（第6章）。</p>
+
+<!-- ===================== 4 ===================== -->
+<h1>4. 5V と 3.3V ／ 分圧（電圧を下げるしくみ）</h1>
+<h2>デジタル信号は「HIGH」と「LOW」</h2>
+<p>マイコンどうしのやりとりは、電圧が<b>高い（HIGH＝1）か、低い（LOW＝0）か</b>の2種類で表します。ESP32 では、だいたい 3.3V が HIGH、0V が LOW です。</p>
+<figure>
+<svg width="560" height="120" viewBox="0 0 560 120">
+  <line x1="40" y1="95" x2="540" y2="95" stroke="#aaa"/><line x1="40" y1="25" x2="540" y2="25" stroke="#eee"/>
+  <text x="35" y="99" font-size="11" text-anchor="end">0V</text><text x="35" y="29" font-size="11" text-anchor="end">3.3V</text>
+  <path d="M40 95 H120 V25 H220 V95 H280 V25 H420 V95 H540" stroke="#1f6f8b" stroke-width="3" fill="none"/>
+  <text x="80" y="85" font-size="11" text-anchor="middle">LOW(0)</text><text x="170" y="20" font-size="11" text-anchor="middle">HIGH(1)</text>
+  <text x="290" y="115" font-size="10" text-anchor="middle">← 時間 →</text>
+</svg>
+<figcaption>図4-1 デジタル信号</figcaption>
+</figure>
+<h2>5V の部品と 3.3V のマイコン</h2>
+<p>距離センサー US-015 は 5V で動き、返事の線（Echo）から <b>5V の HIGH</b> を出します。ところが ESP32 のピンは <b>3.3V までしか耐えられません</b>。5V を直接入れると、すぐ、または少しずつ壊れるおそれがあります。</p>
+<p>そこで、抵抗2本で電圧を下げます。これを<b>分圧</b>といいます。</p>
+
+<h2>分圧のしくみ</h2>
+<figure>
+<svg width="560" height="250" viewBox="0 0 560 250">
+  <text x="90" y="25" font-size="12" text-anchor="middle">Echo（5V が出る）</text>
+  <line x1="90" y1="32" x2="90" y2="55" stroke="#0a0" stroke-width="3"/>
+  <rect x="78" y="55" width="24" height="50" fill="#f6e7c8" stroke="#555"/><text x="115" y="85" font-size="12">1kΩ（上）</text>
+  <line x1="90" y1="105" x2="90" y2="135" stroke="#0a0" stroke-width="3"/>
+  <circle cx="90" cy="135" r="5" fill="#c00"/>
+  <line x1="90" y1="135" x2="250" y2="135" stroke="#06c" stroke-width="3"/><text x="260" y="130" font-size="12">→ ESP32 の D33</text><text x="260" y="148" font-size="12" fill="#c00">ここが 約3.3V</text>
+  <text x="20" y="130" font-size="11">分かれ目</text>
+  <line x1="90" y1="135" x2="90" y2="160" stroke="#333" stroke-width="3"/>
+  <rect x="78" y="160" width="24" height="50" fill="#f6e7c8" stroke="#555"/><text x="115" y="190" font-size="12">2kΩ（下）</text>
+  <line x1="90" y1="210" x2="90" y2="235" stroke="#000" stroke-width="3"/><text x="90" y="248" font-size="12" text-anchor="middle">GND (0V)</text>
+  <rect x="330" y="160" width="215" height="70" rx="6" fill="#e8f4f8" stroke="#1f6f8b"/>
+  <text x="437" y="185" font-size="12" text-anchor="middle">5V が 1：2 に分けられる</text>
+  <text x="437" y="205" font-size="12" text-anchor="middle">上で 1.67V、下で 3.33V</text>
+  <text x="437" y="222" font-size="11" text-anchor="middle">→ 分かれ目は 3.33V</text>
+</svg>
+<figcaption>図4-2 1kΩ と 2kΩ の分圧回路（このロボットの Echo 線）</figcaption>
+</figure>
+<div class="box point"><div class="formula">分かれ目の電圧 ＝ もとの電圧 × 下の抵抗 ÷（上の抵抗 ＋ 下の抵抗）</div>
+<p style="text-align:center">＝ 5V × 2kΩ ÷（1kΩ ＋ 2kΩ）＝ 5 × 2 ÷ 3 ＝ <b>約3.33V</b></p></div>
+<p>抵抗をつなげた所には、同じ電流が流れます。電圧は<b>抵抗の大きさに比例して分けられる</b>ので、1：2 なら電圧も 1：2 に分かれます（中1の比例と同じ考え方）。</p>
+<p>流れる電流は、I ＝ 5V ÷ 3000Ω ≒ <b>1.67mA</b>。小さいので、抵抗も熱くなりません。</p>
+<div class="box warn"><b class="t">⚠ 上下を逆にすると</b>
+上 2kΩ・下 1kΩ にすると、分かれ目は 5 × 1 ÷ 3 ≒ <b>1.67V</b>。低すぎて、ESP32 が HIGH と分からないことがあります（壊れはしないが、「返事なし」になる）。<b>Echo 側が 1kΩ、GND 側が 2kΩ</b> です。</div>
+<div class="box proj"><b class="t">このロボットでは</b>
+Echo(緑)→1kΩ→分かれ目→D33、分かれ目→2kΩ→GND。原因候補④「抵抗まわりの接触不良」や、上下の入れ替わりも、テスターで分かれ目の電圧を測れば分かります。</div>
+
+<!-- ===================== 5 ===================== -->
+<h1>5. ブレッドボードと配線</h1>
+<h2>ブレッドボードの中身</h2>
+<p>ブレッドボードは、はんだ付けせずに部品を差すだけで回路が作れる板です。穴の下に<b>金属の板</b>が入っていて、決まった並びの穴どうしがつながっています。</p>
+<figure>
+<svg width="600" height="250" viewBox="0 0 600 250">
+  <rect x="20" y="10" width="560" height="230" rx="8" fill="#f8f8f8" stroke="#888"/>
+  <line x1="40" y1="25" x2="560" y2="25" stroke="#d33" stroke-width="2"/><text x="30" y="29" font-size="11" fill="#d33">＋</text>
+  <line x1="40" y1="45" x2="560" y2="45" stroke="#33d" stroke-width="2"/><text x="30" y="49" font-size="11" fill="#33d">−</text>
+  <g fill="#555">
+    <!-- rails holes -->
+  </g>
+  <rect x="45" y="20" width="510" height="10" fill="#d33" opacity=".15"/><rect x="45" y="40" width="510" height="10" fill="#33d" opacity=".15"/>
+  <text x="300" y="68" font-size="11" text-anchor="middle">↑ 電源の列：横一列がぜんぶつながっている（＋の列・−(GND)の列）</text>
+  <rect x="90" y="80" width="14" height="62" fill="#2a8a2a" opacity=".25"/><rect x="110" y="80" width="14" height="62" fill="#2a8a2a" opacity=".25"/>
+  <rect x="90" y="152" width="14" height="62" fill="#e0a800" opacity=".3"/>
+  <line x1="40" y1="147" x2="560" y2="147" stroke="#bbb" stroke-width="6"/>
+  <text x="330" y="140" font-size="11">← まん中のみぞ：上と下は つながっていない</text>
+  <text x="140" y="105" font-size="11">← たて5つ（a〜e）が1組でつながる</text>
+  <text x="140" y="185" font-size="11">← 下の5つ（f〜j）は別の組</text>
+  <g fill="#666">
+    <circle cx="97" cy="88" r="2.5"/><circle cx="97" cy="100" r="2.5"/><circle cx="97" cy="112" r="2.5"/><circle cx="97" cy="124" r="2.5"/><circle cx="97" cy="136" r="2.5"/>
+    <circle cx="117" cy="88" r="2.5"/><circle cx="117" cy="100" r="2.5"/><circle cx="117" cy="112" r="2.5"/><circle cx="117" cy="124" r="2.5"/><circle cx="117" cy="136" r="2.5"/>
+    <circle cx="97" cy="160" r="2.5"/><circle cx="97" cy="172" r="2.5"/><circle cx="97" cy="184" r="2.5"/><circle cx="97" cy="196" r="2.5"/><circle cx="97" cy="208" r="2.5"/>
+  </g>
+  <text x="300" y="232" font-size="10" text-anchor="middle" fill="#555">※ 長いブレッドボードは、電源の列が まん中で切れている物もある。テスターで確かめると安心。</text>
+</svg>
+<figcaption>図5-1 ブレッドボードの中のつながり方</figcaption>
+</figure>
+<h2>よくある失敗</h2>
+<ul>
+<li><b>1列ずれて差している</b>：見た目はとなりでも、別の組なのでつながっていない。</li>
+<li><b>差しこみが浅い</b>：グラグラしていると、ついたり切れたりする（接触不良）。</li>
+<li><b>抵抗の足が同じ組に2本とも入っている</b>：抵抗が素通りになり、意味がなくなる。抵抗は<b>2つの別の組</b>をまたぐように差す。</li>
+<li><b>まん中のみぞの上下を、つながっていると思いこむ</b>。</li>
+</ul>
+<h2>線の色のルール</h2>
+<p>電気は線の色を気にしませんが、人間がまちがえないように色を決めておきます。</p>
+<table>
+<tr><th>色</th><th>よくある使い方</th><th>このロボットの例</th></tr>
+<tr><td>赤・茶</td><td>＋（電源）</td><td>US-015 の VCC(茶) → ＋5V</td></tr>
+<tr><td>黒</td><td>GND（−）</td><td>US-015 の GND(黒)、HuskyLens2 の黒</td></tr>
+<tr><td>その他</td><td>信号</td><td>Trig(橙)、Echo(緑)、SDA(緑)、SCL(青)</td></tr>
+</table>
+<div class="box point"><b class="t">写真で確認するときのコツ</b>
+真上から、明るい所で、ピントを合わせて撮る。線の差してある<b>穴の列番号</b>（数字と a〜j）が読めるように撮ると、離れた人にも確かめてもらえます。</div>
+
+<!-- ===================== 6 ===================== -->
+<h1>6. 部品を知る（抵抗・コンデンサ）</h1>
+<h2>抵抗とカラーコード</h2>
+<p>抵抗は小さいので、数字の代わりに<b>色の帯</b>で大きさを表します。4本帯の場合、「1本目・2本目が数字、3本目が 0 の数（×10の何乗）、4本目が誤差」です。</p>
+<table>
+<tr><th>色</th><td>黒</td><td>茶</td><td>赤</td><td>橙</td><td>黄</td><td>緑</td><td>青</td><td>紫</td><td>灰</td><td>白</td></tr>
+<tr><th>数字</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+</table>
+<p class="small">覚え方の例：「黒い礼服(0)、茶を1杯、赤いニンジン(2)、第三(3)の橙、四季(4)の黄、緑(5)、青二才(6)のロク、紫式部(7)、ハイヤー(8)、白(9)」など。自分で作ってもよい。</p>
+<figure>
+<svg width="560" height="110" viewBox="0 0 560 110">
+  <line x1="20" y1="40" x2="80" y2="40" stroke="#888" stroke-width="3"/><rect x="80" y="25" width="110" height="30" rx="12" fill="#e9d8b0" stroke="#777"/>
+  <rect x="98" y="25" width="10" height="30" fill="#8b4513"/><rect x="116" y="25" width="10" height="30" fill="#111"/><rect x="134" y="25" width="10" height="30" fill="#d00"/><rect x="168" y="25" width="10" height="30" fill="#c9a000"/>
+  <line x1="190" y1="40" x2="250" y2="40" stroke="#888" stroke-width="3"/>
+  <text x="135" y="80" font-size="12" text-anchor="middle">茶 黒 赤 金 ＝ 1・0・×100 ＝ 1000Ω ＝ 1kΩ</text>
+  <line x1="300" y1="40" x2="360" y2="40" stroke="#888" stroke-width="3"/><rect x="360" y="25" width="110" height="30" rx="12" fill="#e9d8b0" stroke="#777"/>
+  <rect x="378" y="25" width="10" height="30" fill="#d00"/><rect x="396" y="25" width="10" height="30" fill="#111"/><rect x="414" y="25" width="10" height="30" fill="#d00"/><rect x="448" y="25" width="10" height="30" fill="#c9a000"/>
+  <line x1="470" y1="40" x2="530" y2="40" stroke="#888" stroke-width="3"/>
+  <text x="430" y="80" font-size="12" text-anchor="middle">赤 黒 赤 金 ＝ 2・0・×100 ＝ 2kΩ</text>
+  <text x="280" y="104" font-size="10" text-anchor="middle" fill="#555">金色の帯（誤差 ±5%）が右になるように持って、左から読む。5本帯の抵抗は読み方が違う。迷ったらテスターで測る。</text>
+</svg>
+<figcaption>図6-1 このロボットで使う 1kΩ と 2kΩ</figcaption>
+</figure>
+<p>抵抗には<b>向き（＋−）はありません</b>。どちら向きに差しても同じです。</p>
+
+<h2>電解コンデンサ（16V 1000µF）</h2>
+<p>コンデンサは電気を少しだけためられる部品です。単位は F（ファラド）、µF ＝ 100万分の1F。</p>
+<ul>
+<li><b>容量（1000µF）</b>：ためられる量。大きいほど、電圧の落ちこみを長く支えられる。</li>
+<li><b>耐圧（16V）</b>：かけてよい電圧の上限。5V の回路なので余裕がある。<b>耐圧より高い電圧をかけてはいけない。</b></li>
+<li><b>向きがある</b>：<b>足が長い方が＋</b>。本体に帯（−の印）がある側が −。</li>
+</ul>
+<figure>
+<svg width="420" height="140" viewBox="0 0 420 140">
+  <rect x="60" y="15" width="60" height="70" rx="8" fill="#2a3f7a"/><rect x="100" y="15" width="14" height="70" fill="#aab"/><text x="107" y="55" font-size="12" fill="#222" text-anchor="middle">−</text>
+  <line x1="75" y1="85" x2="75" y2="135" stroke="#888" stroke-width="3"/><line x1="105" y1="85" x2="105" y2="115" stroke="#888" stroke-width="3"/>
+  <text x="70" y="132" font-size="11" text-anchor="end">長い＝＋</text><text x="112" y="122" font-size="11">短い＝−</text>
+  <text x="270" y="50" font-size="12" text-anchor="middle">＋ → 5V の列</text><text x="270" y="75" font-size="12" text-anchor="middle">− → GND の列</text>
+  <text x="270" y="100" font-size="11" text-anchor="middle" fill="#c00">逆につなぐと、ふくらむ・破裂する危険</text>
+</svg>
+<figcaption>図6-2 電解コンデンサの向き</figcaption>
+</figure>
+
+<!-- ===================== 7 ===================== -->
+<h1>7. テスターで測る</h1>
+<p>テスター（マルチメーター）は、電圧・抵抗などを数字で見せてくれる道具です。<b>「たぶん大丈夫」を「確かめた」に変える</b>、いちばん大事な道具です。</p>
+<h2>直流電圧（DCV）の測り方</h2>
+<ol>
+<li>黒いプローブ（棒）を <b>COM</b>、赤いプローブを <b>V</b> と書かれた穴に差す。</li>
+<li>ダイヤルを<b>直流電圧（V の横に直線「⎓」の記号）</b>の <b>20</b> に合わせる。今は 5V を測るので、5 より大きく一番近い 20 を選ぶ。</li>
+<li><b>黒を GND</b>、<b>赤を測りたい所</b>に当てる。</li>
+<li>画面の数字を読む。−（マイナス）が出たら、赤と黒が逆。</li>
+</ol>
+<p class="small">※ 穴の名前やダイヤルの記号は機種によって少し違います。MT-4B の細かい表示は説明書で確かめてください。</p>
+<figure>
+<svg width="600" height="190" viewBox="0 0 600 190">
+  <rect x="20" y="20" width="110" height="150" rx="10" fill="#f2c200" stroke="#806000"/>
+  <rect x="35" y="35" width="80" height="35" fill="#cdd9c8" stroke="#555"/><text x="75" y="60" font-size="16" text-anchor="middle">5.02</text>
+  <circle cx="75" cy="110" r="22" fill="#333"/><text x="75" y="114" font-size="10" fill="#fff" text-anchor="middle">DCV 20</text>
+  <circle cx="50" cy="155" r="6" fill="#111"/><circle cx="100" cy="155" r="6" fill="#c00"/>
+  <text x="50" y="183" font-size="10" text-anchor="middle">COM</text><text x="100" y="183" font-size="10" text-anchor="middle">V</text>
+  <path d="M50 155 C150 190 250 160 340 140" stroke="#111" stroke-width="3" fill="none"/>
+  <path d="M100 155 C180 120 260 70 340 70" stroke="#c00" stroke-width="3" fill="none"/>
+  <rect x="340" y="50" width="200" height="110" rx="6" fill="#f8f8f8" stroke="#888"/>
+  <line x1="350" y1="70" x2="530" y2="70" stroke="#d33" stroke-width="4"/><text x="540" y="74" font-size="11">＋5V</text>
+  <line x1="350" y1="140" x2="530" y2="140" stroke="#33d" stroke-width="4"/><text x="540" y="144" font-size="11">GND</text>
+  <text x="440" y="108" font-size="11" text-anchor="middle">赤 → ＋5V 列、黒 → GND 列</text>
+</svg>
+<figcaption>図7-1 ブレッドボードの 5V を測る（電源を入れたまま測る）</figcaption>
+</figure>
+<h2>数字の読み方（5V の線の場合）</h2>
+<table>
+<tr><th>出た数字</th><th>考えられること</th></tr>
+<tr><td>4.7〜5.3 くらい</td><td>正常。電気は来ている。</td></tr>
+<tr><td>0.00 くらい</td><td>電気が来ていない（バッテリーの自動停止、線が抜けている、列のまちがい）。</td></tr>
+<tr><td>−5.0 くらい</td><td>赤と黒が逆なだけ。または＋と−の配線が逆。</td></tr>
+<tr><td>4V より低い</td><td>電池が弱い、または線の途中で電圧が落ちている（接触が悪いなど）。</td></tr>
+</table>
+<h2>そのほかの測り方（参考）</h2>
+<ul>
+<li><b>抵抗（Ω）</b>：<b>必ず電源を切ってから</b>。抵抗の両方の足に当てる。1kΩ なら 1.0 前後（2k のレンジで）。</li>
+<li><b>導通チェック（ブザーの印）</b>：電源を切って、線の両はしに当てる。つながっていれば音が鳴る。接触不良さがしに便利。（ブザーが無い機種もある）</li>
+<li><b>電流（A）</b>：線を切って、間にテスターを入れて測る。まちがえるとテスターのヒューズが切れたりするので、<b>慣れるまではやらない</b>。</li>
+</ul>
+<div class="box proj"><b class="t">このロボットでは（いまやること）</b>
+場所1：ブレッドボードの ＋5V 列（赤）と GND 列（黒）。場所2：US-015 の VCC の足（赤）と GND の足（黒）。<br>
+両方 5V 前後 → 電源は OK。次は分かれ目（D33 へ行く所）を測る（センサーが動いていないときは 0V 近くになるのがふつう）。<br>
+場所1は 5V なのに場所2が 0V → その間の線がつながっていない。<br>
+両方 0V → バッテリーが止まっている可能性が高い。</div>
+
+<!-- ===================== 8 ===================== -->
+<h1>8. マイコン ESP32 とプログラム</h1>
+<h2>マイコンとは</h2>
+<p>マイコンは、プログラムどおりに<b>ピンの電圧を読んだり（入力）、出したり（出力）</b>する、小さなコンピューターです。ESP32 は Wi-Fi や Bluetooth も使える人気のマイコンです。今の基板には液晶もついています。</p>
+<h2>GPIO（ジーピーアイオー）</h2>
+<p>GPIO は「何にでも使えるピン」の意味です。プログラムで、入力にも出力にもできます。</p>
+<table>
+<tr><th>使い方</th><th>意味</th><th>このロボットの例</th></tr>
+<tr><td>出力</td><td>ピンを 3.3V（HIGH）か 0V（LOW）にする</td><td>サーボへの信号（GPIO27・26）、Trig（GPIO14）</td></tr>
+<tr><td>入力</td><td>ピンの電圧が HIGH か LOW かを読む</td><td>Echo（GPIO33）、赤外線センサー（GPIO13）</td></tr>
+<tr><td>通信</td><td>決まったルールでデータをやりとり</td><td>HuskyLens2 と I2C（GPIO21・22）</td></tr>
+</table>
+<h3>基板の表示とプログラムの番号</h3>
+<p>基板には「D27」のように書いてあり、プログラムでは「27」を使います。D27 ＝ GPIO27 です。<b>ピンの並び順と番号は関係ない</b>ので（D33 が D26 のとなりにある、など）、必ず基板の文字を見て差します。</p>
+<div class="box warn"><b class="t">⚠ ESP32 のピンの注意</b>
+<ul style="margin:0">
+<li>ピンに入れてよいのは <b>0〜3.3V</b>。5V はダメ（第4章）。</li>
+<li>ピンから出せる電流は小さい。<b>モーターをピンで直接回そうとしない</b>（サーボは、電気は端子台から、命令だけをピンから送る）。</li>
+<li>ピンによっては、起動時に特別な役目があるものや、入力専用のものがある（例：GPIO34・35 は入力専用）。</li>
+</ul></div>
+<h2>プログラムを書きこむ流れ</h2>
+<ol>
+<li>パソコンと基板を <b>データ通信ができる USB ケーブル</b>でつなぐ（充電専用ケーブルだと基板が見えない）。</li>
+<li>Windows では、基板は「<b>COM5</b>」のような名前で見える（ポート）。</li>
+<li>この基板には <b>MicroPython</b>（Python の小さい版）が入っていて、<code>mpremote</code> という道具で .py ファイルを送ったり、動かしたりする。</li>
+</ol>
+<p class="small">例：<code>py -m mpremote connect COM5 run sonar_test.py</code>（＝COM5 の基板で sonar_test.py を動かす）</p>
+<h2>「入力が何もつながっていない」とどうなる？</h2>
+<p>入力ピンに何もつないでいないと、電圧がふらふらして HIGH と LOW がでたらめに読めることがあります（「浮いている」という）。それを防ぐために、プログラムで<b>プルアップ／プルダウン</b>（中の抵抗でピンを HIGH か LOW に軽く引っぱっておく）を使います。</p>
+
+<!-- ===================== 9 ===================== -->
+<h1>9. サーボモーターと PWM</h1>
+<h2>サーボの3本の線</h2>
+<table>
+<tr><th>線</th><th>役目</th><th>つなぐ先</th></tr>
+<tr><td>電源（＋）</td><td>モーターを回す電気</td><td>端子台の ＋5V</td></tr>
+<tr><td>GND（−）</td><td>帰り道</td><td>端子台の GND（ESP32 の GND ともつながっていること）</td></tr>
+<tr><td>信号</td><td>「どう回れ」という命令</td><td>ESP32 の GPIO27（左）・GPIO26（右）</td></tr>
+</table>
+<p class="small">線の色は製品によって違います（茶・赤・橙 など）。買ったサーボの説明で確かめてください。</p>
+
+<h2>PWM：パルスの「長さ」で命令する</h2>
+<p>サーボへの命令は、<b>1秒に50回（50Hz）、つまり 20ms ごと</b>に送る、短い HIGH の信号（パルス）で伝えます。このパルスの<b>長さ</b>が命令の中身です。</p>
+<figure>
+<svg width="620" height="200" viewBox="0 0 620 200">
+  <text x="10" y="20" font-size="12">1000µs のパルス（片方へ速く回る）</text>
+  <path d="M20 60 V30 H70 V60 H300 V30 H350 V60 H580" stroke="#1f6f8b" stroke-width="2.5" fill="none"/>
+  <text x="45" y="75" font-size="10" text-anchor="middle">1.0ms</text>
+  <line x1="20" y1="85" x2="300" y2="85" stroke="#888"/><text x="160" y="98" font-size="10" text-anchor="middle">20ms（1回分）</text>
+  <text x="10" y="120" font-size="12">1500µs 付近のパルス（止まる）</text>
+  <path d="M20 160 V130 H95 V160 H300 V130 H375 V160 H580" stroke="#2a8a2a" stroke-width="2.5" fill="none"/>
+  <text x="58" y="175" font-size="10" text-anchor="middle">1.5ms</text>
+  <text x="440" y="120" font-size="11">2000µs → 反対へ速く回る</text>
+  <text x="440" y="190" font-size="10" fill="#555">※ 図の長さの比は正確ではない</text>
+</svg>
+<figcaption>図9-1 サーボの PWM 信号</figcaption>
+</figure>
+<h2>ふつうのサーボと「連続回転サーボ」</h2>
+<ul>
+<li><b>ふつうのサーボ</b>：パルスの長さで<b>角度</b>が決まる（1500µs で真ん中、など）。</li>
+<li><b>連続回転サーボ</b>（このロボットの SG90-HV）：パルスの長さで<b>回る向きと速さ</b>が決まる。1500µs 付近で止まり（止まる位置は1個ずつ少し違うので、調整ネジで合わせる）、そこから離れるほど速く回る。</li>
+</ul>
+<div class="box proj"><b class="t">このロボットでは</b>
+<ul style="margin:0">
+<li>2つのサーボの調整ネジを回して、<b>1500µs でぴたっと止まる</b>ように合わせた。</li>
+<li>同じ命令でも2つのサーボで速さが少し違う（個体差）。だからプログラムで「1500 からいくつ離すか」を左右で別々にしている（<code>SPEEDS_LEFT=(60,165)</code>、<code>SPEEDS_RIGHT=(96,185)</code>）。</li>
+<li>速さは同じ設定でも、測るたびに ±5〜10rpm くらいぶれる。電池の電圧や温度、負荷でも変わる。</li>
+</ul></div>
+<h2>rpm と進む速さ</h2>
+<p>rpm は「1分間に何回転するか」です。車輪が1回転すると、<b>円周</b>の分だけ進みます（中1の円周＝直径×π）。</p>
+<p>車輪の直径 5.8cm → 円周 ＝ 5.8 × 3.14 ≒ <b>18.2cm</b>。<br>
+55rpm なら、1分で 18.2 × 55 ≒ 1000cm ＝ <b>約10m</b>。1秒では 約 <b>17cm</b> 進む計算です（すべらない場合）。</p>
+
+<!-- ===================== 10 ===================== -->
+<h1>10. 車体の動かし方（2輪の差動駆動）</h1>
+<p>このロボットは、左右の車輪の<b>回り方の差</b>で向きを変えます（差動駆動）。ハンドルはありません。前のキャスター（自由に向きが変わる小さい車輪）は、ささえるだけです。</p>
+<figure>
+<svg width="640" height="190" viewBox="0 0 640 190">
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c00"/></marker></defs>
+  <g transform="translate(20,20)">
+    <rect x="20" y="20" width="80" height="100" rx="8" fill="#e8f4f8" stroke="#1f6f8b"/><rect x="8" y="80" width="12" height="30" fill="#333"/><rect x="100" y="80" width="12" height="30" fill="#333"/><circle cx="60" cy="28" r="5" fill="#666"/>
+    <line x1="14" y1="95" x2="14" y2="60" stroke="#c00" stroke-width="3" marker-end="url(#a2)"/><line x1="106" y1="95" x2="106" y2="60" stroke="#c00" stroke-width="3" marker-end="url(#a2)"/>
+    <text x="60" y="150" font-size="12" text-anchor="middle">前進</text><text x="60" y="166" font-size="10" text-anchor="middle">左右とも前へ同じ速さ</text>
+  </g>
+  <g transform="translate(180,20)">
+    <rect x="20" y="20" width="80" height="100" rx="8" fill="#e8f4f8" stroke="#1f6f8b"/><rect x="8" y="80" width="12" height="30" fill="#333"/><rect x="100" y="80" width="12" height="30" fill="#333"/><circle cx="60" cy="28" r="5" fill="#666"/>
+    <line x1="14" y1="95" x2="14" y2="60" stroke="#c00" stroke-width="3" marker-end="url(#a2)"/><line x1="106" y1="65" x2="106" y2="100" stroke="#c00" stroke-width="3" marker-end="url(#a2)"/>
+    <text x="60" y="150" font-size="12" text-anchor="middle">その場で右に回る</text><text x="60" y="166" font-size="10" text-anchor="middle">左は前、右は後ろ</text>
+  </g>
+  <g transform="translate(340,20)">
+    <rect x="20" y="20" width="80" height="100" rx="8" fill="#e8f4f8" stroke="#1f6f8b"/><rect x="8" y="80" width="12" height="30" fill="#333"/><rect x="100" y="80" width="12" height="30" fill="#333"/><circle cx="60" cy="28" r="5" fill="#666"/>
+    <line x1="14" y1="65" x2="14" y2="100" stroke="#c00" stroke-width="3" marker-end="url(#a2)"/><line x1="106" y1="65" x2="106" y2="100" stroke="#c00" stroke-width="3" marker-end="url(#a2)"/>
+    <text x="60" y="150" font-size="12" text-anchor="middle">バック</text><text x="60" y="166" font-size="10" text-anchor="middle">左右とも後ろへ</text>
+  </g>
+  <g transform="translate(500,20)">
+    <rect x="20" y="20" width="80" height="100" rx="8" fill="#e8f4f8" stroke="#1f6f8b"/><rect x="8" y="80" width="12" height="30" fill="#333"/><rect x="100" y="80" width="12" height="30" fill="#333"/><circle cx="60" cy="28" r="5" fill="#666"/>
+    <line x1="14" y1="100" x2="14" y2="50" stroke="#c00" stroke-width="4" marker-end="url(#a2)"/><line x1="106" y1="95" x2="106" y2="72" stroke="#c00" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="60" y="150" font-size="12" text-anchor="middle">右へカーブ</text><text x="60" y="166" font-size="10" text-anchor="middle">左が右より速い</text>
+  </g>
+</svg>
+<figcaption>図10-1 左右の車輪の回し方（上が前、黒い四角が車輪）</figcaption>
+</figure>
+<h2>サーボの向きの反転</h2>
+<p>左右のサーボは、車体に<b>鏡うつしの向き</b>に取りつけます。そのため、同じ命令を送ると、片方は前へ、もう片方は後ろへ回ってしまいます。プログラムで右だけ命令を逆にして（<code>INVERT_RIGHT=True</code>）、「前へ」と言えば両方が前へ回るようにしています。</p>
+<h2>まっすぐ走らないとき</h2>
+<p>左右の速さが少しでも違うと、遅い方へ曲がっていきます。直近の測定では右 約54.7rpm、左 約62.7rpm で、左が約15%速かったので、そのままだと<b>右へ曲がる</b>ことになります。そこで左の設定を下げました（直したあとの測り直しは、まだしていません）。</p>
+<div class="box point"><b class="t">センサーとプログラムで「うまく合わせる」</b>
+このロボットは、カメラで鳥の位置を見ながら、「右寄りなら右に回る」をくり返すので、少し曲がっても、カメラを見て向きを直せます。このように<b>センサーで結果を見て、命令を直し続けるしくみ</b>を<b>フィードバック制御</b>といいます。</div>
+
+<!-- ===================== 11 ===================== -->
+<h1>11. 超音波距離センサー US-015</h1>
+<h2>しくみ：やまびこと同じ</h2>
+<p>US-015 は、人には聞こえない高い音（超音波）を出し、<b>壁にはね返って戻ってくるまでの時間</b>を測ります。音の速さが分かっていれば、距離が計算できます。コウモリやイルカと同じ考え方です。</p>
+<figure>
+<svg width="600" height="150" viewBox="0 0 600 150">
+  <rect x="20" y="40" width="70" height="50" rx="4" fill="#08c"/><circle cx="40" cy="65" r="13" fill="#ccc"/><circle cx="70" cy="65" r="13" fill="#ccc"/>
+  <text x="55" y="110" font-size="11" text-anchor="middle">US-015</text>
+  <path d="M100 50 q15 15 0 30 M115 45 q20 20 0 40 M130 40 q25 25 0 50" stroke="#08c" stroke-width="2" fill="none"/>
+  <line x1="150" y1="55" x2="480" y2="55" stroke="#c00" stroke-width="2" stroke-dasharray="6"/><text x="315" y="48" font-size="11" text-anchor="middle">行き →</text>
+  <line x1="480" y1="78" x2="150" y2="78" stroke="#06c" stroke-width="2" stroke-dasharray="6"/><text x="315" y="95" font-size="11" text-anchor="middle">← 帰り（はね返り）</text>
+  <rect x="490" y="20" width="25" height="110" fill="#bbb"/><text x="545" y="75" font-size="12">壁</text>
+  <text x="315" y="135" font-size="12" text-anchor="middle">音は「行き＋帰り」の 2倍の道のりを進む → 時間を 2 で割る</text>
+</svg>
+<figcaption>図11-1 超音波で距離を測る</figcaption>
+</figure>
+<h2>計算</h2>
+<div class="box point"><div class="formula">距離 ＝ 音の速さ × 戻ってくるまでの時間 ÷ 2</div>
+<p style="text-align:center">音の速さ（気温20℃）＝ 約343m/秒 ＝ 34300cm/秒</p></div>
+<p>例：25cm 先の壁なら、往復 50cm。<br>時間 ＝ 50 ÷ 34300 ≒ 0.00146秒 ＝ <b>約1.46ms（1460µs）</b>。<br>
+1cm あたり、往復で 約58µs かかるので、「<b>距離(cm) ≒ 時間(µs) ÷ 58</b>」という式がよく使われます。</p>
+<p class="small">音の速さは気温で変わります（約 331.5 ＋ 0.6 × 気温℃ m/秒）。夏と冬で数％ずれますが、壁よけには問題ないくらいです。</p>
+
+<h2>Trig と Echo のやりとり</h2>
+<figure>
+<svg width="620" height="170" viewBox="0 0 620 170">
+  <text x="10" y="40" font-size="12">Trig（ESP32→センサー）</text>
+  <path d="M170 50 H200 V25 H215 V50 H600" stroke="#e07000" stroke-width="2.5" fill="none"/><text x="208" y="20" font-size="10" text-anchor="middle">10µs以上</text>
+  <text x="10" y="110" font-size="12">Echo（センサー→ESP32）</text>
+  <path d="M170 120 H260 V90 H470 V120 H600" stroke="#0a0" stroke-width="2.5" fill="none"/>
+  <line x1="260" y1="140" x2="470" y2="140" stroke="#333"/><text x="365" y="158" font-size="11" text-anchor="middle">この HIGH の長さ ＝ 往復の時間</text>
+  <text x="380" y="80" font-size="10" text-anchor="middle">← 音を出して、戻るまで HIGH →</text>
+</svg>
+<figcaption>図11-2 ① ESP32 が Trig に短いパルスを出す ② センサーが音を出す ③ Echo が HIGH の時間を ESP32 が測る</figcaption>
+</figure>
+<p>音が戻ってこない（遠すぎる、やわらかい物で音が吸いこまれる、ななめの壁で別の方向にはね返る）と、決まった時間を待っても返事がありません。プログラムはこれを「返事なし」として扱います。</p>
+<h2>「返事なし」になる電気的な理由</h2>
+<table>
+<tr><th>原因</th><th>なぜ返事がないか</th><th>確かめ方</th></tr>
+<tr><td>センサーに電気が来ていない</td><td>音を出せない</td><td>テスターで VCC−GND が 5V か</td></tr>
+<tr><td>GND が共通でない</td><td>Echo の HIGH を ESP32 が読めない</td><td>ESP32 の GND と端子台の GND が線でつながっているか</td></tr>
+<tr><td>Trig と Echo が逆</td><td>命令が届かない、返事を別のピンで待っている</td><td>線の色と D14・D33 を見比べる</td></tr>
+<tr><td>分圧の抵抗の接触不良・上下逆</td><td>Echo の信号が D33 まで届かない、または低すぎる</td><td>差しこみ・列を確認。分かれ目の電圧を測る</td></tr>
+</table>
+<div class="box proj"><b class="t">このロボットでは</b>
+壁よけのルール：前が <b>25cm 未満</b>（2回続けて）→ 1秒バック → 前が <b>60cm 以上</b>あくまで回る。
+「2回続けて」にしているのは、センサーがたまにまちがった値を出しても、すぐに反応しないようにするためです（ノイズ対策）。</div>
+
+<!-- ===================== 12 ===================== -->
+<h1>12. カメラとの通信（I2C）／赤外線センサー</h1>
+<h2>I2C（アイ・スクエア・シー）</h2>
+<p>I2C は、<b>2本の信号線</b>で、マイコンと部品がデータをやりとりする決まり（通信のルール）です。</p>
+<table>
+<tr><th>線</th><th>意味</th><th>このロボット</th></tr>
+<tr><td>SDA</td><td>データ（中身）を運ぶ線</td><td>緑 → D21</td></tr>
+<tr><td>SCL</td><td>タイミング（「今だよ」の合図＝クロック）の線</td><td>青 → D22</td></tr>
+<tr><td>GND</td><td>0V の基準をそろえる</td><td>黒 → GND</td></tr>
+</table>
+<p>1組の線に、たくさんの部品をつなげられます。部品にはそれぞれ<b>住所（アドレス）</b>があって、マイコンは「○番さん、鳥の位置を教えて」と住所を指定して話しかけます。</p>
+<div class="box warn"><b class="t">⚠ HuskyLens2 の赤い線（＋）はつながない</b>
+HuskyLens2 は、バッテリーの口③から別に電気をもらっています。ESP32 の 3.3V ともつなぐと、<b>2つの電源が1本の線でぶつかる</b>形になり、電気が思わぬ方向に流れて、どちらかを傷めるおそれがあります。<br>
+→ 電源は1か所から。<b>信号線と GND だけ</b>をつなぐ。</div>
+
+<h2>赤外線センサー KY-032（いまは付けない）</h2>
+<p>赤外線（目に見えない光）を出して、近くに物があると光がはね返ることで「ある／ない」を知らせるセンサーです。距離の数字ではなく、<b>HIGH か LOW か</b>の2通りで答えます（デジタル出力）。</p>
+<ul>
+<li>つなぎ方の予定：OUT → GPIO13、＋ → 3V3、GND → GND。</li>
+<li>3.3V で動かせば、OUT の信号も 3.3V 以下なので、分圧はいりません。</li>
+<li>多くの製品では、物を見つけると LOW になります（どちらになるかは説明書と実物で確認）。感度は基板の小さなネジで調整します。</li>
+<li>太陽の光には赤外線が多くふくまれるので、<b>屋外のベランダでは、まちがって反応することがある</b>。</li>
+</ul>
+
+<!-- ===================== 13 ===================== -->
+<h1>13. うまく動かないときの「切り分け」</h1>
+<p>電子工作では、最初から一度で動くことの方が少ないです。大事なのは、<b>あわてずに、原因の候補を1つずつ消していく</b>こと。これを<b>切り分け</b>といいます。</p>
+<h2>切り分けの5つのルール</h2>
+<ol>
+<li><b>1回に1つだけ変える。</b> 2つ同時に変えると、どちらが効いたのか分からない。</li>
+<li><b>電源 → GND → 信号 の順に確かめる。</b> 電気が来ていなければ、ほかを調べても意味がない。</li>
+<li><b>「たぶん」ではなく「測った」。</b> 見た目でつながっていても、テスターで測ると 0V のことはよくある。</li>
+<li><b>小さく試す。</b> 全部をつなぐ前に、センサー1個とテスト用プログラム（<code>sonar_test.py</code> など）だけで動くか確かめる。</li>
+<li><b>記録する。</b> 何をして、何が起きたか（数字、写真）をメモする。人に相談するときにも役立つ。</li>
+</ol>
+<h2>例：距離センサーが「返事なし」のとき</h2>
+<figure>
+<svg width="620" height="330" viewBox="0 0 620 330">
+  <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+  <rect x="160" y="5" width="300" height="40" rx="6" fill="#e8f4f8" stroke="#1f6f8b"/><text x="310" y="30" font-size="12" text-anchor="middle">① センサーの VCC−GND は 5V 前後？</text>
+  <line x1="460" y1="25" x2="500" y2="25" stroke="#333" stroke-width="2" marker-end="url(#a3)"/><text x="480" y="18" font-size="10" text-anchor="middle">いいえ</text>
+  <rect x="500" y="5" width="115" height="50" rx="6" fill="#fff0ee" stroke="#d9534f"/><text x="557" y="25" font-size="10" text-anchor="middle">バッテリー停止？</text><text x="557" y="42" font-size="10" text-anchor="middle">線・列を確認</text>
+  <line x1="310" y1="45" x2="310" y2="75" stroke="#333" stroke-width="2" marker-end="url(#a3)"/><text x="325" y="64" font-size="10">はい</text>
+  <rect x="160" y="75" width="300" height="40" rx="6" fill="#e8f4f8" stroke="#1f6f8b"/><text x="310" y="100" font-size="12" text-anchor="middle">② ESP32 の GND と端子台の GND はつながっている？</text>
+  <line x1="460" y1="95" x2="500" y2="95" stroke="#333" stroke-width="2" marker-end="url(#a3)"/><text x="480" y="88" font-size="10" text-anchor="middle">いいえ</text>
+  <rect x="500" y="75" width="115" height="40" rx="6" fill="#fff0ee" stroke="#d9534f"/><text x="557" y="100" font-size="10" text-anchor="middle">GND の線を足す</text>
+  <line x1="310" y1="115" x2="310" y2="145" stroke="#333" stroke-width="2" marker-end="url(#a3)"/><text x="325" y="134" font-size="10">はい</text>
+  <rect x="160" y="145" width="300" height="40" rx="6" fill="#e8f4f8" stroke="#1f6f8b"/><text x="310" y="170" font-size="12" text-anchor="middle">③ Trig(橙)→D14、Echo(緑)→抵抗→D33 ？</text>
+  <line x1="460" y1="165" x2="500" y2="165" stroke="#333" stroke-width="2" marker-end="url(#a3)"/><text x="480" y="158" font-size="10" text-anchor="middle">いいえ</text>
+  <rect x="500" y="145" width="115" height="40" rx="6" fill="#fff0ee" stroke="#d9534f"/><text x="557" y="170" font-size="10" text-anchor="middle">差しなおす</text>
+  <line x1="310" y1="185" x2="310" y2="215" stroke="#333" stroke-width="2" marker-end="url(#a3)"/><text x="325" y="204" font-size="10">はい</text>
+  <rect x="160" y="215" width="300" height="40" rx="6" fill="#e8f4f8" stroke="#1f6f8b"/><text x="310" y="234" font-size="12" text-anchor="middle">④ 抵抗：Echo 側 1kΩ、GND 側 2kΩ、</text><text x="310" y="250" font-size="12" text-anchor="middle">足が別々の組に、しっかり差さっている？</text>
+  <line x1="460" y1="235" x2="500" y2="235" stroke="#333" stroke-width="2" marker-end="url(#a3)"/><text x="480" y="228" font-size="10" text-anchor="middle">いいえ</text>
+  <rect x="500" y="215" width="115" height="40" rx="6" fill="#fff0ee" stroke="#d9534f"/><text x="557" y="240" font-size="10" text-anchor="middle">差しなおす</text>
+  <line x1="310" y1="255" x2="310" y2="285" stroke="#333" stroke-width="2" marker-end="url(#a3)"/><text x="325" y="274" font-size="10">はい</text>
+  <rect x="160" y="285" width="300" height="40" rx="6" fill="#fff8e1" stroke="#e0a800"/><text x="310" y="303" font-size="11" text-anchor="middle">⑤ センサーの前に手や本を 20〜30cm で置いて試す。</text><text x="310" y="319" font-size="11" text-anchor="middle">それでもダメなら、センサー自体の故障も考える</text>
+</svg>
+<figcaption>図13-1 距離センサーの切り分けの順番（上から順に）</figcaption>
+</figure>
+<div class="box point"><b class="t">「動かない」をうまく伝えるコツ</b>
+「動きません」だけだと、相手は原因をしぼれません。<b>何をして（どのプログラムをどう動かした）、何が出たか（画面の文字そのまま）、何を確かめたか（テスターの数字）</b>をセットで伝えると、早く解決します。</div>
+
+<!-- ===================== 14 ===================== -->
+<h1>14. 練習問題 と 答え</h1>
+<div class="box q"><b class="t">問1</b> 5V に 100Ω の抵抗をつなぐと、何 mA 流れる？ そのとき抵抗で使われる電力は何 W？</div>
+<div class="box q"><b class="t">問2</b> 3.3V のピンに 330Ω の抵抗をつなぐと、何 mA 流れる？</div>
+<div class="box q"><b class="t">問3</b> 5V を、上 1kΩ・下 2kΩ で分圧すると、分かれ目は何 V？ 上と下を逆にすると何 V？</div>
+<div class="box q"><b class="t">問4</b> 色の帯が「茶・黒・橙・金」の抵抗は何 Ω？</div>
+<div class="box q"><b class="t">問5</b> サーボの信号が 50Hz のとき、パルスは何 ms ごとに送られる？</div>
+<div class="box q"><b class="t">問6</b> 直径 5.8cm の車輪が 60rpm で回ると、1分で約何 m 進む？（π＝3.14、すべらないとする）</div>
+<div class="box q"><b class="t">問7</b> 距離センサーの Echo が 2900µs だけ HIGH だった。壁までは約何 cm？（「÷58」の式を使う）</div>
+<div class="box q"><b class="t">問8</b> 左の車輪が右より速く回ると、車体はどちらに曲がる？</div>
+<div class="box q"><b class="t">問9</b> テスターで ＋5V の列を測ったら「−4.98」と出た。何が考えられる？</div>
+<div class="box q"><b class="t">問10</b> HuskyLens2 の赤い線を ESP32 の 3.3V につながないのはなぜ？</div>
+
+<h2>答え</h2>
+<div class="ans">
+<p><b>問1</b> I ＝ 5 ÷ 100 ＝ 0.05A ＝ <b>50mA</b>。電力 ＝ 5 × 0.05 ＝ <b>0.25W</b>。</p>
+<p><b>問2</b> I ＝ 3.3 ÷ 330 ＝ 0.01A ＝ <b>10mA</b>。</p>
+<p><b>問3</b> 5 × 2 ÷ 3 ≒ <b>3.33V</b>。逆にすると 5 × 1 ÷ 3 ≒ <b>1.67V</b>。</p>
+<p><b>問4</b> 1・0・×1000（橙＝3、0が3つ）＝ 10000Ω ＝ <b>10kΩ</b>。</p>
+<p><b>問5</b> 1 ÷ 50 ＝ 0.02秒 ＝ <b>20ms</b>。</p>
+<p><b>問6</b> 円周 5.8 × 3.14 ≒ 18.2cm。18.2 × 60 ≒ 1093cm ≒ <b>約11m</b>。</p>
+<p><b>問7</b> 2900 ÷ 58 ＝ <b>50cm</b>。</p>
+<p><b>問8</b> 遅い方（<b>右</b>）へ曲がる。</p>
+<p><b>問9</b> 電気は来ているが、<b>テスターの赤と黒が逆</b>（または配線の＋と−が逆）。</p>
+<p><b>問10</b> HuskyLens2 はバッテリーから別に電気をもらっているので、つなぐと<b>2つの電源がぶつかり</b>、部品を傷めるおそれがあるから。</p>
+</div>
+
+<!-- ===================== 15 ===================== -->
+<h1>15. ことば集（用語集）</h1>
+<table style="page-break-inside:auto">
+<tr><th style="width:22%">ことば</th><th>意味</th></tr>
+<tr><td>電圧（V）</td><td>電気を押す力。高さの差。</td></tr>
+<tr><td>電流（A, mA）</td><td>流れる電気の量。1mA ＝ 0.001A。</td></tr>
+<tr><td>抵抗（Ω, kΩ）</td><td>電気の流れにくさ。またはその部品。</td></tr>
+<tr><td>電力（W）</td><td>電圧 × 電流。1秒あたりの仕事の大きさ。</td></tr>
+<tr><td>mAh</td><td>バッテリーにためられる電気の量。</td></tr>
+<tr><td>GND（グランド）</td><td>0V の基準。帰り道。</td></tr>
+<tr><td>ショート</td><td>＋と−が部品を通らず直接つながること。危険。</td></tr>
+<tr><td>分圧</td><td>抵抗2本で電圧を分けて下げること。</td></tr>
+<tr><td>HIGH / LOW</td><td>デジタル信号の 1 / 0。ESP32 では約 3.3V / 0V。</td></tr>
+<tr><td>マイコン</td><td>プログラムで動く小さなコンピューター。ESP32 など。</td></tr>
+<tr><td>GPIO</td><td>入力にも出力にも使えるマイコンのピン。</td></tr>
+<tr><td>MicroPython</td><td>マイコンで動く小さな Python。</td></tr>
+<tr><td>COM ポート</td><td>Windows で USB の基板に付く名前（COM5 など）。</td></tr>
+<tr><td>PWM</td><td>パルスの長さで命令や強さを伝える方法。</td></tr>
+<tr><td>Hz（ヘルツ）</td><td>1秒間に何回くり返すか。</td></tr>
+<tr><td>µs（マイクロ秒）</td><td>100万分の1秒。1ms ＝ 1000µs。</td></tr>
+<tr><td>rpm</td><td>1分間の回転数。</td></tr>
+<tr><td>連続回転サーボ</td><td>角度ではなく、回る向きと速さを命令できるサーボ。</td></tr>
+<tr><td>差動駆動</td><td>左右の車輪の速さの差で向きを変える動かし方。</td></tr>
+<tr><td>フィードバック制御</td><td>センサーで結果を見て、命令を直し続けるしくみ。</td></tr>
+<tr><td>超音波</td><td>人に聞こえない高い音。</td></tr>
+<tr><td>Trig / Echo</td><td>距離センサーの「測れ」の合図／「返事（往復時間）」の線。</td></tr>
+<tr><td>I2C（SDA / SCL）</td><td>2本の線でデータをやりとりする通信のルール。</td></tr>
+<tr><td>アドレス</td><td>I2C でつながる部品の住所。</td></tr>
+<tr><td>プルアップ</td><td>入力ピンを抵抗で HIGH 側に軽く引っぱっておくこと。</td></tr>
+<tr><td>電解コンデンサ</td><td>電気を少しためる部品。向きがある。</td></tr>
+<tr><td>耐圧</td><td>部品にかけてよい電圧の上限。</td></tr>
+<tr><td>テスター（マルチメーター）</td><td>電圧・抵抗などを測る道具。</td></tr>
+<tr><td>導通</td><td>電気が通る（つながっている）こと。</td></tr>
+<tr><td>接触不良</td><td>差しこみが浅いなどで、ついたり切れたりすること。</td></tr>
+<tr><td>切り分け</td><td>原因の候補を1つずつ確かめて消していくこと。</td></tr>
+</table>
+<p class="small" style="margin-top:16px">このテキストについて：数値は計算で確かめていますが、部品ごとの細かい仕様（MT-4B の表示、US-015 の消費電流、モバイルバッテリーの自動停止の条件など）は製品の説明書で確認してください。実機での走行は、まだ確かめていない部分があります。</p>
+
+</body>
+</html>

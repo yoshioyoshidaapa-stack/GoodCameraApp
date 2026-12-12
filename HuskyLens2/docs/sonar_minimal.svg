@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Noto Sans CJK JP, WenQuanYi Zen Hei, Hiragino Sans, Yu Gothic, sans-serif"><rect width="1200" height="800" fill="#ffffff"/><path d="M250 200 L760 200" fill="none" stroke="#d11" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 280 L660 280 L660 340 L760 340" fill="none" stroke="#f08000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 360 L300 360" fill="none" stroke="#1a8a8a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M380 360 L520 360 L520 420 L760 420" fill="none" stroke="#1a8a8a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M520 420 L520 450" fill="none" stroke="#1a8a8a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M520 490 L520 520" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 440 L300 440 L300 520 L720 520 L720 433" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M720 407 L720 353" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M720 327 L720 260 L760 260" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="420" r="6" fill="#1a8a8a"/>
+<circle cx="520" cy="520" r="6" fill="#222"/>
+<rect x="300" y="348" width="80" height="24" fill="#fff" stroke="#111" stroke-width="3"/>
+<text x="340" y="340" font-size="16" fill="#111" text-anchor="middle" font-weight="bold">1kΩ</text>
+<rect x="508" y="450" width="24" height="40" fill="#fff" stroke="#111" stroke-width="3"/>
+<text x="492" y="476" font-size="16" fill="#111" text-anchor="end" font-weight="bold">2kΩ</text>
+<text x="535" y="412" font-size="14" fill="#066" text-anchor="start" font-weight="bold">分かれ目</text>
+<rect x="40" y="150" width="210" height="330" rx="12" fill="#e6f3e6" stroke="#363" stroke-width="3"/>
+<text x="145" y="182" font-size="22" fill="#131" text-anchor="middle" font-weight="bold">US-015</text>
+<text x="145" y="204" font-size="13" fill="#363" text-anchor="middle">（距離センサー）</text>
+<circle cx="250" cy="200" r="8" fill="#d11" stroke="#000" stroke-width="2"/>
+<text x="235" y="205" font-size="17" fill="#111" text-anchor="end" font-weight="bold">VCC</text>
+<circle cx="250" cy="280" r="8" fill="#f08000" stroke="#000" stroke-width="2"/>
+<text x="235" y="285" font-size="17" fill="#111" text-anchor="end" font-weight="bold">Trig</text>
+<circle cx="250" cy="360" r="8" fill="#1a8a8a" stroke="#000" stroke-width="2"/>
+<text x="235" y="365" font-size="17" fill="#111" text-anchor="end" font-weight="bold">Echo</text>
+<circle cx="250" cy="440" r="8" fill="#222" stroke="#000" stroke-width="2"/>
+<text x="235" y="445" font-size="17" fill="#111" text-anchor="end" font-weight="bold">GND</text>
+<text x="145" y="500" font-size="12" fill="#363" text-anchor="middle">＊足の並びは、基板の表の印字で確認</text>
+<rect x="760" y="150" width="400" height="330" rx="12" fill="#eef3ff" stroke="#355" stroke-width="3"/>
+<text x="960" y="182" font-size="20" fill="#123" text-anchor="middle" font-weight="bold">ESP32 基板（左側のピン）</text>
+<circle cx="760" cy="200" r="8" fill="#d11" stroke="#000" stroke-width="2"/>
+<text x="780" y="206" font-size="18" fill="#111" text-anchor="start" font-weight="bold">VIN</text>
+<text x="840" y="206" font-size="13" fill="#a00" text-anchor="start">USB から来る 5V</text>
+<circle cx="760" cy="260" r="8" fill="#222" stroke="#000" stroke-width="2"/>
+<text x="780" y="266" font-size="18" fill="#111" text-anchor="start" font-weight="bold">GND</text>
+<circle cx="760" cy="340" r="8" fill="#f08000" stroke="#000" stroke-width="2"/>
+<text x="780" y="346" font-size="18" fill="#111" text-anchor="start" font-weight="bold">D14</text>
+<circle cx="760" cy="420" r="8" fill="#1a8a8a" stroke="#000" stroke-width="2"/>
+<text x="780" y="426" font-size="18" fill="#111" text-anchor="start" font-weight="bold">D33</text>
+<text x="780" y="300" font-size="12" fill="#567" text-anchor="start">・・・（D13、D12 は、とばす）</text>
+<text x="780" y="380" font-size="12" fill="#567" text-anchor="start">・・・（D27、D26 は、とばす）</text>
+<text x="960" y="462" font-size="14" fill="#730" text-anchor="middle" font-weight="bold">USB ケーブル → パソコン（COM5）</text>
+<text x="600" y="40" font-size="28" fill="#123" text-anchor="middle" font-weight="bold">US-015 だけを試す 最低限の回路図</text>
+<text x="600" y="66" font-size="13" fill="#a00" text-anchor="middle">サーボも、バッテリーも、いりません。電気は、パソコンの USB から、ESP32 の VIN 経由で取ります。設計図で、実機では未確認。</text>
+<rect x="40" y="560" width="1120" height="215" rx="10" fill="#fffbe0" stroke="#a80" stroke-width="2"/>
+<text x="60" y="590" font-size="17" fill="#540" text-anchor="start" font-weight="bold">つなぎ方（US-015 の 4 本の足 ＋ 抵抗 2 本）</text>
+<text x="60" y="620" font-size="15" fill="#111" text-anchor="start">① VCC（赤）→ ESP32 の VIN      ② GND（黒）→ ESP32 の GND      ③ Trig（橙）→ D14（直接）</text>
+<text x="60" y="644" font-size="15" fill="#111" text-anchor="start">④ Echo（青緑）→ 1kΩ → 「分かれ目」 → D33      ⑤ 「分かれ目」 → 2kΩ → GND の線</text>
+<text x="60" y="668" font-size="15" fill="#111" text-anchor="start">・ 先に、テスターで、VIN と GND の間が 約 5V あるか 確かめる（ESP32 を USB につないだ状態）。</text>
+<text x="60" y="692" font-size="15" fill="#a00" text-anchor="start">・ 1kΩ と 2kΩ を、取り違えない。Echo を、ESP32 に直接つながない（5V が出て、壊れるおそれ）。</text>
+<text x="60" y="716" font-size="15" fill="#111" text-anchor="start">・ 黒い線が、橙や青緑の線と交差する所は、つながっていません（線が、途切れている所）。</text>
+<text x="60" y="740" font-size="15" fill="#111" text-anchor="start">・ 手順： 配線 → 写真を撮って確認 → ESP32 を USB につなぐ → sonar_test.py を実行。</text></svg>

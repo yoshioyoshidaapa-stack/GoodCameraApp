@@ -89,10 +89,10 @@
 <text x="405" y="706" font-size="17" fill="#666" text-anchor="start" transform="rotate(90 405 706)">D35</text>
 <circle cx="475" cy="668" r="10" fill="#ccc" stroke="#999" stroke-width="2"/>
 <text x="470" y="706" font-size="17" fill="#666" text-anchor="start" transform="rotate(90 470 706)">D32</text>
-<circle cx="540" cy="668" r="10" fill="#ccc" stroke="#999" stroke-width="2"/>
-<text x="535" y="706" font-size="17" fill="#666" text-anchor="start" transform="rotate(90 535 706)">D25</text>
-<circle cx="605" cy="668" r="10" fill="#1a8a8a" stroke="#999" stroke-width="2"/>
-<text x="600" y="706" font-size="17" fill="#1a8a8a" text-anchor="start" font-weight="bold" transform="rotate(90 600 706)">D33</text>
+<circle cx="540" cy="668" r="10" fill="#1a8a8a" stroke="#999" stroke-width="2"/>
+<text x="535" y="706" font-size="17" fill="#1a8a8a" text-anchor="start" font-weight="bold" transform="rotate(90 535 706)">D25</text>
+<circle cx="605" cy="668" r="10" fill="#ccc" stroke="#999" stroke-width="2"/>
+<text x="600" y="706" font-size="17" fill="#666" text-anchor="start" transform="rotate(90 600 706)">D33</text>
 <circle cx="670" cy="668" r="10" fill="#ccc" stroke="#999" stroke-width="2"/>
 <text x="665" y="706" font-size="17" fill="#666" text-anchor="start" transform="rotate(90 665 706)">D26</text>
 <circle cx="735" cy="668" r="10" fill="#ccc" stroke="#999" stroke-width="2"/>
@@ -109,12 +109,12 @@
 <text x="1055" y="706" font-size="17" fill="#d11" text-anchor="start" font-weight="bold" transform="rotate(90 1055 706)">VIN</text>
 <path d="M450 331 L450 331" fill="none" stroke="#f08000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M450 391 L450 520 L800 520 L800 660" fill="none" stroke="#f08000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M660 391 L660 590 L605 590 L605 660" fill="none" stroke="#1a8a8a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M660 391 L660 590 L540 590 L540 660" fill="none" stroke="#1a8a8a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="650" y="511" width="20" height="18" fill="#ffffff"/>
 <path d="M660 505 L660 535" fill="none" stroke="#1a8a8a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 640 520 L 649 520" stroke="#f08000" stroke-width="7"/><path d="M 671 520 L 680 520" stroke="#f08000" stroke-width="7"/>
 <text x="816" y="566" font-size="18" fill="#f08000" text-anchor="start" font-weight="bold">Trig → D14</text>
-<text x="581" y="566" font-size="18" fill="#1a8a8a" text-anchor="end" font-weight="bold">分かれ目 → D33</text>
+<text x="516" y="566" font-size="18" fill="#1a8a8a" text-anchor="end" font-weight="bold">分かれ目 → D25（文字）</text>
 <text x="1080" y="810" font-size="15" fill="#d11" text-anchor="end" font-weight="bold">D12 と VIN には、何もつながない</text>
 <rect x="1180" y="92" width="480" height="330" rx="10" fill="#fff" stroke="#789" stroke-width="2"/>
 <text x="1200" y="124" font-size="22" fill="#123" text-anchor="start" font-weight="bold">つなぎ方のまとめ</text>
@@ -129,7 +129,7 @@
 <text x="1282" y="239" font-size="17" fill="#111" text-anchor="start">ESP32 の D14 へ（オス-メス線）</text>
 <rect x="1200" y="258" width="70" height="30" rx="6" fill="#1a8a8a" stroke="#000" stroke-width="1"/>
 <text x="1235" y="279" font-size="18" fill="#fff" text-anchor="middle" font-weight="bold">Echo</text>
-<text x="1282" y="279" font-size="17" fill="#111" text-anchor="start">1kΩ → 分かれ目（C5）→ ESP32 の D33 へ</text>
+<text x="1282" y="279" font-size="17" fill="#111" text-anchor="start">1kΩ → 分かれ目 → ESP32「D25」ピンへ</text>
 <text x="1200" y="330" font-size="17" fill="#111" text-anchor="start">分かれ目（C5）→ 2kΩ（R2）→ GND の列（C4）</text>
 <text x="1200" y="360" font-size="16" fill="#a00" text-anchor="start">5V の Echo を、2本の抵抗で 約3.3V に下げて、</text>
 <text x="1200" y="382" font-size="16" fill="#a00" text-anchor="start">ESP32 に 渡します（ESP32 は 3.3V まで）</text>

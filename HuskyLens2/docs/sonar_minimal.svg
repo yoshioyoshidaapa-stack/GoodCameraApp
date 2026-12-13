@@ -36,16 +36,17 @@
 <circle cx="760" cy="340" r="8" fill="#f08000" stroke="#000" stroke-width="2"/>
 <text x="780" y="346" font-size="18" fill="#111" text-anchor="start" font-weight="bold">D14</text>
 <circle cx="760" cy="420" r="8" fill="#1a8a8a" stroke="#000" stroke-width="2"/>
-<text x="780" y="426" font-size="18" fill="#111" text-anchor="start" font-weight="bold">D33</text>
+<text x="780" y="426" font-size="18" fill="#111" text-anchor="start" font-weight="bold">D25</text>
+<text x="840" y="426" font-size="13" fill="#a00" text-anchor="start">基板の文字。中身は GPIO33</text>
 <text x="780" y="300" font-size="12" fill="#567" text-anchor="start">・・・（D13、D12 は、とばす）</text>
-<text x="780" y="380" font-size="12" fill="#567" text-anchor="start">・・・（D27、D26 は、とばす）</text>
+<text x="780" y="380" font-size="12" fill="#567" text-anchor="start">・・・（D27、D26、D33 は、とばす）</text>
 <text x="960" y="462" font-size="14" fill="#730" text-anchor="middle" font-weight="bold">USB ケーブル → パソコン（COM5）</text>
 <text x="600" y="40" font-size="28" fill="#123" text-anchor="middle" font-weight="bold">US-015 だけを試す 最低限の回路図</text>
 <text x="600" y="66" font-size="13" fill="#a00" text-anchor="middle">サーボも、バッテリーも、いりません。電気は、パソコンの USB から、ESP32 の VIN 経由で取ります。設計図で、実機では未確認。</text>
 <rect x="40" y="560" width="1120" height="215" rx="10" fill="#fffbe0" stroke="#a80" stroke-width="2"/>
 <text x="60" y="590" font-size="17" fill="#540" text-anchor="start" font-weight="bold">つなぎ方（US-015 の 4 本の足 ＋ 抵抗 2 本）</text>
 <text x="60" y="620" font-size="15" fill="#111" text-anchor="start">① VCC（赤）→ ESP32 の VIN      ② GND（黒）→ ESP32 の GND      ③ Trig（橙）→ D14（直接）</text>
-<text x="60" y="644" font-size="15" fill="#111" text-anchor="start">④ Echo（青緑）→ 1kΩ → 「分かれ目」 → D33      ⑤ 「分かれ目」 → 2kΩ → GND の線</text>
+<text x="60" y="644" font-size="15" fill="#111" text-anchor="start">④ Echo（青緑）→ 1kΩ → 「分かれ目」 → 「D25」と書いてあるピン      ⑤ 「分かれ目」 → 2kΩ → GND の線</text>
 <text x="60" y="668" font-size="15" fill="#111" text-anchor="start">・ 先に、テスターで、VIN と GND の間が 約 5V あるか 確かめる（ESP32 を USB につないだ状態）。</text>
 <text x="60" y="692" font-size="15" fill="#a00" text-anchor="start">・ 1kΩ と 2kΩ を、取り違えない。Echo を、ESP32 に直接つながない（5V が出て、壊れるおそれ）。</text>
 <text x="60" y="716" font-size="15" fill="#111" text-anchor="start">・ 黒い線が、橙や青緑の線と交差する所は、つながっていません（線が、途切れている所）。</text>

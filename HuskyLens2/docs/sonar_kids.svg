@@ -54,9 +54,10 @@
 <circle cx="760" cy="360" r="11" fill="#f08000" stroke="#000" stroke-width="3"/>
 <text x="786" y="367" font-size="22" fill="#111" text-anchor="start" font-weight="bold">D14</text>
 <circle cx="760" cy="470" r="11" fill="#1e5fe0" stroke="#000" stroke-width="3"/>
-<text x="786" y="477" font-size="22" fill="#111" text-anchor="start" font-weight="bold">D33</text>
+<text x="786" y="477" font-size="22" fill="#111" text-anchor="start" font-weight="bold">D25</text>
+<text x="850" y="477" font-size="14" fill="#a00" text-anchor="start">（きばんの もじ。GPIO33）</text>
 <text x="786" y="325" font-size="14" fill="#567" text-anchor="start">・・・ とばす ・・・</text>
-<text x="786" y="415" font-size="14" fill="#567" text-anchor="start">・・・ とばす ・・・</text>
+<text x="786" y="410" font-size="14" fill="#567" text-anchor="start">・・・ D27 D26 D33 は とばす ・・・</text>
 <text x="960" y="520" font-size="16" fill="#730" text-anchor="middle" font-weight="bold">USB ケーブルで パソコンへ</text>
 <circle cx="520" cy="200" r="17" fill="#fff" stroke="#c00" stroke-width="4"/>
 <text x="520" y="207" font-size="20" fill="#c00" text-anchor="middle" font-weight="bold">①</text>
@@ -80,7 +81,7 @@
 <text x="300" y="798" font-size="20" fill="#111" text-anchor="start">センサーの Trig → ESP32 の D14</text>
 <text x="60" y="836" font-size="24" fill="#c00" text-anchor="start" font-weight="bold">④</text>
 <text x="100" y="836" font-size="20" fill="#111" text-anchor="start" font-weight="bold">みどりの せん：</text>
-<text x="300" y="836" font-size="20" fill="#111" text-anchor="start">センサーの Echo → 1k の ていこう → まんなか → ESP32 の D33</text>
+<text x="300" y="836" font-size="20" fill="#111" text-anchor="start">センサーの Echo → 1k の ていこう → まんなか → ESP32 の「D25」と かいてある ピン</text>
 <text x="60" y="884" font-size="18" fill="#111" text-anchor="start">まんなか から、2k の ていこうを とおって、GND の くろい せんへ も つなぐ（えの したの ほう）</text>
 <text x="60" y="920" font-size="16" fill="#a00" text-anchor="start" font-weight="bold">ちゅうい！ ていこうの うえは「1k」＝ ちゃ・くろ・くろ・ちゃ・ちゃ、したは「2k」＝ あか・くろ・くろ・ちゃ・ちゃ。 まちがえない！</text>
 <text x="60" y="946" font-size="16" fill="#a00" text-anchor="start" font-weight="bold">みどりの せんを、ESP32 に そのまま つなぐのは だめ！（こわれる ことが ある）</text></svg>

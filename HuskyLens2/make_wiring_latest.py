@@ -90,7 +90,7 @@ text(812,155,"橙 信号 ← GPIO27",13,"#a50"); text(812,175,"赤 (+) → +5V",
 box(800,270,260,130,"#fff0f0","#a33","右サーボ (SG90-HV)",None,"#511")
 text(812,315,"橙 信号 ← GPIO26",13,"#a50"); text(812,335,"赤 (+) → +5V",13,RED); text(812,355,"茶 (−) → GND",13)
 box(820,450,250,170,"#fffbe0","#a80","前方の距離センサー US-015",None,"#540"); text(945,588,"車体の前の真ん中に、前向きで1個",12,"#540","middle")
-text(832,505,"Trig ← GPIO14",13); text(832,555,"Echo → 分圧 → GPIO33",13)
+text(832,505,"Trig ← GPIO14",13); text(832,555,"Echo → 分圧 → GPIO33（基板の文字は D25）",13)
 text(940,612,"VCC",12,RED,"end"); text(1030,612,"GND",12,"#111","end")
 # divider labels
 res(760,543,40,14,"",0,0); text(780,538,"1kΩ",12,"#111","middle"); 
@@ -107,7 +107,7 @@ for i,(c,lab) in enumerate(((USB,"USBケーブル"),(RED,"+5V（赤）"),(BLK,"G
     x=(120,250,370,490,625,830,950)[i]
     line([(x,925),(x+28,925)],c,5); text(x+34,930,lab,13)
 text(30,965,"・線が交差していて、片方が途切れている所は「つながっていない」です。丸い点があるところだけが、つながっています。",13)
-text(30,988,"・US-015 は 5V で動かすと Echo も 5V。ESP32 は 3.3V までなので、必ず 1kΩ と 2kΩ の抵抗で下げてから GPIO33 へ。",13,"#a00")
+text(30,988,"・US-015 は 5V で動かすと Echo も 5V。ESP32 は 3.3V までなので、必ず 1kΩ と 2kΩ の抵抗で下げてから GPIO33（基板の文字は「D25」）へ。",13,"#a00")
 text(30,1011,"・サーボの電気（口②）と、基板・HuskyLens2 の電気（口①③）は、別の USB 口から取る。ESP32 の GND と端子台の GND は、必ずつなぐ。",13)
 svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="Noto Sans CJK JP, WenQuanYi Zen Hei, Hiragino Sans, Yu Gothic, sans-serif"><rect width="%d" height="%d" fill="#ffffff"/>%s</svg>'%(W,H,W,H,W,H,"\n".join(o))
 open("/home/user/GoodCameraApp/HuskyLens2/docs/crawler_wiring_latest.svg","w",encoding="utf-8").write(svg)

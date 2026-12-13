@@ -59,12 +59,12 @@ rect(X0-35,PY,PW*15,56,"#1c1c1c","#000",2,6)
 text(X0-35,PY-95,"ESP32 の 上側の ピン（針）の列",18,"#333",bold=True)
 for i,p in enumerate(pins):
     x=X0+i*PW
-    col={"D33":TEAL,"D14":ORG}.get(p,"#ccc")
+    col={"D25":TEAL,"D14":ORG}.get(p,"#ccc")
     circ(x,PY+28,10,col,"#999",2)
-    lc={"D33":TEAL,"D14":ORG,"D12":"#d11","VIN":"#d11"}.get(p,"#666")
-    bold=' font-weight="bold"' if p in ("D33","D14","D12","VIN") else ""
+    lc={"D25":TEAL,"D14":ORG,"D12":"#d11","VIN":"#d11"}.get(p,"#666")
+    bold=' font-weight="bold"' if p in ("D25","D14","D12","VIN") else ""
     add('<text x="%d" y="%d" font-size="17" fill="%s" text-anchor="start"%s transform="rotate(90 %d %d)">%s</text>'%(x-5,PY+66,lc,bold,x-5,PY+66,p))
-xD33=X0+7*PW; xD14=X0+10*PW
+xD33=X0+6*PW; xD14=X0+10*PW
 # Trig(C2,x=450) -> D14 : 下に伸ばして、右へ、下へ
 line([(450,y3+0),(450,y3)],ORG,1)
 line([(450,391),(450,520),(xD14,520),(xD14,PY+20)],ORG,7)
@@ -75,13 +75,13 @@ add('<rect x="650" y="511" width="20" height="18" fill="#ffffff"/>')
 line([(660,505),(660,535)],TEAL,7)
 add('<path d="M 640 520 L 649 520" stroke="#f08000" stroke-width="7"/><path d="M 671 520 L 680 520" stroke="#f08000" stroke-width="7"/>')
 text(xD14+16,566,"Trig → D14",18,ORG,bold=True)
-text(xD33-24,566,"分かれ目 → D33",18,TEAL,"end",True)
+text(xD33-24,566,"分かれ目 → D25（文字）",18,TEAL,"end",True)
 text(X0-35+PW*15-10,PY+170,"D12 と VIN には、何もつながない",15,"#d11","end",True)
 
 # ---- 右側: 手順・注意 ----
 rect(1180,92,480,330,"#fff","#789",2,10)
 text(1200,124,"つなぎ方のまとめ",22,"#123",bold=True)
-rows=[("VCC",RED,"グループA（＋5V）へ"),("GND","#111","グループB（GND）へ"),("Trig",ORG,"ESP32 の D14 へ（オス-メス線）"),("Echo",TEAL,"1kΩ → 分かれ目（C5）→ ESP32 の D33 へ")]
+rows=[("VCC",RED,"グループA（＋5V）へ"),("GND","#111","グループB（GND）へ"),("Trig",ORG,"ESP32 の D14 へ（オス-メス線）"),("Echo",TEAL,"1kΩ → 分かれ目 → ESP32「D25」ピンへ")]
 for i,(n,c,t) in enumerate(rows):
     y=160+i*40
     rect(1200,y-22,70,30,c,"#000",1,6); text(1235,y-1,n,18,"#fff","middle",True); text(1282,y-1,t,17,"#111")

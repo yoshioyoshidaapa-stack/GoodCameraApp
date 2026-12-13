@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 990" width="1200" height="990" font-family="Noto Sans CJK JP, WenQuanYi Zen Hei, Hiragino Sans, Yu Gothic, sans-serif"><rect width="1200" height="990" fill="#ffffff"/><path d="M250 200 L760 200" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 300 L660 300 L660 360 L760 360" fill="none" stroke="#f08000" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 400 L310 400" fill="none" stroke="#1aa83c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 400 L540 400 L540 470 L760 470" fill="none" stroke="#1e5fe0" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M540 470 L540 520" fill="none" stroke="#1e5fe0" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M540 580 L540 640" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 500 L310 500 L310 640 L720 640 L720 483" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M720 457 L720 373" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M720 347 L720 290 L760 290" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="540" cy="470" r="10" fill="#1e5fe0"/>
+<circle cx="540" cy="640" r="10" fill="#222"/>
+<rect x="310" y="382" width="90" height="36" rx="12" fill="#f3dfb5" stroke="#6b4a1a" stroke-width="3"/>
+<rect x="324" y="382" width="9" height="36" fill="#7b3f00"/>
+<rect x="339" y="382" width="9" height="36" fill="#111"/>
+<rect x="354" y="382" width="9" height="36" fill="#111"/>
+<rect x="369" y="382" width="9" height="36" fill="#7b3f00"/>
+<rect x="384" y="382" width="9" height="36" fill="#7b3f00"/>
+<text x="355" y="370" font-size="17" fill="#111" text-anchor="middle" font-weight="bold">1k（いちキロ）</text>
+<rect x="522" y="520" width="36" height="60" rx="12" fill="#f3dfb5" stroke="#6b4a1a" stroke-width="3"/>
+<rect x="522" y="532" width="36" height="9" fill="#d11"/>
+<rect x="522" y="540" width="36" height="9" fill="#111"/>
+<rect x="522" y="548" width="36" height="9" fill="#111"/>
+<rect x="522" y="556" width="36" height="9" fill="#7b3f00"/>
+<rect x="522" y="565" width="36" height="9" fill="#7b3f00"/>
+<text x="512" y="545" font-size="17" fill="#111" text-anchor="end" font-weight="bold">2k（にキロ）</text>
+<text x="556" y="462" font-size="16" fill="#036" text-anchor="start" font-weight="bold">まんなか</text>
+<rect x="30" y="140" width="220" height="410" rx="18" fill="#bfe8c0" stroke="#2a7a2a" stroke-width="4"/>
+<circle cx="66" cy="205" r="28" fill="#cfd4d8" stroke="#555" stroke-width="5"/><circle cx="66" cy="205" r="14" fill="#8a9298"/>
+<circle cx="124" cy="205" r="28" fill="#cfd4d8" stroke="#555" stroke-width="5"/><circle cx="124" cy="205" r="14" fill="#8a9298"/>
+<text x="100" y="290" font-size="26" fill="#124" text-anchor="middle" font-weight="bold">US-015</text>
+<text x="100" y="318" font-size="14" fill="#255" text-anchor="middle">（きょりセンサー）</text>
+<text x="100" y="346" font-size="14" fill="#255" text-anchor="middle">おと を だして、</text>
+<text x="100" y="366" font-size="14" fill="#255" text-anchor="middle">はねかえりを きく</text>
+<circle cx="250" cy="200" r="11" fill="#8a5a2b" stroke="#000" stroke-width="3"/>
+<text x="232" y="196" font-size="20" fill="#111" text-anchor="end" font-weight="bold">VCC</text>
+<text x="232" y="218" font-size="13" fill="#555" text-anchor="end">ちゃいろ</text>
+<circle cx="250" cy="300" r="11" fill="#f08000" stroke="#000" stroke-width="3"/>
+<text x="232" y="296" font-size="20" fill="#111" text-anchor="end" font-weight="bold">Trig</text>
+<text x="232" y="318" font-size="13" fill="#555" text-anchor="end">オレンジ</text>
+<circle cx="250" cy="400" r="11" fill="#1aa83c" stroke="#000" stroke-width="3"/>
+<text x="232" y="396" font-size="20" fill="#111" text-anchor="end" font-weight="bold">Echo</text>
+<text x="232" y="418" font-size="13" fill="#555" text-anchor="end">みどり</text>
+<circle cx="250" cy="500" r="11" fill="#222" stroke="#000" stroke-width="3"/>
+<text x="232" y="496" font-size="20" fill="#111" text-anchor="end" font-weight="bold">GND</text>
+<text x="232" y="518" font-size="13" fill="#555" text-anchor="end">くろ</text>
+<rect x="760" y="140" width="400" height="410" rx="18" fill="#dfe8ff" stroke="#355" stroke-width="4"/>
+<text x="960" y="176" font-size="24" fill="#124" text-anchor="middle" font-weight="bold">ESP32（きばん）</text>
+<circle cx="760" cy="200" r="11" fill="#8a5a2b" stroke="#000" stroke-width="3"/>
+<text x="786" y="207" font-size="22" fill="#111" text-anchor="start" font-weight="bold">VIN</text>
+<text x="850" y="207" font-size="14" fill="#a00" text-anchor="start">（5ボルトが でる）</text>
+<circle cx="760" cy="290" r="11" fill="#222" stroke="#000" stroke-width="3"/>
+<text x="786" y="297" font-size="22" fill="#111" text-anchor="start" font-weight="bold">GND</text>
+<text x="850" y="297" font-size="14" fill="#a00" text-anchor="start">（マイナス）</text>
+<circle cx="760" cy="360" r="11" fill="#f08000" stroke="#000" stroke-width="3"/>
+<text x="786" y="367" font-size="22" fill="#111" text-anchor="start" font-weight="bold">D14</text>
+<circle cx="760" cy="470" r="11" fill="#1e5fe0" stroke="#000" stroke-width="3"/>
+<text x="786" y="477" font-size="22" fill="#111" text-anchor="start" font-weight="bold">D33</text>
+<text x="786" y="325" font-size="14" fill="#567" text-anchor="start">・・・ とばす ・・・</text>
+<text x="786" y="415" font-size="14" fill="#567" text-anchor="start">・・・ とばす ・・・</text>
+<text x="960" y="520" font-size="16" fill="#730" text-anchor="middle" font-weight="bold">USB ケーブルで パソコンへ</text>
+<circle cx="520" cy="200" r="17" fill="#fff" stroke="#c00" stroke-width="4"/>
+<text x="520" y="207" font-size="20" fill="#c00" text-anchor="middle" font-weight="bold">①</text>
+<circle cx="640" cy="640" r="17" fill="#fff" stroke="#c00" stroke-width="4"/>
+<text x="640" y="647" font-size="20" fill="#c00" text-anchor="middle" font-weight="bold">②</text>
+<circle cx="520" cy="300" r="17" fill="#fff" stroke="#c00" stroke-width="4"/>
+<text x="520" y="307" font-size="20" fill="#c00" text-anchor="middle" font-weight="bold">③</text>
+<circle cx="345" cy="440" r="17" fill="#fff" stroke="#c00" stroke-width="4"/>
+<text x="345" y="447" font-size="20" fill="#c00" text-anchor="middle" font-weight="bold">④</text>
+<text x="600" y="44" font-size="32" fill="#124" text-anchor="middle" font-weight="bold">うごかしてみよう！ きょりセンサー（US-015）</text>
+<text x="600" y="76" font-size="19" fill="#555" text-anchor="middle">ぜんぶで、せんが 4ほん と、ていこうが 2こ です</text>
+<rect x="30" y="680" width="1130" height="285" rx="16" fill="#fffbe0" stroke="#a80" stroke-width="3"/>
+<text x="60" y="722" font-size="24" fill="#c00" text-anchor="start" font-weight="bold">①</text>
+<text x="100" y="722" font-size="20" fill="#111" text-anchor="start" font-weight="bold">ちゃいろの せん：</text>
+<text x="300" y="722" font-size="20" fill="#111" text-anchor="start">センサーの VCC → ESP32 の VIN</text>
+<text x="60" y="760" font-size="24" fill="#c00" text-anchor="start" font-weight="bold">②</text>
+<text x="100" y="760" font-size="20" fill="#111" text-anchor="start" font-weight="bold">くろい せん：</text>
+<text x="300" y="760" font-size="20" fill="#111" text-anchor="start">センサーの GND → ESP32 の GND</text>
+<text x="60" y="798" font-size="24" fill="#c00" text-anchor="start" font-weight="bold">③</text>
+<text x="100" y="798" font-size="20" fill="#111" text-anchor="start" font-weight="bold">オレンジの せん：</text>
+<text x="300" y="798" font-size="20" fill="#111" text-anchor="start">センサーの Trig → ESP32 の D14</text>
+<text x="60" y="836" font-size="24" fill="#c00" text-anchor="start" font-weight="bold">④</text>
+<text x="100" y="836" font-size="20" fill="#111" text-anchor="start" font-weight="bold">みどりの せん：</text>
+<text x="300" y="836" font-size="20" fill="#111" text-anchor="start">センサーの Echo → 1k の ていこう → まんなか → ESP32 の D33</text>
+<text x="60" y="884" font-size="18" fill="#111" text-anchor="start">まんなか から、2k の ていこうを とおって、GND の くろい せんへ も つなぐ（えの したの ほう）</text>
+<text x="60" y="920" font-size="16" fill="#a00" text-anchor="start" font-weight="bold">ちゅうい！ ていこうの うえは「1k」＝ ちゃ・くろ・くろ・ちゃ・ちゃ、したは「2k」＝ あか・くろ・くろ・ちゃ・ちゃ。 まちがえない！</text>
+<text x="60" y="946" font-size="16" fill="#a00" text-anchor="start" font-weight="bold">みどりの せんを、ESP32 に そのまま つなぐのは だめ！（こわれる ことが ある）</text></svg>

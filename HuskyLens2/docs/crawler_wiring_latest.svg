@@ -20,7 +20,9 @@
 <line x1="1130" y1="200" x2="1130" y2="730" stroke="#222" stroke-width="3"/>
 <path d="M1060 200 L1130 200" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
 <path d="M1060 360 L1130 360" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
-<path d="M940 620 L940 700" fill="none" stroke="#d11" stroke-width="3" stroke-linejoin="round"/>
+<path d="M650 420 L790 420 L790 493" fill="none" stroke="#d11" stroke-width="3" stroke-linejoin="round"/>
+<path d="M790 507 L790 543" fill="none" stroke="#d11" stroke-width="3" stroke-linejoin="round"/>
+<path d="M790 557 L790 640 L940 640 L940 620" fill="none" stroke="#d11" stroke-width="3" stroke-linejoin="round"/>
 <line x1="1010" y1="620" x2="1010" y2="693" stroke="#222" stroke-width="3"/>
 <line x1="1010" y1="707" x2="1010" y2="730" stroke="#222" stroke-width="3"/>
 <line x1="660" y1="370" x2="660" y2="693" stroke="#222" stroke-width="3"/>
@@ -33,7 +35,6 @@
 <path d="M880 720 L880 730" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
 <line x1="862" y1="710" x2="898" y2="710" stroke="#111" stroke-width="4"/><line x1="862" y1="720" x2="898" y2="720" stroke="#111" stroke-width="4"/>
 <circle cx="160" cy="700" r="5" fill="#d11"/>
-<circle cx="940" cy="700" r="5" fill="#d11"/>
 <circle cx="1100" cy="700" r="5" fill="#d11"/>
 <circle cx="1100" cy="170" r="5" fill="#d11"/>
 <circle cx="1100" cy="330" r="5" fill="#d11"/>
@@ -76,6 +77,8 @@
 <text x="636" y="325" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GPIO33</text>
 <circle cx="650" cy="370" r="7" fill="#222" stroke="#000"/>
 <text x="636" y="375" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GND</text>
+<circle cx="650" cy="420" r="7" fill="#d11" stroke="#000"/>
+<text x="636" y="425" font-size="14" fill="#111" text-anchor="end" font-weight="bold">VIN</text>
 <rect x="430" y="486" width="220" height="150" rx="10" fill="#eaf7ea" stroke="#363" stroke-width="2"/>
 <text x="540" y="512" font-size="17" font-weight="bold" text-anchor="middle" fill="#131">HuskyLens2 電源ボード</text>
 <text x="540" y="530" font-size="12" text-anchor="middle" fill="#444">PWR IN の USB-C に給電(口③)</text>
@@ -104,8 +107,10 @@
 <text x="945" y="476" font-size="17" font-weight="bold" text-anchor="middle" fill="#540">前方の距離センサー US-015</text>
 <text x="945" y="588" font-size="12" fill="#540" text-anchor="middle">車体の前の真ん中に、前向きで1個</text>
 <text x="832" y="505" font-size="13" fill="#111" text-anchor="start">Trig ← GPIO14</text>
-<text x="832" y="555" font-size="13" fill="#111" text-anchor="start">Echo → 分圧 → GPIO33（基板の文字は D25）</text>
-<text x="940" y="612" font-size="12" fill="#d11" text-anchor="end">VCC</text>
+<text x="832" y="555" font-size="13" fill="#111" text-anchor="start">Echo → 分圧 → GPIO33</text>
+<text x="832" y="572" font-size="12" fill="#a00" text-anchor="start">（基板の文字は「D25」）</text>
+<text x="930" y="612" font-size="12" fill="#d11" text-anchor="end">VCC</text>
+<text x="800" y="660" font-size="12" fill="#d11" text-anchor="start">↑ VIN（5V）から来る赤い線</text>
 <text x="1030" y="612" font-size="12" fill="#111" text-anchor="end">GND</text>
 <rect x="760" y="543" width="40" height="14" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="0" y="0" font-size="12" fill="#111" text-anchor="middle"></text>
@@ -135,5 +140,6 @@
 <path d="M950 925 L978 925" fill="none" stroke="#1e5fe0" stroke-width="5" stroke-linejoin="round"/>
 <text x="984" y="930" font-size="13" fill="#111" text-anchor="start">I2C SCL</text>
 <text x="30" y="965" font-size="13" fill="#111" text-anchor="start">・線が交差していて、片方が途切れている所は「つながっていない」です。丸い点があるところだけが、つながっています。</text>
-<text x="30" y="988" font-size="13" fill="#a00" text-anchor="start">・US-015 は 5V で動かすと Echo も 5V。ESP32 は 3.3V までなので、必ず 1kΩ と 2kΩ の抵抗で下げてから GPIO33（基板の文字は「D25」）へ。</text>
-<text x="30" y="1011" font-size="13" fill="#111" text-anchor="start">・サーボの電気（口②）と、基板・HuskyLens2 の電気（口①③）は、別の USB 口から取る。ESP32 の GND と端子台の GND は、必ずつなぐ。</text></svg>
+<text x="30" y="983" font-size="13" fill="#a00" text-anchor="start">・US-015 の電気は、ESP32 の VIN（USB から来る 5V）から取る（実機で動作確認ずみ）。</text>
+<text x="30" y="1002" font-size="13" fill="#a00" text-anchor="start">・Echo は 5V が出るので、必ず 1kΩ と 2kΩ の抵抗で下げてから GPIO33 へ（基板の文字は「D25」）。1kΩ が Echo 側、2kΩ が GND 側。</text>
+<text x="30" y="1025" font-size="13" fill="#111" text-anchor="start">・サーボの電気（口②）と、基板・HuskyLens2 の電気（口①③）は、別の USB 口から取る。ESP32 の GND と端子台の GND は、必ずつなぐ。</text></svg>

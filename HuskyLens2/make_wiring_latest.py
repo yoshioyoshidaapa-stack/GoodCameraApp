@@ -55,7 +55,7 @@ line([(1060,170),(1100,170)],RED); line([(1060,330),(1100,330)],RED)
 vgap(1130,200,730,BLK,[],3)
 line([(1060,200),(1130,200)],BLK); line([(1060,360),(1130,360)],BLK)
 # sonar power
-line([(940,620),(940,700)],RED)
+line([(650,420),(790,420),(790,493)],RED); line([(790,507),(790,543)],RED); line([(790,557),(790,640),(940,640),(940,620)],RED)
 vgap(1010,620,730,BLK,[700],3)
 # esp gnd and divider R2
 vgap(660,370,730,BLK,[700],3); line([(650,370),(660,370)],BLK)
@@ -64,7 +64,7 @@ vgap(740,620,730,BLK,[700],3); line([(740,550),(740,580)],OLV)
 line([(880,700),(880,710)],RED); line([(880,720),(880,730)],BLK)
 add('<line x1="862" y1="710" x2="898" y2="710" stroke="#111" stroke-width="4"/><line x1="862" y1="720" x2="898" y2="720" stroke="#111" stroke-width="4"/>')
 # junction dots
-for x,y,c in [(160,700,RED),(940,700,RED),(1100,700,RED),(1100,170,RED),(1100,330,RED),(880,700,RED),
+for x,y,c in [(160,700,RED),(1100,700,RED),(1100,170,RED),(1100,330,RED),(880,700,RED),
               (100,730,BLK),(660,730,BLK),(740,730,BLK),(1010,730,BLK),(1130,730,BLK),(880,730,BLK),(1130,200,BLK),(1130,360,BLK),(740,550,OLV)]:
     dot(x,y,c)
 
@@ -76,7 +76,7 @@ box(430,110,220,330,"#eef3ff","#355","ESP32 基板","(ideaspark 液晶つき)")
 text(352,124,"USB-C ← 口①",11,USB)
 for y,col,lab in ((170,GRN,"D21 (SDA)"),(220,BLU,"D22 (SCL)"),(270,"#222","GND")):
     pin(430,y,col); text(444,y+5,lab,14,"#111",bold=True)
-for y,col,lab in ((170,ORG,"GPIO27"),(220,ORG,"GPIO26"),(270,OLV,"GPIO14"),(320,OLV,"GPIO33"),(370,"#222","GND")):
+for y,col,lab in ((170,ORG,"GPIO27"),(220,ORG,"GPIO26"),(270,OLV,"GPIO14"),(320,OLV,"GPIO33"),(370,"#222","GND"),(420,RED,"VIN")):
     pin(650,y,col); text(636,y+5,lab,14,"#111","end",True)
 box(430,486,220,150,"#eaf7ea","#363","HuskyLens2 電源ボード","PWR IN の USB-C に給電(口③)",  "#131")
 for y,lab in ((540,"黒 GND"),(565,"青 SCL"),(590,"緑 SDA")): text(440,y+4,lab,12); 
@@ -90,8 +90,8 @@ text(812,155,"橙 信号 ← GPIO27",13,"#a50"); text(812,175,"赤 (+) → +5V",
 box(800,270,260,130,"#fff0f0","#a33","右サーボ (SG90-HV)",None,"#511")
 text(812,315,"橙 信号 ← GPIO26",13,"#a50"); text(812,335,"赤 (+) → +5V",13,RED); text(812,355,"茶 (−) → GND",13)
 box(820,450,250,170,"#fffbe0","#a80","前方の距離センサー US-015",None,"#540"); text(945,588,"車体の前の真ん中に、前向きで1個",12,"#540","middle")
-text(832,505,"Trig ← GPIO14",13); text(832,555,"Echo → 分圧 → GPIO33（基板の文字は D25）",13)
-text(940,612,"VCC",12,RED,"end"); text(1030,612,"GND",12,"#111","end")
+text(832,505,"Trig ← GPIO14",13); text(832,555,"Echo → 分圧 → GPIO33",13); text(832,572,"（基板の文字は「D25」）",12,"#a00")
+text(930,612,"VCC",12,RED,"end"); text(800,660,"↑ VIN（5V）から来る赤い線",12,RED,"start"); text(1030,612,"GND",12,"#111","end")
 # divider labels
 res(760,543,40,14,"",0,0); text(780,538,"1kΩ",12,"#111","middle"); 
 add('<rect x="733" y="580" width="14" height="40" fill="#fff" stroke="#111" stroke-width="2"/>'); text(722,604,"2kΩ",12,"#111","end")
@@ -107,7 +107,8 @@ for i,(c,lab) in enumerate(((USB,"USBケーブル"),(RED,"+5V（赤）"),(BLK,"G
     x=(120,250,370,490,625,830,950)[i]
     line([(x,925),(x+28,925)],c,5); text(x+34,930,lab,13)
 text(30,965,"・線が交差していて、片方が途切れている所は「つながっていない」です。丸い点があるところだけが、つながっています。",13)
-text(30,988,"・US-015 は 5V で動かすと Echo も 5V。ESP32 は 3.3V までなので、必ず 1kΩ と 2kΩ の抵抗で下げてから GPIO33（基板の文字は「D25」）へ。",13,"#a00")
-text(30,1011,"・サーボの電気（口②）と、基板・HuskyLens2 の電気（口①③）は、別の USB 口から取る。ESP32 の GND と端子台の GND は、必ずつなぐ。",13)
+text(30,983,"・US-015 の電気は、ESP32 の VIN（USB から来る 5V）から取る（実機で動作確認ずみ）。",13,"#a00")
+text(30,1002,"・Echo は 5V が出るので、必ず 1kΩ と 2kΩ の抵抗で下げてから GPIO33 へ（基板の文字は「D25」）。1kΩ が Echo 側、2kΩ が GND 側。",13,"#a00")
+text(30,1025,"・サーボの電気（口②）と、基板・HuskyLens2 の電気（口①③）は、別の USB 口から取る。ESP32 の GND と端子台の GND は、必ずつなぐ。",13)
 svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="Noto Sans CJK JP, WenQuanYi Zen Hei, Hiragino Sans, Yu Gothic, sans-serif"><rect width="%d" height="%d" fill="#ffffff"/>%s</svg>'%(W,H,W,H,W,H,"\n".join(o))
 open("/home/user/GoodCameraApp/HuskyLens2/docs/crawler_wiring_latest.svg","w",encoding="utf-8").write(svg)

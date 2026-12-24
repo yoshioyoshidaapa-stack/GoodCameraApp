@@ -51,8 +51,9 @@ ARM_SETTLE_MS = 800  # 振り終わって、止まるまで待ってから「あ
 ARM_CM = 35  # 鳥が中央にいて、これより近いと、威嚇する(センチ)。 止まる距離(STOP_CM=25)より、遠くにする
 ARM_CONFIRM_N = 2  # 近いという測定が、続けて何回出たら、振るか
 ARM_COOLDOWN_MS = 60000  # 1回振ったあと、次に振るまで、あける時間(鳥を怖がらせすぎない・電池と写真の節約)
-ARM_MAX_PER_BOOT = 30  # 電源を入れてから、振る回数の上限(記録ファイルが増えすぎない・暴走の保険)
+ARM_MAX_PER_BOOT = 0  # 電源を入れてから、振る回数の上限。 0 = 上限なし(間隔 ARM_COOLDOWN_MS だけで抑える)
 ARM_LOG = "arm_log.txt"  # 威嚇のたびに、1行ずつ、書き足す記録(あと・まえ の写真の名前など)
+ARM_LOG_MAX_BYTES = 20000  # 記録ファイルが、これより大きくなったら、書くのをやめる(基板の保存場所を、使い切らないため。振る動作は続ける)
 
 try:
     from time import ticks_diff
@@ -357,7 +358,7 @@ class Arm:
         return c - self.band <= first["x"] <= c + self.band
 
     def _can_trigger(self, now):
-        if self.count >= self.max_per_boot:
+        if self.max_per_boot > 0 and self.count >= self.max_per_boot:
             return False
         if self._last_end is not None and ticks_diff(now, self._last_end) < self.cooldown_ms:
             return False

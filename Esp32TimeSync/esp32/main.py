@@ -31,6 +31,7 @@
 
 import bluetooth
 import machine
+import os
 import time
 import lcd
 
@@ -388,6 +389,11 @@ def main():
     if drive is not None:
         try:
             def _arm_log(line):
+                try:
+                    if os.stat(drive_mod.ARM_LOG)[6] > drive_mod.ARM_LOG_MAX_BYTES:
+                        return  # 記録が大きくなりすぎたら、書かない(振る動作は続く)
+                except OSError:
+                    pass  # まだファイルがない
                 with open(drive_mod.ARM_LOG, "a") as f:
                     f.write(line + "\n")
             _p = machine.PWM(machine.Pin(drive_mod.PIN_ARM), freq=50)

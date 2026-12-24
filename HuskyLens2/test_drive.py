@@ -408,6 +408,21 @@ def test_arm_cooldown_and_max_per_boot():
     assert arm.count == 2 and len(logs) == 2
 
 
+def test_arm_default_has_no_count_limit():
+    assert drive.ARM_MAX_PER_BOOT == 0, "標準は、回数の上限なし"
+    pwm = FakePwm(32)
+    arm = drive.Arm(pwm, None, swings=1, step_ms=100, settle_ms=100, cooldown_ms=1000, confirm_n=1)
+    h = FakeSnapHusky(x=320)
+    t = 0
+    for i in range(50):  # 50 回振っても、止まらない(間隔だけで抑える)
+        t += 1100
+        arm.update(h, t, 30, True)
+        while arm.busy():
+            t += 100
+            arm.update(h, t, 30, True)
+    assert arm.count == 50
+
+
 def test_arm_survives_photo_and_log_failure():
     class BadHusky(FakeSnapHusky):
         def snap(self):

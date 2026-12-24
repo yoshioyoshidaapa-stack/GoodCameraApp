@@ -299,6 +299,134 @@ def test_per_servo_speed_offsets():
     assert L.duty == drive.Drive._duty(1440 - 116) and R.duty == drive.Drive._duty(1440 + 120)
 
 
+class FakeSnapHusky(FakeHusky):
+    def __init__(self, **kw):
+        FakeHusky.__init__(self, **kw)
+        self.snaps = 0
+
+    def snap(self):
+        self.snaps += 1
+        return "p%d.jpg" % self.snaps
+
+
+def _make_arm():
+    pwm = FakePwm(32)
+    logs = []
+    arm = drive.Arm(pwm, logs.append, swings=2, step_ms=100, settle_ms=200, cooldown_ms=5000, confirm_n=2, max_per_boot=2)
+    return arm, pwm, logs
+
+
+def test_arm_us_angles():
+    assert drive.arm_us(0) == 500
+    assert drive.arm_us(180) == 2400
+    assert drive.arm_us(90) == 1450
+    assert drive.arm_us(-10) == 500 and drive.arm_us(999) == 2400, "範囲の外は、端に止める"
+
+
+def test_arm_released_at_start():
+    arm, pwm, logs = _make_arm()
+    assert pwm.duty == 0, "最初は、信号を出さない(力を抜く)"
+    assert not arm.busy()
+
+
+def test_arm_swings_with_photos_before_and_after():
+    arm, pwm, logs = _make_arm()
+    h = FakeSnapHusky(x=320)
+    assert arm.update(h, 0, 30, True) is False, "1回目の近い測定では、まだ振らない(ノイズ対策)"
+    assert arm.update(h, 100, 30, True) is True, "2回続けて近い → 振り始める"
+    assert h.snaps == 1 and arm.before == "p1.jpg", "振る まえ に、1枚撮る"
+    assert pwm.duty == drive.Drive._duty(drive.arm_us(arm.out_deg)), "振り出す角度へ"
+    assert arm.update(h, 150, 30, True) is True and pwm.duty == drive.Drive._duty(drive.arm_us(arm.out_deg))
+    arm.update(h, 200, 30, True)  # step_ms(100) たった → 戻る
+    assert pwm.duty == drive.Drive._duty(drive.arm_us(arm.rest_deg))
+    arm.update(h, 300, 30, True)  # もう1回、振り出す
+    assert pwm.duty == drive.Drive._duty(drive.arm_us(arm.out_deg))
+    arm.update(h, 400, 30, True)  # 戻る
+    assert arm.update(h, 500, 30, True) is True and arm.state == "settle", "2回振り終わり → 止まるのを待つ"
+    assert pwm.duty == 0, "待つ間は、力を抜く"
+    assert h.snaps == 1
+    assert arm.update(h, 600, 30, True) is True, "settle_ms(200) 前は、まだ撮らない"
+    assert arm.update(h, 700, 30, True) is False and arm.state == "idle", "待ったあと、撮って、終わり"
+    assert h.snaps == 2 and arm.after == "p2.jpg", "振った あと にも、1枚撮る"
+    assert len(logs) == 1 and logs[0].endswith(",30,p1.jpg,p2.jpg"), logs
+
+
+def test_arm_conditions_not_met():
+    arm, pwm, logs = _make_arm()
+    far = FakeSnapHusky(x=320)
+    for t in range(0, 1000, 100):
+        assert arm.update(far, t, 80, True) is False, "遠い(35cm より)と振らない"
+        assert arm.update(far, t, None, True) is False, "距離が測れないときも、振らない"
+    side = FakeSnapHusky(x=100)
+    for t in range(2000, 3000, 100):
+        assert arm.update(side, t, 30, True) is False, "鳥が中央にいないときは、振らない"
+    none = FakeSnapHusky(faces=0)
+    for t in range(4000, 5000, 100):
+        assert arm.update(none, t, 30, True) is False, "鳥がいないとき(壁だけ)は、振らない"
+    held = FakeSnapHusky(x=320, holding=True)
+    for t in range(6000, 7000, 100):
+        assert arm.update(held, t, 30, True) is False, "検出が途切れて枠を残しているだけのときは、振らない"
+    off = FakeSnapHusky(x=320)
+    for t in range(8000, 9000, 100):
+        assert arm.update(off, t, 30, False) is False, "走行が切のときは、振らない"
+    assert off.snaps == 0 and far.snaps == 0 and arm.count == 0
+
+
+def test_arm_one_far_reading_resets_confirmation():
+    arm, pwm, logs = _make_arm()
+    h = FakeSnapHusky(x=320)
+    assert arm.update(h, 0, 30, True) is False
+    assert arm.update(h, 100, 80, True) is False, "途中で遠い値が出たら、数え直す"
+    assert arm.update(h, 200, 30, True) is False, "近いのが、続けて 2 回、ではない"
+    assert arm.update(h, 300, 30, True) is True
+
+
+def _run_sequence(arm, h, t0):
+    t = t0
+    arm.update(h, t, 30, True)
+    t += 10
+    arm.update(h, t, 30, True)  # 振り始め
+    while arm.busy():
+        t += 100
+        arm.update(h, t, 30, True)
+    return t
+
+
+def test_arm_cooldown_and_max_per_boot():
+    arm, pwm, logs = _make_arm()
+    h = FakeSnapHusky(x=320)
+    t = _run_sequence(arm, h, 0)
+    assert arm.count == 1
+    for dt in range(0, 4000, 100):  # クールダウン(5 秒)の間は、振らない
+        assert arm.update(h, t + dt, 30, True) is False
+    assert arm.count == 1
+    t = _run_sequence(arm, h, t + 5100)
+    assert arm.count == 2, "5 秒あけたら、また振る"
+    t = t + 6000
+    for dt in range(0, 1000, 100):
+        assert arm.update(h, t + dt, 30, True) is False, "上限(2 回)に達したら、もう振らない"
+    assert arm.count == 2 and len(logs) == 2
+
+
+def test_arm_survives_photo_and_log_failure():
+    class BadHusky(FakeSnapHusky):
+        def snap(self):
+            raise OSError("camera")
+    pwm = FakePwm(32)
+
+    def bad_log(line):
+        raise OSError("flash full")
+    arm = drive.Arm(pwm, bad_log, swings=1, step_ms=100, settle_ms=100, confirm_n=1)
+    h = BadHusky(x=320)
+    t = 0
+    arm.update(h, t, 30, True)
+    while arm.busy():
+        t += 100
+        arm.update(h, t, 30, True)
+    assert arm.before == "" and arm.after == "", "写真が撮れなくても、アームは最後まで動いて、止まる"
+    assert arm.state == "idle" and pwm.duty == 0
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

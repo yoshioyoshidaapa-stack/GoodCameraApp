@@ -68,3 +68,12 @@
 - 試験(PC上): `HuskyLens2/test_drive.py`（18件）、`test_display.py`（66件）、`test_huskylens2.py`（7件）。
 - 図: `HuskyLens2/docs/`（`crawler_concept.png` 完成イメージ、`crawler_wiring_latest.png` 全体の配線、`sonar_wiring.png`、`servo_test_steps_2servo.png`、`sim_scout.gif`、`sim_avoid.gif`、`parts_memo.pdf` ほか）。
 - 変更したら、そのたびに commit と push（PR は、頼まれたときだけ）。GitHub の MCP は使えない。push は bash の git で行う。
+
+
+## 威嚇アーム(追加: SG90 角度タイプ 1個)
+- 目的: 鳥に最接近したとき、アームを振って威嚇。振る「まえ」と「あと」に写真を撮って、効果を見る。
+- 条件(drive.py の Arm): 走行が「入」/ 鳥が画面の中央(±100px)/ 距離 ≤ 35cm(ARM_CM)が 2 回続けて / 前回から 60 秒以上 / 電源を入れてから 30 回まで。振っている間と写真を撮る間は、車輪を止める。画面は `DR:ON ARM`。
+- 動作: 写真(まえ)→ 3 回振る(20°↔110°、各 0.4 秒)→ 力を抜く → 0.8 秒待つ → 写真(あと)。記録は基板の `arm_log.txt`(時刻ms,距離cm,まえ,あと)。
+- ピン: GPIO32(基板の文字 D32)。**未確認**。この基板は D33/D25 の文字が入れ替わっていたので、`arm_test.py` の最初の 12 秒で、テスターで確かめてからつなぐ。電源は、ほかのサーボと同じ(口②の端子台の +5V/GND)。
+- 試験: パソコンの Python で `python3 HuskyLens2/test_drive.py`(25 件成功)。実機は未確認(アームの機構・角度・鳥への効果、実際の鳥でセンサーが反応するか)。
+- 鳥に当てない設計(短く軽いアーム)。野鳥は法律で守られている。「おどかす」まで。

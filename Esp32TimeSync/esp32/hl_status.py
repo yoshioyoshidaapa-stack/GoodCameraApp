@@ -371,6 +371,30 @@ class HuskyStatus:
             return "ENR FAIL"
         return "ENR %s %d" % ("ON" if self.auto_enroll else "OFF", self.enrolled)
 
+    def snap(self):
+        """いますぐ1枚撮る(威嚇アームの、まえ・あとの写真用)。 自動撮影の入り切りや、間隔には関係なく撮る。
+        撮れたらファイル名、撮れなければ空の文字を返す。"""
+        if self.photos >= self.photo_max or self.cam is None:
+            return ""
+        self.step = "photo"
+        self.shoot_show = True
+        if self.shoot_cb is not None:
+            try:
+                self.shoot_cb()  # 撮影の間は画面が止まるので、先に「SHOOT」を描く
+            except Exception:
+                pass
+        try:
+            name = self.cam.take_photo(self.photo_res, timeout_ms=2500)
+        except OSError:
+            name = ""
+        if name:
+            self.photos += 1
+            self.last_photo = name
+            self.photo_fail = False
+            return name
+        self.photo_fail = True
+        return ""
+
     def toggle_photo(self):
         """写真を撮る機能の、入り切り。"""
         self.auto_photo = not self.auto_photo

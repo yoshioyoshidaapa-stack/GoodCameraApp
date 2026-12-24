@@ -41,6 +41,19 @@ AVOID_TURN_MS = 1000  # 下がったあと、壁から離れる向きに、最�
 CLEAR_CM = 60  # 前がこれより遠くなるまで、回り続ける(角に追い込まれても、抜け出せるように)
 AVOID_TURN_MAX_MS = 4000  # 回り続ける時間の上限(出口が見つからなくても、止まらず次へ進む)
 
+# --- 威嚇アーム(角度が決められる SG90 を 1 個) ---
+PIN_ARM = 32  # アームのサーボの信号線をつなぐ GPIO 番号(基板の文字は D32)。★ピンの文字は信じず、arm_test.py で、テスターで確かめる
+ARM_REST_DEG = 20  # アームを引っ込めておく角度(度)。 0 や 180 のぎりぎりは、サーボが唸るので、少し内側
+ARM_OUT_DEG = 110  # アームを振り出す角度(度)
+ARM_SWINGS = 3  # 1回の威嚇で、振る回数(行って戻るで 1 回)
+ARM_STEP_MS = 400  # 行く(または戻る)のに、待つ時間
+ARM_SETTLE_MS = 800  # 振り終わって、止まるまで待ってから「あと」の写真を撮る時間
+ARM_CM = 35  # 鳥が中央にいて、これより近いと、威嚇する(センチ)。 止まる距離(STOP_CM=25)より、遠くにする
+ARM_CONFIRM_N = 2  # 近いという測定が、続けて何回出たら、振るか
+ARM_COOLDOWN_MS = 60000  # 1回振ったあと、次に振るまで、あける時間(鳥を怖がらせすぎない・電池と写真の節約)
+ARM_MAX_PER_BOOT = 30  # 電源を入れてから、振る回数の上限(記録ファイルが増えすぎない・暴走の保険)
+ARM_LOG = "arm_log.txt"  # 威嚇のたびに、1行ずつ、書き足す記録(あと・まえ の写真の名前など)
+
 try:
     from time import ticks_diff
 except ImportError:  # パソコンの Python で試験するとき
@@ -281,3 +294,132 @@ class Planner:
             self.phase_start = now
             return "right" if self.side > 0 else "left"
         return "forward"
+
+
+def arm_us(deg):
+    """角度(度)→ サーボに送る信号の長さ(マイクロ秒)。 SG90 は、だいたい 500〜2400 µs で 0〜180 度。"""
+    deg = 0 if deg < 0 else (180 if deg > 180 else deg)
+    return int(500 + deg * 1900 // 180)
+
+
+class Arm:
+    """鳥に最接近したときに、アームを振って威嚇する。振る「まえ」と「あと」に、写真を撮る(効果を見るため)。
+    鳥に当てないよう、短く軽いアームで、振り出す角度も小さめにしておくこと。
+    update() が True の間は、アームの動作中なので、車輪は止める。"""
+
+    def __init__(self, pwm, log_fn=None, rest_deg=ARM_REST_DEG, out_deg=ARM_OUT_DEG, swings=ARM_SWINGS,
+                 step_ms=ARM_STEP_MS, settle_ms=ARM_SETTLE_MS, near_cm=ARM_CM, confirm_n=ARM_CONFIRM_N,
+                 cooldown_ms=ARM_COOLDOWN_MS, max_per_boot=ARM_MAX_PER_BOOT,
+                 img_w=IMG_W, band=CENTER_BAND):
+        self.pwm = pwm
+        self.log_fn = log_fn
+        self.rest_deg = rest_deg
+        self.out_deg = out_deg
+        self.swings = swings
+        self.step_ms = step_ms
+        self.settle_ms = settle_ms
+        self.near_cm = near_cm
+        self.confirm_n = confirm_n
+        self.cooldown_ms = cooldown_ms
+        self.max_per_boot = max_per_boot
+        self.img_w = img_w
+        self.band = band
+        self.count = 0  # 電源を入れてから、振った回数
+        self.state = "idle"  # idle(待ち) / swing(振っている) / settle(止まるのを待つ)
+        self._near_n = 0
+        self._last_end = None  # 前回、振り終わった時刻
+        self._start = 0
+        self._phase_start = 0
+        self._n = 0  # 何回目の振りか
+        self._out = False  # 今、振り出す向きか
+        self.dist = None
+        self.before = ""
+        self.after = ""
+        self.release()
+
+    def _go(self, deg):
+        self.pwm.duty_u16(Drive._duty(arm_us(deg)))
+
+    def release(self):
+        """信号を止める(サーボが力を抜く。唸り・電気の無駄づかいを防ぐ)。"""
+        self.pwm.duty_u16(0)
+
+    def busy(self):
+        return self.state != "idle"
+
+    def _bird_in_front(self, husky):
+        if husky is None or not husky.is_ready() or husky.holding or husky.faces <= 0:
+            return False
+        first = husky.first
+        if first is None:
+            return False
+        c = self.img_w // 2
+        return c - self.band <= first["x"] <= c + self.band
+
+    def _can_trigger(self, now):
+        if self.count >= self.max_per_boot:
+            return False
+        if self._last_end is not None and ticks_diff(now, self._last_end) < self.cooldown_ms:
+            return False
+        return True
+
+    def update(self, husky, now, dist_cm, enabled=True):
+        """アームを進める。 動作中(車輪を止めるべきとき)は True を返す。
+        enabled: 走行が「入」のときだけ、新しく振り始める(机の上で、勝手に振らないように)。"""
+        if self.state == "idle":
+            near = dist_cm is not None and dist_cm <= self.near_cm
+            if near and enabled and self._bird_in_front(husky):
+                self._near_n += 1
+            else:
+                self._near_n = 0
+            if self._near_n >= self.confirm_n and self._can_trigger(now):
+                self._near_n = 0
+                self.count += 1
+                self.dist = dist_cm
+                self.before = self._snap(husky)  # 振る「まえ」の写真(撮っている間は、車輪を止める)
+                self._start = now
+                self.state = "swing"
+                self._n = 0
+                self._out = True
+                self._phase_start = now
+                self._go(self.out_deg)
+                return True
+            return False
+        if self.state == "swing":
+            if ticks_diff(now, self._phase_start) >= self.step_ms:
+                self._phase_start = now
+                if self._out:
+                    self._out = False
+                    self._go(self.rest_deg)
+                else:
+                    self._n += 1
+                    if self._n >= self.swings:
+                        self.state = "settle"
+                        self.release()
+                        return True
+                    self._out = True
+                    self._go(self.out_deg)
+            return True
+        # settle: 振り終わり。少し待ってから「あと」の写真
+        if ticks_diff(now, self._phase_start) >= self.settle_ms:
+            self.after = self._snap(husky)
+            self._last_end = now
+            self.state = "idle"
+            self._write_log(now)
+            return False
+        return True
+
+    def _snap(self, husky):
+        try:
+            return husky.snap() if husky is not None else ""
+        except Exception:
+            return ""
+
+    def _write_log(self, now):
+        if self.log_fn is None:
+            return
+        try:
+            self.log_fn("%d,%s,%s,%s" % (now, "-" if self.dist is None else "%d" % int(self.dist),
+                                         self.before or "-", self.after or "-"))
+        except Exception:
+            pass

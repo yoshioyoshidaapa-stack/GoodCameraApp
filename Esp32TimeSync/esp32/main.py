@@ -305,7 +305,9 @@ def main():
         row("b_seen", pad(husky.seen, 9), 86, lcd.GREEN, 1, 164, 76)
         if drive is not None:  # 走行の状態: DR:OFF(動かない) / DR:ON FWD(前進) LFT(左) RGT(右) STP(停止)
             short = {"forward": "FWD", "back": "BCK", "left": "LFT", "right": "RGT"}.get(drive.cmd, "STP")
-            if planner.avoiding:
+            if arm is not None and arm.busy():
+                short = "ARM"  # アームを振って、威嚇している
+            elif planner.avoiding:
                 short = "AVD"  # 壁をよけている
             elif planner.scouting:
                 short = "S-" + short[0]  # 偵察中(探して回っている): S-L / S-R / S-F / S-S(止まって見ている)
@@ -382,6 +384,17 @@ def main():
         except Exception:
             rear_pin = None
 
+    arm = None  # 威嚇アーム(SG90 1個。つながっていなくても、動く)
+    if drive is not None:
+        try:
+            def _arm_log(line):
+                with open(drive_mod.ARM_LOG, "a") as f:
+                    f.write(line + "\n")
+            _p = machine.PWM(machine.Pin(drive_mod.PIN_ARM), freq=50)
+            arm = drive_mod.Arm(_p, _arm_log)
+        except Exception:
+            arm = None
+
     def shoot_draw():
         # 写真を撮っている間(最大数秒)は、結果が読めず、動きを直せない。先に止める。
         if drive is not None:
@@ -421,7 +434,10 @@ def main():
                 state["dist"] = dist
                 rear = rear_pin is not None and rear_pin.value() == 0  # 0 = 後ろに物がある
                 state["rear"] = rear
-                drive.command(planner.update(husky, time.ticks_ms(), drive.cmd, dist, rear))
+                if arm is not None and arm.update(husky, time.ticks_ms(), dist, drive.enabled):
+                    drive.command("stop")  # アームを振っている間(写真を撮る間も)は、車輪を止める
+                else:
+                    drive.command(planner.update(husky, time.ticks_ms(), drive.cmd, dist, rear))
             else:
                 drive.stop()
                 planner.reset(time.ticks_ms())

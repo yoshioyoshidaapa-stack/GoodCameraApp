@@ -179,49 +179,8 @@ def main():
             cache.clear()
             cache["screen"] = name
 
-    def draw_bird():
-        """鳥の画面を描く: 左=地図と鳥の枠、右=数・自信・位置など(変わったところだけ)。"""
-        if husky is None:
-            to_screen("wait")
-            row("w_label", pad("no driver", 10), 50, lcd.RED, 2, 0, 160)
-            row("w_hint", pad("hl_status.py missing", 20), 76, lcd.WHITE, 1, 0, 160)
-            return
-        if not husky.is_ready():
-            label, color, hint = husky.view()
-            to_screen("wait")
-            row("w_label", pad(label, 10), 50, colors[color], 2, 0, 160)
-            row("w_hint", pad(hint, 20), 76, lcd.WHITE, 1, 0, 160)
-            return
-        to_screen("map")
-        boxes = husky.boxes
-        shoot = husky.shoot_show
-        held = husky.holding  # 検出が途切れて、前の枠を残している間は、灰色で出す
-        sig = (tuple([(b[0] // 8, b[1] // 8, b[2] // 8, b[3] // 8) for b in boxes]), shoot, held)
-        if cache.get("map") != sig:  # 鳥の位置が変わったときだけ、地図を描き直す
-            cache["map"] = sig
-            lcd.rect(MAP_X, MAP_Y, MAP_W, MAP_H, lcd.BLACK)
-            lcd.rect(MAP_X, MAP_Y, MAP_W, 1, GRAY)
-            lcd.rect(MAP_X, MAP_Y + MAP_H - 1, MAP_W, 1, GRAY)
-            lcd.rect(MAP_X, MAP_Y, 1, MAP_H, GRAY)
-            lcd.rect(MAP_X + MAP_W - 1, MAP_Y, 1, MAP_H, GRAY)
-            for b in boxes:
-                map_box(b[0], b[1], b[2], b[3], HELD_GRAY if held else lcd.YELLOW)
-            if shoot:  # 写真を撮っている間は「SHOOT」
-                lcd.text("SHOOT", 20, 56, lcd.WHITE, 3)
-        n = husky.faces
-        first = husky.first
-        conf = ""
-        pos = ""
-        if first is not None:
-            c = first["conf"]
-            conf = "%d%%" % int(c * 100 if c <= 1 else c)
-            pos = "x%d y%d" % (first["x"], first["y"])
-        row("b_title", "BIRD", 4, lcd.CYAN, 2, 164, 76)
-        row("b_count", pad("x%d" % n, 3), 22, lcd.YELLOW if (n and not held) else GRAY, 3, 164, 76)
-        row("b_conf", pad(conf, 4), 48, lcd.WHITE, 2, 164, 76)
-        row("b_pos", pad(pos, 9), 66, lcd.WHITE, 1, 164, 76)
-        row("b_photo", pad("PH:%s %d" % ("ON" if husky.auto_photo else "OFF", husky.photos), 9), 76, lcd.YELLOW, 1, 164, 76)
-        row("b_seen", pad(husky.seen, 9), 86, lcd.GREEN, 1, 164, 76)
+    def draw_status():
+        """右の列の下の方: 走行・サーボ・距離センサーの状態。カメラが見つからなくても、出す。"""
         if drive is not None:  # 走行の状態: DR:OFF(動かない) / DR:ON FWD(前進) LFT(左) RGT(右) STP(停止)
             short = {"forward": "FWD", "back": "BCK", "left": "LFT", "right": "RGT"}.get(drive.cmd, "STP")
             if arm is not None and arm.busy():
@@ -253,6 +212,53 @@ def main():
             row("b_d", pad(dtxt, 9), 126, dcol, 1, 164, 76)
         else:
             row("b_ble", pad("BLE ok" if clock.conn is not None else "BLE ..", 9), 114, lcd.GREEN, 1, 164, 76)
+
+    def draw_bird():
+        """鳥の画面を描く: 左=地図と鳥の枠、右=数・自信・位置など(変わったところだけ)。"""
+        if husky is None:
+            to_screen("wait")
+            row("w_label", pad("no driver", 10), 50, lcd.RED, 2, 0, 160)
+            row("w_hint", pad("hl_status.py missing", 20), 76, lcd.WHITE, 1, 0, 160)
+            draw_status()
+            return
+        if not husky.is_ready():
+            label, color, hint = husky.view()
+            to_screen("wait")
+            row("w_label", pad(label, 10), 50, colors[color], 2, 0, 160)
+            row("w_hint", pad(hint, 20), 76, lcd.WHITE, 1, 0, 160)
+            draw_status()
+            return
+        to_screen("map")
+        boxes = husky.boxes
+        shoot = husky.shoot_show
+        held = husky.holding  # 検出が途切れて、前の枠を残している間は、灰色で出す
+        sig = (tuple([(b[0] // 8, b[1] // 8, b[2] // 8, b[3] // 8) for b in boxes]), shoot, held)
+        if cache.get("map") != sig:  # 鳥の位置が変わったときだけ、地図を描き直す
+            cache["map"] = sig
+            lcd.rect(MAP_X, MAP_Y, MAP_W, MAP_H, lcd.BLACK)
+            lcd.rect(MAP_X, MAP_Y, MAP_W, 1, GRAY)
+            lcd.rect(MAP_X, MAP_Y + MAP_H - 1, MAP_W, 1, GRAY)
+            lcd.rect(MAP_X, MAP_Y, 1, MAP_H, GRAY)
+            lcd.rect(MAP_X + MAP_W - 1, MAP_Y, 1, MAP_H, GRAY)
+            for b in boxes:
+                map_box(b[0], b[1], b[2], b[3], HELD_GRAY if held else lcd.YELLOW)
+            if shoot:  # 写真を撮っている間は「SHOOT」
+                lcd.text("SHOOT", 20, 56, lcd.WHITE, 3)
+        n = husky.faces
+        first = husky.first
+        conf = ""
+        pos = ""
+        if first is not None:
+            c = first["conf"]
+            conf = "%d%%" % int(c * 100 if c <= 1 else c)
+            pos = "x%d y%d" % (first["x"], first["y"])
+        row("b_title", "BIRD", 4, lcd.CYAN, 2, 164, 76)
+        row("b_count", pad("x%d" % n, 3), 22, lcd.YELLOW if (n and not held) else GRAY, 3, 164, 76)
+        row("b_conf", pad(conf, 4), 48, lcd.WHITE, 2, 164, 76)
+        row("b_pos", pad(pos, 9), 66, lcd.WHITE, 1, 164, 76)
+        row("b_photo", pad("PH:%s %d" % ("ON" if husky.auto_photo else "OFF", husky.photos), 9), 76, lcd.YELLOW, 1, 164, 76)
+        row("b_seen", pad(husky.seen, 9), 86, lcd.GREEN, 1, 164, 76)
+        draw_status()
 
     def draw():
         """画面を描く。写真を撮る直前にも呼ばれる。"""

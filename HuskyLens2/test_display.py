@@ -777,6 +777,16 @@ def test_bird_wait_screen_before_connection():
     assert last_text_at(fake, 0, 76) == "check wiring / power"
 
 
+def test_status_shown_even_when_camera_not_found():
+    """カメラが見つからなくても、走行・サーボ・距離センサーの状態は、右の列に出る。"""
+    fake = run_main(FakeBus(present=False), loops=30, mode="bird", sonar_us=1160)  # 20 cm
+    check_layout(fake)
+    assert last_text_at(fake, 0, 50) == "not found", "左には、カメラが見つからない表示"
+    assert last_text_at(fake, 164, 96) == "DR:OFF"
+    assert last_text_at(fake, 164, 106) == "L:OFF" and last_text_at(fake, 164, 116) == "R:OFF"
+    assert last_text_at(fake, 164, 126) == "D 20 B:ok", last_text_at(fake, 164, 126)
+
+
 def test_bird_screen_shows_shoot_before_photo():
     bus = FakeBus(present=True)
     bus.objects = [BIRDS[0]]

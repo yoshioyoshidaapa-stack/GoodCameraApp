@@ -316,6 +316,14 @@ def _make_arm():
     return arm, pwm, logs
 
 
+def test_arm_pin_does_not_collide():
+    lcd_pins = {2, 4, 15, 18, 19, 23, 32}  # 液晶(lcd.py): CS=15 DC=2 RST=4 SCK=18 MISO=19 MOSI=23 バックライト=32
+    other = {drive.PIN_LEFT, drive.PIN_RIGHT, drive.PIN_TRIG, drive.PIN_ECHO, drive.PIN_REAR, 21, 22, 0}  # 21/22 = I2C, 0 = BOOT
+    assert drive.PIN_ARM not in lcd_pins, "アームのピンが、液晶と重なっている(GPIO32 は、バックライト)"
+    assert drive.PIN_ARM not in other, "アームのピンが、ほかのものと重なっている"
+    assert drive.PIN_ARM not in (6, 7, 8, 9, 10, 11), "フラッシュ用のピンは使えない"
+
+
 def test_arm_us_angles():
     assert drive.arm_us(0) == 500
     assert drive.arm_us(180) == 2400

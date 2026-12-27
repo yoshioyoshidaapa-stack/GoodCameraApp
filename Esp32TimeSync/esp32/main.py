@@ -1,31 +1,11 @@
 # ESP32 側: HuskyLens2 の認識の結果を、大きく画面に出す(時計の表示はやめた)
 #
-# モードが 2 つある(BOOT ボタンを 4 秒以上 押し続けると切り替わる。選んだ方は mode.txt に残る):
-#   bird = 物体認識(80種類)で「bird(鳥)」を探して、画面の左の「地図」に、鳥の位置を描く(既定)
-#   face = 顔認識(下に説明する画面)
-#
 # 鳥の画面 (240x135): 左 = カメラの視野(640x480)を 1/4 にした地図と、鳥の黄色い枠。
 #   右 = BIRD / 鳥の数 / 自信 / 位置(x, y) / 写真 / 見えた物の名前 / BLE
 #
-# 以下は、顔認識の画面:
-#
-# 画面 (240x135):
-#   y=2   人の呼び名 (大: 文字数に応じて 4/3/2 倍。例: ID01 / unknown / NEW ID01 / SHOOT)
-#   y=40  色の帯 (人(ID)ごとに色が変わる。顔がなければ灰色。撮影中は白)
-#   y=52  顔の数と ID の一覧 (中: 例 n=2 ids=1,0)
-#   y=72  写真の状態 (中: PHOTO ON 3)
-#   y=92  自動登録の状態 (中: ENR ON 2)
-#   y=110 詳細 (小: 位置・エラーなど)
-#   y=122 Bluetooth の状態 (小)
-#
-# 写真を撮る(約0.3〜2.5秒かかる)直前に、画面の一番上に「SHOOT」を出す。
-#
 # BOOT ボタン(基板の「BOOT」):
-#   短く押す          = 見えたら写真を撮る機能の、入り切り
-#   1.5〜4秒押す      = 知らない顔を自動で覚えさせる(ID01, ID02 …)機能の、入り切り(顔認識のとき)
-#   4秒以上押し続ける = 鳥 <-> 顔 のモード切り替え
-#
-# 時刻は、いまも BLE で受け取れる(Android アプリはそのまま使える)が、画面には出さない。
+#   短く押す      = 見えたら写真を撮る機能の、入り切り
+#   1.5秒以上押す = 走行(サーボ)の入り切り
 #
 # 基板に入れるファイル: lcd.py, hl_status.py, huskylens2.py (なくても動く), main.py
 
@@ -120,29 +100,10 @@ def pad(s, n):
     return (s + " " * n)[:n]
 
 
-MODE_FILE = "mode.txt"
 MAP_X, MAP_Y, MAP_W, MAP_H = 0, 8, 160, 120  # 鳥の画面: カメラの視野(640x480)を 1/4 にした地図の場所
 
 
-def load_mode():
-    """前回選んだモード(bird / face)を読む。なければ bird。"""
-    try:
-        with open(MODE_FILE) as f:
-            m = f.read().strip()
-        return m if m in ("bird", "face") else "bird"
-    except OSError:
-        return "bird"
-
-
-def save_mode(mode):
-    try:
-        with open(MODE_FILE, "w") as f:
-            f.write(mode)
-    except OSError:
-        pass
-
-
-def make_husky(mode="face"):
+def make_husky():
     """HuskyLens2 の状態表示を用意する。部品がなくても、動きは止めない。"""
     if hl_status is None:
         return None
@@ -156,33 +117,21 @@ def make_husky(mode="face"):
         i2c = machine.I2C(0, sda=machine.Pin(21), scl=machine.Pin(22), freq=100000)
     except Exception:
         i2c = None
-    algo, target = hl_status.mode_settings(mode)
+    algo, target = hl_status.mode_settings("bird")
     # 結果を読む間隔(ミリ秒)。小さいほど動きが滑らか。遅いと感じたら小さく、不安定なら大きくする。
     # 間隔を短くした分、「見失っても枠を残す回数」と「接続切れとみなす連続失敗回数」を増やして、時間は同じくらいに保つ。
-    if mode == "bird":
-        # 鳥: 居続ける間は 30 秒ごとに撮り、1回の滞在で 10 枚まで。5 秒見えなければ滞在は終わり。合計の上限は 1000 枚。
-        return hl_status.HuskyStatus(i2c, algo=algo, target=target, poll_ms=100, hold_polls=8, max_miss=20,
-                                     photo_cooldown_ms=30000, photo_per_visit=10, absent_reset_ms=5000,
-                                     photo_max=1000)
-    return hl_status.HuskyStatus(i2c, algo=algo, target=target, poll_ms=100, hold_polls=8, max_miss=20)
-
-
-def big_scale(text):
-    """文字数に応じて、いちばん大きく出せる倍率を選ぶ(横 240 ピクセルに収まる範囲)。"""
-    n = len(text)
-    if n <= 7:
-        return 4
-    if n <= 10:
-        return 3
-    return 2
+    # 鳥: 居続ける間は 30 秒ごとに撮り、1回の滞在で 10 枚まで。5 秒見えなければ滞在は終わり。合計の上限は 1000 枚。
+    return hl_status.HuskyStatus(i2c, algo=algo, target=target, poll_ms=100, hold_polls=8, max_miss=20,
+                                 photo_cooldown_ms=30000, photo_per_visit=10, absent_reset_ms=5000,
+                                 photo_max=1000)
 
 
 def main():
     lcd.init()
     lcd.clear()
     clock = Clock()  # BLE で時刻を受け取る(画面には出さない)
-    state = {"mode": load_mode()}
-    husky = make_husky(state["mode"])
+    state = {}
+    husky = make_husky()
     colors = {
         "red": lcd.RED, "yellow": lcd.YELLOW, "green": lcd.GREEN, "blue": lcd.BLUE,
         "white": lcd.WHITE, "cyan": lcd.CYAN, "magenta": MAGENTA, "orange": ORANGE, "gray": GRAY,
@@ -204,37 +153,6 @@ def main():
         if cache.get("bar") != color:
             cache["bar"] = color
             lcd.rect(0, 40, 240, 8, color)
-
-    def draw_face():
-        """顔認識の画面を描く(変わったところだけ)。"""
-        if husky is not None:
-            label, label_color, extra = husky.view()
-            bar_color = colors[husky.person_color()]
-            summary = husky.summary()
-            photo = husky.photo_short()
-            enr = husky.enroll_line()
-            if husky.shoot_show:  # 写真を撮っている間は「SHOOT」
-                label, label_color, bar_color = "SHOOT", lcd.WHITE, lcd.WHITE
-        else:
-            label, label_color, extra = "no driver", lcd.RED, "hl_status.py missing"
-            bar_color, summary, photo, enr = GRAY, "", "PHOTO -", "ENR -"
-        if husky is not None and label_color in colors:
-            label_color = colors[label_color]
-        scale = big_scale(label)
-        chars = 240 // (8 * scale)
-        row("label", pad(label, chars), 2, label_color, scale)
-        bar(bar_color)
-        row("summary", pad(summary, 15), 52, lcd.WHITE, 2)
-        row("photo", pad(photo, 15), 72, lcd.YELLOW, 2)
-        row("enr", pad(enr, 15), 92, lcd.CYAN, 2)
-        row("extra", pad(extra, 30), 110, lcd.WHITE, 1)
-        if clock.conn is not None:
-            ble = "BLE: connected"
-        elif clock.last_error:
-            ble = "ERR: " + clock.last_error
-        else:
-            ble = "BLE: waiting..."
-        row("ble", pad(ble, 30), 122, lcd.GREEN, 1)
 
     def map_box(x, y, w, h, color):
         """鳥の枠を、地図に描く。x, y = 枠の中心、w, h = 幅・高さ (どれも 640x480 の座標)。"""
@@ -337,22 +255,8 @@ def main():
             row("b_ble", pad("BLE ok" if clock.conn is not None else "BLE ..", 9), 114, lcd.GREEN, 1, 164, 76)
 
     def draw():
-        """いまのモードの画面を描く。写真を撮る直前にも呼ばれる。"""
-        if state["mode"] == "bird":
-            draw_bird()
-        else:
-            to_screen("face")
-            draw_face()
-
-    def switch_mode():
-        """鳥 <-> 顔 を切り替える。選んだモードは、基板に残す(電源を入れ直しても、そのまま)。"""
-        state["mode"] = "face" if state["mode"] == "bird" else "bird"
-        save_mode(state["mode"])
-        if husky is not None:
-            algo, target = hl_status.mode_settings(state["mode"])
-            husky.set_algo(algo, target, time.ticks_ms())
-        lcd.rect(0, 0, 240, 135, lcd.BLACK)
-        cache.clear()
+        """画面を描く。写真を撮る直前にも呼ばれる。"""
+        draw_bird()
 
     drive = None
     planner = None
@@ -415,38 +319,27 @@ def main():
     while True:
         if husky is not None:
             husky.update(time.ticks_ms())
-            # BOOT ボタン: 短押しは写真の入り切り、1.5秒以上の長押しは自動登録の入り切り(離したときに判定)
+            # BOOT ボタン: 短押しは写真の入り切り、1.5秒以上の長押しは走行の入り切り(離したときに判定)
             if boot.value() == 0:
                 if boot_down_at is None:
                     boot_down_at = time.ticks_ms()
             elif boot_down_at is not None:
                 held = time.ticks_diff(time.ticks_ms(), boot_down_at)
                 boot_down_at = None
-                if held >= 4000:
-                    if drive is not None:
-                        drive.stop()
-                    switch_mode()
-                elif held >= 1500:
-                    if drive is not None and state["mode"] == "bird":
-                        if drive.toggle():  # 鳥モードでは、走行の入り切り(顔モードでは、自動登録の入り切り)
-                            planner.reset(time.ticks_ms())  # 入れたら、見失った状態から数え直す
-                    else:
-                        husky.toggle_enroll()
+                if held >= 1500:
+                    if drive is not None and drive.toggle():  # 走行の入り切り
+                        planner.reset(time.ticks_ms())  # 入れたら、見失った状態から数え直す
                 elif held >= 30:
                     husky.toggle_photo()
         if drive is not None:
-            if state["mode"] == "bird":
-                dist = sonar.measure() if sonar is not None else None  # 走行が切でも測る(画面で、センサーの値を見られるように)
-                state["dist"] = dist
-                rear = rear_pin is not None and rear_pin.value() == 0  # 0 = 後ろに物がある
-                state["rear"] = rear
-                if arm is not None and arm.update(husky, time.ticks_ms(), dist, drive.enabled):
-                    drive.command("stop")  # アームを振っている間(写真を撮る間も)は、車輪を止める
-                else:
-                    drive.command(planner.update(husky, time.ticks_ms(), drive.cmd, dist, rear))
+            dist = sonar.measure() if sonar is not None else None  # 走行が切でも測る(画面で、センサーの値を見られるように)
+            state["dist"] = dist
+            rear = rear_pin is not None and rear_pin.value() == 0  # 0 = 後ろに物がある
+            state["rear"] = rear
+            if arm is not None and arm.update(husky, time.ticks_ms(), dist, drive.enabled):
+                drive.command("stop")  # アームを振っている間(写真を撮る間も)は、車輪を止める
             else:
-                drive.stop()
-                planner.reset(time.ticks_ms())
+                drive.command(planner.update(husky, time.ticks_ms(), drive.cmd, dist, rear))
         draw()
         time.sleep_ms(100)
 

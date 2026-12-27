@@ -276,45 +276,14 @@ def last_text(fake_lcd, y):
     return found[-1][0].rstrip() if found else None
 
 
-def test_layout_husky_absent():
-    fake = run_main(FakeBus(present=False), loops=40)
-    check_layout(fake)
-    assert last_text(fake, 2) == "not found"
-    assert last_text(fake, 52) == "", "顔がないときは、顔の数の行は、空"
-    assert last_text(fake, 72) == "PHOTO ON 0"
-    assert last_text(fake, 92) == "ENR ON 0"
-    assert last_text(fake, 110) == "check wiring / power"
-    assert last_text(fake, 122) == "BLE: waiting..."
-    assert not any(t[2] == 4 for t in fake.texts), "時計(時刻)は、もう出さない"
-
-def test_layout_husky_ready():
-    bus = FakeBus(present=True)
-    fake = run_main(bus, loops=140)
-    check_layout(fake)
-    labels = [t for t in fake.texts if t[2] == 2]
-    assert labels[-1][0].rstrip() == "Taro" and labels[-1][4] == 4, labels[-1]  # 短い名前は、4倍の大きい文字
-    assert last_text(fake, 52) == "n=3 ids=1,2,3", last_text(fake, 52)
-    assert last_text(fake, 72) == "PHOTO ON 1", last_text(fake, 72)
-    assert last_text(fake, 110) == "n=3 ids=1,2,3 x320 y240", last_text(fake, 110)
-    # 写真を撮ったとき: 「SHOOT」が出て、その時点は、写真の要求より前だった
-    assert any(t[0].strip() == "SHOOT" and t[4] == 4 for t in labels), "SHOOT が出ていない"
-    assert bus.shoot_before_photo is True, "写真を頼む前に、SHOOT を描いていない"
-    assert labels[-1][0].strip() != "SHOOT", "撮影のあとは、人の表示に戻る"
-
-def test_runs_without_hl_status():
-    fake = run_main(FakeBus(present=False), loops=10, with_hl_status=False)
-    check_layout(fake)
-    assert last_text(fake, 2) == "no driver"
-    assert last_text(fake, 110) == "hl_status.py missing"
-
 def test_every_row_has_fixed_width():
     """前の文字が残らないよう、同じ行・同じ倍率の文字は、いつも同じ長さで描いている。"""
-    fake = run_main(FakeBus(present=True), loops=140)
+    fake = run_main(FakeBus(present=True), loops=140, mode="bird")
     widths = {}
     for s, x, y, col, scale in fake.texts:
-        widths.setdefault((y, scale), set()).add(len(s))
+        widths.setdefault((x, y, scale), set()).add(len(s))
     for key, ws in widths.items():
-        assert len(ws) == 1, "y=%d 倍率%d の行の文字数がばらばら: %r" % (key[0], key[1], ws)
+        assert len(ws) == 1, "x=%d y=%d 倍率%d の行の文字数がばらばら: %r" % (key[0], key[1], key[2], ws)
 
 def test_unexpected_error_does_not_stop():
     """HuskyLens2 の返事が想定外で IndexError などが起きても、止まらずに、エラーを表示する。"""
@@ -516,28 +485,6 @@ def test_learn_returns_new_id():
     assert cam.forget(hl.ALGO_FACE_RECOGNITION) is True and bus.forgot
 
 
-def test_auto_enroll_after_stable_seconds():
-    bus = FakeBus(present=True)
-    bus.unknown_mode = True
-    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=1, poll_ms=1000, auto_photo=False,
-                              enroll_stable=3, enroll_cooldown_ms=10000)
-    for t in (0, 0, 0):
-        s.update(t)  # 接続 + 1回目の結果(安定 1/3)
-    assert bus.learn_requests == 0 and s.view()[0] == "unknown"
-    s.update(1000)  # 安定 2/3
-    assert bus.learn_requests == 0
-    s.update(2000)  # 安定 3/3 -> 覚えさせる
-    assert bus.learn_requests == 1 and s.enrolled == 1 and s.new_id == 1
-    assert s.enroll_line() == "ENR ON 1"
-    assert s.person_color() == "red", "NEW ID の間も、色の帯は、新しい ID(赤)にそろえる"
-    s.update(3000)  # 覚えた顔は ID 1。5秒の間は「NEW」と出る
-    assert s.view()[:2] == ("NEW ID01", "red"), s.view()
-    assert s.person_color() == "red"
-    s.update(8000)  # 5秒たつと、普通の表示(ID01)に戻る
-    assert s.view()[:2] == ("ID01", "red"), s.view()
-    assert bus.learn_requests == 1, "覚えた顔(ID 1)は、もう覚えさせない"
-
-
 def _stub_status(**kw):
     class Cam:
         def __init__(self):
@@ -559,95 +506,18 @@ def _face(s, id_=0, x=320, y=240, w=100, h=100, n=1):
     s.first["x"], s.first["y"] = x, y
 
 
-def test_enroll_conditions():
-    # 条件がそろえば覚えさせる(基準)
-    s = _stub_status()
-    _face(s)
-    s._maybe_enroll(0)
-    assert s.cam.n == 1
-    # 条件が1つでも欠けると、覚えさせない
-    for label, setup in (
-        ("顔が2つ", lambda s: _face(s, n=2)),
-        ("すでに覚えた顔(ID 1)", lambda s: _face(s, id_=1)),
-        ("顔が小さい", lambda s: _face(s, w=60, h=60)),
-        ("十字が枠の外(横)", lambda s: _face(s, x=500)),
-        ("十字が枠の外(縦)", lambda s: _face(s, y=400)),
-    ):
-        s = _stub_status()
-        setup(s)
-        s._maybe_enroll(0)
-        assert s.cam.n == 0, label
-    s = _stub_status()
-    _face(s)
-    s.toggle_enroll()
-    s._maybe_enroll(0)
-    assert s.cam.n == 0 and s.enroll_line() == "ENR OFF 0", "OFF のときは覚えさせない"
-
-
-def test_enroll_cooldown_and_cap():
-    s = _stub_status(enroll_max=2)
-    _face(s)
-    s._maybe_enroll(0)
-    assert s.cam.n == 1
-    s._maybe_enroll(5000)
-    assert s.cam.n == 1, "10秒たつまでは、次を覚えさせない"
-    s._maybe_enroll(10000)
-    assert s.cam.n == 2
-    s._maybe_enroll(30000)
-    assert s.cam.n == 2, "上限(2人)に達したので、覚えさせない"
-
-
-def test_enroll_needs_stable_face():
-    s = _stub_status()
-    s.enroll_stable = 3
-    _face(s)
-    s._maybe_enroll(0)
-    s._maybe_enroll(1000)
-    assert s.cam.n == 0
-    _face(s, n=2)  # 途中で、条件がくずれたら、数え直し
-    s._maybe_enroll(2000)
-    _face(s)
-    s._maybe_enroll(3000)
-    s._maybe_enroll(4000)
-    assert s.cam.n == 0, "また最初から3回数える"
-    s._maybe_enroll(5000)
-    assert s.cam.n == 1
-
-
-def test_enroll_failure_is_shown_and_waits():
-    bus = FakeBus(present=True)
-    bus.unknown_mode = True
-    bus.learn_fail = True
-    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=1, poll_ms=1000, auto_photo=False,
-                              enroll_stable=1, enroll_cooldown_ms=10000)
-    for t in (0, 0, 0):
-        s.update(t)
-    assert bus.learn_requests == 1 and s.enrolled == 0 and s.enroll_line() == "ENR FAIL"
-    assert s.state == hl_status.READY, "覚えさせるのに失敗しても、接続は保つ"
-    s.update(1000)
-    assert bus.learn_requests == 1, "失敗しても、すぐには、やり直さない"
-
-
-# ---------- BOOT ボタン (短押し = 写真 / 長押し = 自動登録) ----------
 def test_boot_short_press_toggles_photo():
     pattern = [1, 1, 0, 0, 0, 1]  # 3ループ(0.3秒)押す
-    fake = run_main(FakeBus(present=True), loops=60, boot_pattern=pattern)
-    assert last_text(fake, 72).startswith("PHOTO OFF"), last_text(fake, 72)
-    assert last_text(fake, 92) == "ENR ON 0", "短押しでは、自動登録は変わらない"
+    bus = FakeBus(present=True)
+    bus.objects = [BIRDS[0]]
+    fake = run_main(bus, loops=140, mode="bird", boot_pattern=pattern)
+    assert last_text_at(fake, 164, 76).startswith("PH:OFF"), last_text_at(fake, 164, 76)
 
 
-def test_boot_long_press_toggles_enroll():
-    pattern = [1, 1] + [0] * 20 + [1]  # 20ループ(2秒)押す
-    fake = run_main(FakeBus(present=True), loops=60, boot_pattern=pattern)
-    assert last_text(fake, 92) == "ENR OFF 0", last_text(fake, 92)
-    assert last_text(fake, 72).startswith("PHOTO ON"), "長押しでは、写真は変わらない"
-
-
-# ---------- 「SHOOT」の仕組みと、大きい表示のための部品 ----------
 def test_shoot_callback_runs_before_capture():
     bus = FakeBus(present=True)
     seen = {}
-    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=1, poll_ms=1000, auto_enroll=False)
+    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=1, poll_ms=1000)
 
     def cb():
         seen["requests_at_callback"] = bus.photo_requests  # 撮影を頼む前に呼ばれるはず
@@ -664,7 +534,7 @@ def test_shoot_callback_runs_before_capture():
 
 def test_shoot_callback_error_does_not_break():
     bus = FakeBus(present=True)
-    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=1, auto_enroll=False)
+    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=1)
 
     def bad():
         raise ValueError("draw failed")
@@ -677,7 +547,7 @@ def test_shoot_callback_error_does_not_break():
 
 def test_summary_and_photo_short():
     bus = FakeBus(present=True)
-    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=1, auto_enroll=False)
+    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=1)
     assert s.summary() == ""
     for t in (0, 0, 0):
         s.update(t)
@@ -761,7 +631,7 @@ def test_probe_uses_only_address_0x50():
 def test_waits_after_knock_before_switching():
     """ESP32 の再起動(EN)のあと、HuskyLens2 がメニューに戻る途中で、切り替えを送ると、映像が出なくなる。"""
     bus = FakeBus(present=True)
-    s = hl_status.HuskyStatus(bus, settle_ms=0, max_miss=1, knock_settle_ms=4000, auto_photo=False, auto_enroll=False)
+    s = hl_status.HuskyStatus(bus, settle_ms=0, max_miss=1, knock_settle_ms=4000, auto_photo=False)
     calls = []
     real_knock, real_switch = s.cam.knock, s.cam.switch_algorithm
     s.cam.knock = lambda timeout_ms=None: calls.append("knock") or real_knock(timeout_ms=timeout_ms)
@@ -781,7 +651,7 @@ def test_waits_after_knock_before_switching():
 def test_slow_switch_reply_does_not_cause_reconnect_loop():
     """切り替えの返事が届かなくても、すぐには、つなぎ直さない。結果が読めれば、そのまま使う。"""
     bus = FakeBus(present=True)
-    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=1000, max_miss=5, auto_photo=False, auto_enroll=False)
+    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=1000, max_miss=5, auto_photo=False)
     s.update(0)
     s.update(0)
     seen = {}
@@ -797,7 +667,7 @@ def test_slow_switch_reply_does_not_cause_reconnect_loop():
 def test_unreadable_results_after_failed_switch_reconnect():
     bus = FakeBus(present=True)
     bus.drop_results = 99
-    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=2, poll_ms=1000, auto_photo=False, auto_enroll=False)
+    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=2, poll_ms=1000, auto_photo=False)
     s.update(0)
     s.update(0)
     s.cam.switch_algorithm = lambda a, timeout_ms=None: False
@@ -844,13 +714,6 @@ def test_bird_filter_with_only_person():
     assert s.faces == 0 and s.boxes == [] and s.first is None and s.seen == "person"
 
 
-def test_no_enroll_in_bird_mode():
-    bus, s = _bird_status([("bird", 0, 320, 240, 200, 200, 0.9)], enroll_stable=1)
-    for t in (0, 0, 0, 1000, 2000, 3000):
-        s.update(t)
-    assert bus.learn_requests == 0, "鳥のときは、覚えさせない"
-
-
 def test_photo_only_when_bird_is_seen():
     bus, s = _bird_status([BIRDS[1]], auto_photo=True)
     for t in (0, 0, 0, 1000):
@@ -863,7 +726,7 @@ def test_photo_only_when_bird_is_seen():
 
 def test_set_algo_switches_without_reconnecting():
     bus = FakeBus(present=True)
-    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=1, auto_photo=False, auto_enroll=False)
+    s = hl_status.HuskyStatus(bus, settle_ms=0, knock_settle_ms=0, max_miss=1, auto_photo=False)
     for t in (0, 0, 0):
         s.update(t)
     assert s.state == hl_status.READY and bus.algo == hl.ALGO_FACE_RECOGNITION
@@ -927,17 +790,6 @@ def test_default_mode_is_bird_when_no_file():
     bus = FakeBus(present=True)
     fake = run_main(bus, loops=140, mode=None)
     assert last_text_at(fake, 164, 4) == "BIRD"
-
-
-def test_boot_very_long_press_switches_mode_and_saves_it():
-    bus = FakeBus(present=True)
-    bus.objects = [BIRDS[0]]
-    pattern = [1] * 60 + [0] * 45 + [1]  # 準備ができたあと、4.5秒押し続ける
-    fake = run_main(bus, loops=200, mode="bird", boot_pattern=pattern)
-    assert fake.mode_file == "face", "モードを、基板(mode.txt)に残す"
-    assert bus.algo == hl.ALGO_FACE_RECOGNITION, "顔認識に、切り替える命令を送る"
-    labels = [t for t in fake.texts if t[2] == 2 and t[1] == 0]
-    assert labels, "顔認識の画面が、描かれている"
 
 
 def test_boot_between_1_5_and_4_seconds_does_not_switch_mode():

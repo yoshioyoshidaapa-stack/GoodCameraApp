@@ -18,8 +18,8 @@ SPEED_MINUS_US = 100
 # 2個同時の動画(servo_speed_both.py)の測定から、約65 rpm になる差を計算(直線補間)。 止まる長さ(上の STOP_US_*)からの差。
 SPEEDS_RIGHT = (96, 185)  # 右(D26): 長い側 +96 / 短い側 -185。 servo_test の動画(止まる位置 1500): D26 の短い側は、-185 でも 53〜56 rpm 止まりだったので、全体の目標を 65 → 55 rpm に下げて、長い側を 127 → 96 に
 SPEEDS_LEFT = (60, 165)  # 左(D27): 長い側 +60 / 短い側 -165。 動画(test6): D27 の forward が 62.7 rpm と D26 の 54.7 より速かったので、長い側を 73 → 60 に(予想: forward 約 58.8、right 約 56.6)
-INVERT_LEFT = False  # 左のサーボが逆に回るなら True
-INVERT_RIGHT = True  # 右のサーボは、向きが左右反対につくので、ふつう True
+INVERT_LEFT = True  # 左のサーボが逆に回るなら True(車体に載せたら、前進と後退が逆だったので、False → True に変えた)
+INVERT_RIGHT = False  # 右のサーボは、向きが左右反対につくので、ふつう左と逆(前進と後退が逆だったので、True → False に変えた)
 # 判定(カメラの画面は横 640 ピクセル。中央は 320)
 IMG_W = 640
 CENTER_BAND = 100  # 中央から、左右にこの幅(ピクセル)の中なら「中央」(220〜420)

@@ -180,12 +180,15 @@ def run_main(bus, loops, with_hl_status=True, synced=False, boot_pattern=None, f
 
     mach.Pin = FakePin
 
+    fake_lcd.duties = []  # (ピン, 値) サーボに出した信号の記録
+
     class FakePWM:
         def __init__(self, pin, freq=50):
             self.freq = freq
+            self.pin = getattr(pin, "n", pin)  # Pin の番号
 
         def duty_u16(self, v=None):
-            pass
+            fake_lcd.duties.append((self.pin, v))
 
     mach.PWM = FakePWM
     mach.time_pulse_us = lambda pin, level, timeout: sonar_us  # 距離センサーの返事の長さ(マイクロ秒)。-2 = 返事なし
@@ -962,15 +965,19 @@ def test_bird_screen_shows_servo_and_sensor_state():
 def test_bird_screen_shows_servo_state_when_driving():
     center = [("bird", 0, 320, 240, 50, 50, 0.8)]
     bus, fake = _bird_run(center, loops=200, boot_pattern=[0] * 22 + [1] * 5)  # BOOT を 2秒ほど押して、走行を入れる
+    first_fake = fake
     check_layout(fake)
     assert last_text_at(fake, 164, 96) == "DR:ON FWD", last_text_at(fake, 164, 96)
     assert last_text_at(fake, 164, 106) == "L:FWD" and last_text_at(fake, 164, 116) == "R:FWD"
     left = [("bird", 0, 60, 240, 50, 50, 0.8)]
     bus, fake = _bird_run(left, loops=200, boot_pattern=[0] * 22 + [1] * 5)
-    # 鳥を追って回るときは、短く回る→止まって見る、をくり返すので、最後の1枚ではなく、途中のどこかで「左は後ろ、右は前」が出ればよい
-    lefts = [t[0].rstrip() for t in fake.texts if t[1] == 164 and t[2] == 106]
-    rights = [t[0].rstrip() for t in fake.texts if t[1] == 164 and t[2] == 116]
-    assert "L:BCK" in lefts and "R:FWD" in rights, "左に回る: 左は後ろ、右は前"
+    # 鳥を追って回るときは、短く回して止める(メインの繰り返しの中で、止めるまで済ませる)ので、画面には出ない。 サーボに出した信号で確かめる
+    fwd = set(fake.duties)
+    bus2, fake2 = bus, fake
+    left_duties = {(pin, v) for pin, v in fake2.duties if v}
+    fwd_duties = {(pin, v) for pin, v in first_fake.duties if v}
+    assert any(pin == 27 and (pin, v) not in fwd_duties for pin, v in left_duties), "左に回る: 左のサーボが、前進とは違う信号"
+    assert any(pin == 26 and (pin, v) in fwd_duties for pin, v in left_duties), "左に回る: 右のサーボは、前進と同じ(前に回す)信号"
 
 
 def test_no_micropython_incompatible_calls():

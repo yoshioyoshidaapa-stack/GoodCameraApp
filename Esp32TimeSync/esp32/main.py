@@ -346,6 +346,12 @@ def main():
                 drive.command("stop")  # アームを振っている間(写真を撮る間も)は、車輪を止める
             else:
                 drive.command(planner.update(husky, time.ticks_ms(), drive.cmd, dist, rear))
+        if drive is not None and planner.pulse_ms:
+            ms = planner.pulse_ms  # 鳥を追って回るとき: 指示を出した直後に、決めた長さだけ待って止める(メインの繰り返しの長さに、左右されない)
+            planner.pulse_ms = 0
+            if drive.enabled:
+                time.sleep_ms(ms)
+                drive.command("stop")
         draw()
         time.sleep_ms(100)
 

@@ -88,26 +88,31 @@ def test_track_when_bird_visible():
     assert pl.update(FakeHusky(ready=False), 0, "forward") == "stop", "つながっていないときは止まる"
     assert pl.update(FakeHusky(x=320), 0, "stop") == "forward"
     assert pl.update(FakeHusky(x=100), 0, "stop") == "left"
-    assert pl.update(FakeHusky(x=600), 0, "stop") == "right"
+    assert pl.update(FakeHusky(x=600), 0, "stop") == "stop", "回した直後は、止まって、新しい結果を待つ"
+    assert pl.update(FakeHusky(x=600), 2000, "stop") == "right"
     assert pl.update(FakeHusky(x=600, w=400), 0, "stop") == "stop", "近いので止まる"
     assert pl.update(FakeHusky(holding=True, x=100), 0, "right") == "stop", "近くて止まっていた直後に検出が途切れたら、止まったまま"
-    assert pl.update(FakeHusky(x=600), 0, "stop") == "right"
-    assert pl.update(FakeHusky(holding=True, x=100), 0, "right") == "right", "検出が途切れた間は、今の動きを続ける"
+    assert pl.update(FakeHusky(x=600), 4000, "stop") == "right"
+    assert pl.update(FakeHusky(holding=True, x=100), 4100, "right") == "stop", "検出が途切れた間は、今の判定(右)のまま、回した直後は止まって待つ"
     assert not pl.scouting
 
 
 def test_track_turns_in_short_pulses():
-    pl = drive.Planner(track_turn_ms=85, track_look_ms=500)
+    pl = drive.Planner(track_turn_ms=150, track_look_ms=1100)
     bird = FakeHusky(x=600)
-    assert pl.update(bird, 0, "stop") == "right", "中央からずれたら、回り始める"
-    assert pl.update(bird, 60, "right") == "right"
-    assert pl.update(bird, 85, "right") == "stop", "短く回ったら、止まって見る"
-    assert pl.update(bird, 400, "stop") == "stop"
-    assert pl.update(bird, 585, "stop") == "right", "見終わったら、また少し回る"
-    assert pl.update(bird, 670, "right") == "stop"
-    assert pl.update(FakeHusky(x=320), 700, "stop") == "forward", "中央に来たら、止まって見ずに、すぐ前進"
-    assert pl.update(FakeHusky(x=100), 710, "forward") == "left", "また外れたら、回る(向きも変わる)"
-    assert pl.update(FakeHusky(x=100), 800, "left") == "stop"
+    assert pl.update(bird, 0, "stop") == "right", "中央からずれたら、すぐ回し始める"
+    assert pl.pulse_ms == 150, "回す長さは、ぴったり 150ms(main.py が測って止める)"
+    pl.pulse_ms = 0  # main.py が、止めたあと、0 に戻す
+    assert pl.update(bird, 200, "stop") == "stop", "止まって、新しい結果を待つ"
+    assert pl.update(bird, 1099, "stop") == "stop"
+    assert pl.pulse_ms == 0
+    assert pl.update(bird, 1100, "stop") == "right", "待ったあと、また少し回す"
+    assert pl.pulse_ms == 150
+    pl.pulse_ms = 0
+    assert pl.update(FakeHusky(x=320), 1300, "stop") == "forward", "中央に来たら、止まって見ずに、すぐ前進"
+    assert pl.pulse_ms == 0
+    assert pl.update(FakeHusky(x=100), 1400, "forward") == "left", "また外れたら、すぐ回す(向きも変わる)"
+    assert pl.pulse_ms == 150
 
 
 def test_wait_then_scout_after_losing_bird():

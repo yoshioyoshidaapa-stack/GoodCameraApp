@@ -956,8 +956,9 @@ def test_bird_screen_shows_servo_and_sensor_state():
     bus, fake = _bird_run(BIRDS, sonar_us=1160)  # 1160 マイクロ秒 = 20 cm
     check_layout(fake)
     assert last_text_at(fake, 164, 126) == "D 20 B:ok", last_text_at(fake, 164, 126)
-    red = [t for t in fake.texts if t[1] == 164 and t[2] == 126 and t[0].startswith("D 20")]
-    assert red and red[-1][3] == 0xF800, "近い(止まる距離より近い)ときは赤"
+    bus, fake = _bird_run(BIRDS, sonar_us=174)  # 174 マイクロ秒 = 3 cm
+    near = [t for t in fake.texts if t[1] == 164 and t[2] == 126 and t[0].startswith("D  3")]
+    assert near and near[-1][3] == 0xF800, "近い(止まる距離 5cm より近い)ときは赤: %r" % [t for t in fake.texts if t[1] == 164 and t[2] == 126][-1:]
     bus, fake = _bird_run(BIRDS, sonar_us=11600)  # 200 cm
     assert last_text_at(fake, 164, 126) == "D200 B:ok"
 

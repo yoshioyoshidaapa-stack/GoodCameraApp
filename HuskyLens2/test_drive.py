@@ -212,6 +212,16 @@ def test_avoid_wall_while_scouting_forward():
     assert not pl.avoiding
 
 
+def test_default_stop_distance_is_5cm():
+    assert drive.STOP_CM == 5
+    pl = drive.Planner(confirm_n=2)
+    pl.update(FakeHusky(x=320), 0, "stop", 20)
+    pl.update(FakeHusky(x=320), 100, "forward", 20)
+    assert pl.update(FakeHusky(x=320), 200, "forward", 20) == "forward", "20cm は、もう近くない(5cm より遠い)"
+    pl.update(FakeHusky(x=320), 300, "forward", 4)
+    assert pl.update(FakeHusky(x=320), 400, "forward", 4) == "stop", "4cm が続けて 2 回なら、止まる"
+
+
 def test_avoid_keeps_turning_until_clear_but_not_forever():
     pl = drive.Planner(lost_ms=1000, turn_ms=500, look_ms=500, steps=2, forward_ms=5000,
                        stop_cm=25, confirm_n=2, back_ms=1000, avoid_turn_ms=1000, clear_cm=60, avoid_turn_max_ms=4000)
@@ -223,7 +233,7 @@ def test_avoid_keeps_turning_until_clear_but_not_forever():
     assert pl.update(none, t + 1300, "back", 40) == "right"
     assert pl.update(none, t + 2500, "right", 40) == "right", "最低時間をすぎても、前がまだ近い(40cm)間は回り続ける"
     assert pl.update(none, t + 3200, "right", 70) == "stop", "前が空いたら(70cm)、やめる"
-    pl2 = drive.Planner(lost_ms=1000, turn_ms=500, look_ms=500, steps=2, forward_ms=5000, confirm_n=2,
+    pl2 = drive.Planner(lost_ms=1000, turn_ms=500, look_ms=500, steps=2, forward_ms=5000, confirm_n=2, stop_cm=25,
                         back_ms=1000, avoid_turn_ms=1000, clear_cm=60, avoid_turn_max_ms=4000)
     pl2.update(FakeHusky(x=100), 0, "stop")
     t, _ = _scout_to_forward(pl2, none)

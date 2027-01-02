@@ -967,7 +967,10 @@ def test_bird_screen_shows_servo_state_when_driving():
     assert last_text_at(fake, 164, 106) == "L:FWD" and last_text_at(fake, 164, 116) == "R:FWD"
     left = [("bird", 0, 60, 240, 50, 50, 0.8)]
     bus, fake = _bird_run(left, loops=200, boot_pattern=[0] * 22 + [1] * 5)
-    assert last_text_at(fake, 164, 106) == "L:BCK" and last_text_at(fake, 164, 116) == "R:FWD", "左に回る: 左は後ろ、右は前"
+    # 鳥を追って回るときは、短く回る→止まって見る、をくり返すので、最後の1枚ではなく、途中のどこかで「左は後ろ、右は前」が出ればよい
+    lefts = [t[0].rstrip() for t in fake.texts if t[1] == 164 and t[2] == 106]
+    rights = [t[0].rstrip() for t in fake.texts if t[1] == 164 and t[2] == 116]
+    assert "L:BCK" in lefts and "R:FWD" in rights, "左に回る: 左は後ろ、右は前"
 
 
 def test_no_micropython_incompatible_calls():

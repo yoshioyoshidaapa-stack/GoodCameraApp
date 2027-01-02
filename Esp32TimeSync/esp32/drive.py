@@ -27,6 +27,8 @@ NEAR_W = 320  # 鳥の枠の幅がこれ以上なら、近いので止まる
 # 偵察(鳥が画面にいないとき、探して回る)。時間はミリ秒。実物に合わせて直す。
 LOST_MS = 3000  # 鳥を見失ってから、この時間は、止まって待つ(すぐ探しに行かない)
 TURN_MS = 170  # 探すとき、1回に回る時間(500 で約 90 度回った(利用者の観察)ので、約 30 度 = 約 170。 turn_test.py で、実際の角度を測って直す)
+TRACK_TURN_MS = 85  # 鳥が中央からずれているとき、1回に回る時間(探すときの TURN_MS の半分 = 約 15 度)。 回ったあと止まって、カメラの結果を待つ
+TRACK_LOOK_MS = 500  # 鳥を追って回ったあと、止まって見る時間(短く回る→止まって見る、をくり返す。 回りすぎ・急すぎを防ぐ)
 LOOK_MS = 1200  # 回ったあと、止まって見る時間(動いている間は、画像がぶれて、見つかりにくい)
 STEPS_PER_TURN = 12  # 「回る→見る」を、この回数やったら(だいたい1周)、少し前進する
 FORWARD_MS = 2000  # 1周しても見つからないとき、前進する時間
@@ -186,8 +188,10 @@ class Planner:
     def __init__(self, lost_ms=LOST_MS, turn_ms=TURN_MS, look_ms=LOOK_MS, steps=STEPS_PER_TURN,
                  forward_ms=FORWARD_MS, img_w=IMG_W, stop_cm=STOP_CM, confirm_n=CONFIRM_N,
                  back_ms=BACK_MS, avoid_turn_ms=AVOID_TURN_MS, clear_cm=CLEAR_CM,
-                 avoid_turn_max_ms=AVOID_TURN_MAX_MS):
+                 avoid_turn_max_ms=AVOID_TURN_MAX_MS, track_turn_ms=TRACK_TURN_MS, track_look_ms=TRACK_LOOK_MS):
         self.lost_ms = lost_ms
+        self.track_turn_ms = track_turn_ms
+        self.track_look_ms = track_look_ms
         self.turn_ms = turn_ms
         self.look_ms = look_ms
         self.steps = steps
@@ -208,6 +212,9 @@ class Planner:
         self.phase = "turn"
         self.phase_start = now
         self.step_n = 0
+        self._raw = "stop"  # 鳥を追うとき、判定そのもの(少しずつ回す前の動き)
+        self._tphase = None  # 鳥を追って回るとき: 'turn' = 回っている / 'pause' = 止まって見ている / None = 回っていない
+        self._tstart = now
         self.avoiding = False  # 壁をよけている最中
         self.avoid_phase = "back"
         self.avoid_start = now
@@ -249,7 +256,26 @@ class Planner:
             self.phase_start = now
             self.step_n = 0
             return "stop"
-        cmd = _track(husky, current)
+        cmd = _track(husky, self._raw)
+        self._raw = cmd if cmd is not None else "stop"
+        if cmd in ("left", "right"):  # 鳥が中央からずれている: 急に回らず、短く回る → 止まって見る、をくり返す
+            if self._tphase is None:
+                self._tphase = "turn"
+                self._tstart = now
+            elapsed = ticks_diff(now, self._tstart)
+            if self._tphase == "turn" and elapsed >= self.track_turn_ms:
+                self._tphase = "pause"
+                self._tstart = now
+            elif self._tphase == "pause" and elapsed >= self.track_look_ms:
+                self._tphase = "turn"
+                self._tstart = now
+            if self._tphase == "pause":
+                cmd_out = "stop"
+            else:
+                cmd_out = cmd
+        else:
+            self._tphase = None
+            cmd_out = cmd
         if cmd is not None:  # 鳥が見えている
             self.last_seen = now
             self.scouting = False
@@ -258,7 +284,7 @@ class Planner:
                 self.side = 1 if first["x"] >= self.img_w // 2 else -1
             if cmd == "forward" and self.blocked:
                 return "stop"  # 鳥は前にいるが、手前に壁などがある: ぶつからないよう止まる
-            return cmd
+            return cmd_out
         if ticks_diff(now, self.last_seen) < self.lost_ms:
             return "stop"  # 見失った直後は、止まって待つ
         if not self.scouting:

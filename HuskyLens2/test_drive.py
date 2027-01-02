@@ -90,8 +90,24 @@ def test_track_when_bird_visible():
     assert pl.update(FakeHusky(x=100), 0, "stop") == "left"
     assert pl.update(FakeHusky(x=600), 0, "stop") == "right"
     assert pl.update(FakeHusky(x=600, w=400), 0, "stop") == "stop", "近いので止まる"
+    assert pl.update(FakeHusky(holding=True, x=100), 0, "right") == "stop", "近くて止まっていた直後に検出が途切れたら、止まったまま"
+    assert pl.update(FakeHusky(x=600), 0, "stop") == "right"
     assert pl.update(FakeHusky(holding=True, x=100), 0, "right") == "right", "検出が途切れた間は、今の動きを続ける"
     assert not pl.scouting
+
+
+def test_track_turns_in_short_pulses():
+    pl = drive.Planner(track_turn_ms=85, track_look_ms=500)
+    bird = FakeHusky(x=600)
+    assert pl.update(bird, 0, "stop") == "right", "中央からずれたら、回り始める"
+    assert pl.update(bird, 60, "right") == "right"
+    assert pl.update(bird, 85, "right") == "stop", "短く回ったら、止まって見る"
+    assert pl.update(bird, 400, "stop") == "stop"
+    assert pl.update(bird, 585, "stop") == "right", "見終わったら、また少し回る"
+    assert pl.update(bird, 670, "right") == "stop"
+    assert pl.update(FakeHusky(x=320), 700, "stop") == "forward", "中央に来たら、止まって見ずに、すぐ前進"
+    assert pl.update(FakeHusky(x=100), 710, "forward") == "left", "また外れたら、回る(向きも変わる)"
+    assert pl.update(FakeHusky(x=100), 800, "left") == "stop"
 
 
 def test_wait_then_scout_after_losing_bird():

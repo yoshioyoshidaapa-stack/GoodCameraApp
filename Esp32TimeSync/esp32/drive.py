@@ -26,11 +26,11 @@ CENTER_BAND = 100  # 中央から、左右にこの幅(ピクセル)の中なら
 NEAR_W = 320  # 鳥の枠の幅がこれ以上なら、近いので止まる
 # 偵察(鳥が画面にいないとき、探して回る)。時間はミリ秒。実物に合わせて直す。
 LOST_MS = 3000  # 鳥を見失ってから、この時間は、止まって待つ(すぐ探しに行かない)
-TURN_MS = 170  # 探すとき、1回に回る時間(500 で約 90 度回った(利用者の観察)ので、約 30 度 = 約 170。 turn_test.py で、実際の角度を測って直す)
+TURN_MS = 150  # 探すとき、1回に回す時間(メインの繰り返しにしばられず、main.py がぴったり測って止める)。 動画(スロー240)で、170 の指示は約 28 度だったので、約半分の約 15 度ねらいで 150
 TRACK_TURN_MS = 120  # (150 でも、まだ大きいと言われたので 120 に) (メインの繰り返しが 0.1〜0.25 秒かかるので、指示の長さを、ぴったり測って止める(main.py)。 動画(スロー240)で、約 210ms 回って約 28 度、500ms で約 90 度 → 約 15 度ねらいで 150) # (85 は回らず、120 は回りすぎ(急)だったので、中間の 100。 実機で見て直す) 鳥が中央からずれているとき、1回に回る時間(85 だと、サーボが動き出す前に終わって、回らなかったので 120 に。 実機で見て直す)。 回ったあと止まって、カメラの結果を待つ
 TRACK_LOOK_MS = 1100  # (カメラの結果は 1 秒に 1 回しか更新されない(poll_ms=1000)ので、それより長く止まって、新しい結果を待つ。 500 だと、古い結果で、続けて回ってしまう) 鳥を追って回ったあと、止まって見る時間(短く回る→止まって見る、をくり返す。 回りすぎ・急すぎを防ぐ)
 LOOK_MS = 1200  # 回ったあと、止まって見る時間(動いている間は、画像がぶれて、見つかりにくい)
-STEPS_PER_TURN = 12  # 「回る→見る」を、この回数やったら(だいたい1周)、少し前進する
+STEPS_PER_TURN = 24  # (1回の回転を半分にしたので 12 → 24) 「回る→見る」を、この回数やったら(だいたい1周)、少し前進する
 FORWARD_MS = 2000  # 1周しても見つからないとき、前進する時間
 # 前方の壁よけ(超音波距離センサー HC-SR04 など)
 PIN_TRIG = 14  # センサーの TRIG をつなぐ GPIO 番号(D14)
@@ -283,16 +283,9 @@ class Planner:
             return "stop"  # 見失った直後は、止まって待つ
         if not self.scouting:
             self.scouting = True
-            self.phase = "turn"
-            self.phase_start = now
             self.step_n = 0
+            return self._scout_pulse(now)
         elapsed = ticks_diff(now, self.phase_start)
-        if self.phase == "turn":
-            if elapsed >= self.turn_ms:
-                self.phase = "look"
-                self.phase_start = now
-                return "stop"
-            return "right" if self.side > 0 else "left"
         if self.phase == "look":
             if elapsed >= self.look_ms:
                 self.step_n += 1
@@ -301,8 +294,7 @@ class Planner:
                     self.phase = "forward"
                     self.step_n = 0
                     return "forward"
-                self.phase = "turn"
-                return "right" if self.side > 0 else "left"
+                return self._scout_pulse(now)
             return "stop"
         if self.blocked:  # 前進中に、前が近い: 下がって、壁から離れる向きに回る(毎回、向きを替えて、角にはまらないように)
             self.avoiding = True
@@ -311,10 +303,15 @@ class Planner:
             self.side = -self.side
             return "back"
         if elapsed >= self.forward_ms:  # forward
-            self.phase = "turn"
-            self.phase_start = now
-            return "right" if self.side > 0 else "left"
+            return self._scout_pulse(now)
         return "forward"
+
+    def _scout_pulse(self, now):
+        """探すとき: 短く回す(長さは、main.py が、ぴったり測って止める) → そのあと、止まって見る。"""
+        self.phase = "look"
+        self.phase_start = now
+        self.pulse_ms = self.turn_ms
+        return "right" if self.side > 0 else "left"
 
 
 def arm_us(deg):

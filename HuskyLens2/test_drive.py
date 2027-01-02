@@ -122,20 +122,23 @@ def test_wait_then_scout_after_losing_bird():
     assert pl.update(none, 100, "stop") == "stop", "見失った直後は、止まって待つ"
     assert pl.update(none, 2900, "stop") == "stop"
     assert not pl.scouting
-    assert pl.update(none, 3000, "stop") == "right", "待ったあと、最後に見えた側(右)へ回り始める"
+    assert pl.update(none, 3000, "stop") == "right", "待ったあと、最後に見えた側(右)へ回し始める"
+    assert pl.pulse_ms == 500, "回す長さは、ぴったり 500ms(main.py が測って止める)"
+    pl.pulse_ms = 0
     assert pl.scouting
-    assert pl.update(none, 3400, "right") == "right"
-    assert pl.update(none, 3500, "right") == "stop", "回ったら、止まって見る"
-    assert pl.update(none, 4400, "stop") == "stop"
-    assert pl.update(none, 4500, "stop") == "right", "見終わったら、また回る"
-    t = 4500
+    assert pl.update(none, 3400, "stop") == "stop", "回したら、止まって見る"
+    assert pl.update(none, 3999, "stop") == "stop"
+    assert pl.update(none, 4000, "stop") == "right", "見終わったら、また少し回す"
+    assert pl.pulse_ms == 500
+    pl.pulse_ms = 0
+    t = 4000
     out = []
-    for _ in range(80):  # 回る→見る を繰り返す: 3回目の見終わりで前進
+    for _ in range(80):  # 回す→見る を繰り返す: 3回目の見終わりで前進
         t += 100
         out.append(pl.update(none, t, "x"))
     assert "forward" in out, "1周しても見つからなければ、前進する"
     k = out.index("forward")
-    assert "left" not in out, "回る向きは、変わらない"
+    assert "left" not in out, "回す向きは、変わらない"
     assert out[k:k + 19].count("forward") >= 18, "前進は、決めた時間(2秒)続く"
 
 
